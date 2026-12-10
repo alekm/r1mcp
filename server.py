@@ -449,6 +449,22 @@ def _activity_report(activity: dict, elapsed: float, polls: int) -> str:
         if summary.get("offline") or summary.get("fail"):
             stalled.append(step.get("id", "?"))
 
+    # Top-level errors[] repeats the failing step's; show it once. The reason a FAIL failed
+    # lives only here, so leaving it out reports the outcome without the cause.
+    errors = activity.get("errors") or []
+    if errors:
+        rendered = "; ".join(
+            str(e.get("code", "?")) + (f": {e['message']}" if e.get("message") else "")
+            for e in errors if isinstance(e, dict)
+        )
+        if status.upper() == "SUCCESS":
+            lines.append(
+                f"errors[] on a SUCCESS (diagnostic only — R1 attaches codes to successful "
+                f"writes; trust status): {rendered}"
+            )
+        else:
+            lines.append(f"errors: {rendered}")
+
     if stalled:
         lines.append(
             f"\n⚠ The cloud accepted this, but it did NOT reach every device — "
@@ -700,7 +716,7 @@ def r1_call(
     method: str,
     path: str,
     query_params: dict | None = None,
-    body: dict | None = None,
+    body: dict | list | None = None,
     target_tenant_id: str | None = None,
     confirm_write: bool = False,
     count_only: bool = False,
@@ -714,7 +730,9 @@ def r1_call(
         path: API path, e.g. '/venues' or '/venues/{venueId}/wifiNetworks'
               (include the leading slash; do NOT include the base URL)
         query_params: Optional dict of query string parameters
-        body: Optional dict for the request body (POST/PUT/PATCH)
+        body: Optional request body (POST/PUT/PATCH/DELETE). Usually a dict; some
+              endpoints take a bare JSON array, e.g. DELETE /dpskServices/{poolId}/passphrases
+              takes ["id", ...]
         target_tenant_id: For MSP operations — the customer tenant ID to operate on
                           (sets x-rks-tenantid header; R1_MSP_ID must also be set in .env)
         confirm_write: Required for any call that is not a read. GET and POST to a
