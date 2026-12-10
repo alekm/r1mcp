@@ -128,8 +128,8 @@ documented property as potentially mandatory. Minimum bodies that work:
 | `/activities/query` | `page`, `pageSize`, `sortField`, `sortOrder` — all four |
 | `/*/metas/query`, `/events/details/query` | `{"fields": [...], "filters": {"id": [...]}}` |
 | `/venues/wifiNetworks/query` | `{"venueIds": [...]}` |
-| `/venues/aaaServers/query` | `{"venueId": "..."}` — singular |
-| `/entitlements/{banners,compliances}/query`, `/portalServiceProfiles/query` | `{"filters": {}}` |
+| `/venues/{venueId}/aaaServers/query` | `{}` (the venue-less path was removed Dec 2026) |
+| `/entitlements/banners/query` | `{"filters": {}}`, or a 500 |
 | `/macRegistrationPools/query` | `{"searchCriteriaList": []}` |
 
 When one fails:

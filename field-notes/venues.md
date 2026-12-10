@@ -1,5 +1,17 @@
 # Venues
 
+## `GET /venues` is gone — list venues with `POST /venues/query`
+
+Deprecated in the August 2026 spec, removed in December, and the live API
+enforces it: `GET /venues` now returns **`405`** with a misleading body
+(`VENUE-10000 "Internal server error"`). Use:
+
+```
+POST /venues/query   {"fields": ["id", "name"], "page": 1, "pageSize": 50}
+```
+
+Verified 2026-12-10.
+
 ## `PUT /venues/{venueId}/floorplans/{floorPlanId}` is a whole-object write
 
 Requires `floorNumber`, `imageId`, `imageName`, `name` — omitted fields are lost.

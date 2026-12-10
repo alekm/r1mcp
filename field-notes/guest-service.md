@@ -1,18 +1,19 @@
 # Guest Service
 
-## `POST /portalServiceProfiles/query` needs `filters` and rejects `fields`
+## `POST /portalServiceProfiles/query` is now an ordinary query
 
-```jsonc
-{"filters": {}}   -> 200
-```
+Re-checked 2026-12-10 against the December 2026 spec. The restrictions recorded
+earlier no longer hold:
 
-An empty `filters` object is the whole requirement. Sending `fields` is rejected
-with `400 GUEST-400000`; paging or sort keys without `filters` are rejected too.
+| Body | Before | Now |
+|---|---|---|
+| `{}` | 400 `GUEST-400000` (`filters` required) | 200 |
+| `{"page": 1, "pageSize": 10}` | 400 | 200 |
+| `{"filters": {}, "fields": ["id", "name"]}` | 400 (`fields` rejected) | 200, projection applied |
 
-This endpoint declares a shared generic query schema advertising ~24 properties,
-and accepts only a subset — see GENERAL.md §7.
-
-Response is `content` + `paging`, with the total nested at `paging.totalCount`.
+The response shape changed too: it is now `data` + top-level `totalCount`, where
+before it was `content` + `paging.totalCount`. Code written against the old shape
+now reads zero rows without an error.
 
 The bare `GET /portalServiceProfiles`, `/networks` and `/tags` list endpoints were
 removed in the December 2026 spec. This query is now the only way to list them.

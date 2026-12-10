@@ -727,7 +727,7 @@ def r1_call(
 
     Args:
         method: HTTP method — GET, POST, PUT, PATCH, DELETE
-        path: API path, e.g. '/venues' or '/venues/{venueId}/wifiNetworks'
+        path: API path, e.g. '/venues/query' or '/venues/{venueId}/wifiNetworks'
               (include the leading slash; do NOT include the base URL)
         query_params: Optional dict of query string parameters
         body: Optional request body (POST/PUT/PATCH/DELETE). Usually a dict; some
