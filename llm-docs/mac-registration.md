@@ -5,12 +5,12 @@
 ---
 
 
-## MAC Registration
+## MAC registration
 
-*Operations for managing MAC address registrations within registration pools. MAC registrations allow devices to be authenticated and granted network access based on their MAC address.*
+*Operations for managing MAC address registrations within registration pools, and for listing the registration pools associated with a wireless network. MAC registrations allow devices to be authenticated and granted network access based on their MAC address.*
 
 
-*8 endpoints*
+*9 endpoints*
 
 
 ### `DELETE` `/macRegistrationPools/{poolId}/registrations`
@@ -26,7 +26,7 @@ operationId: `deleteRegistrations`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Request Body:** Yes
@@ -45,7 +45,7 @@ operationId: `deleteRegistrations`
 
 **List MAC Registrations in Pool**
 
-List the MAC registrations in the registration pool.
+List the MAC registrations in the registration pool, one page at a time. A pool that does not exist returns an empty page. The call changes nothing.
 
 operationId: `listAllRegistrations`
 
@@ -54,15 +54,17 @@ operationId: `listAllRegistrations`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `page` | query |  | `integer` | Page index starting from 0 (0..N) |
-| `size` | query |  | `integer` | The size of the page to be returned |
-| `sort` | query |  | `array` | Sorting criteria in the format: property,(asc\|desc). Default sort order is ascending. Multiple sort criteria are supported. |
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `page` | query |  | `integer` | The index of the page to return. Pages start at 0, and the default is 0. A negative value, or a value that is not a number, is treated as 0. |
+| `size` | query |  | `integer` | The number of items on each page, from 1 to 2000. The default is 20. A value above 2000 is treated as 2000. A value below 1, or a value that is not a number, is treated as 20. |
+| `sort` | query |  | `array` | The property to sort by, optionally followed by a comma and asc or desc, for example macAddress,desc. The direction defaults to asc. Repeat the parameter to sort by more than one property. When sort i |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Responses:**
 
-- `200` Registrations → `MAC_Registration_PageRegistration`
+- `200` One page of the MAC registrations in the pool. → `MAC_Registration_PageRegistration`
+- `400` The pool identifier in the path is not a UUID. → `MAC_Registration_ApiError`
+- `401` The request does not identify a tenant, for example because the bearer token is missing. The response has no body.
 
 
 ---
@@ -80,24 +82,24 @@ operationId: `createRegistration`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Request Body:** `MAC_Registration_Registration`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `_links` | `MAC_Registration_Links` |  |  |
-| `createdDate` | `string` |  | The created date of this device. |
+| `_links` | `MAC_Registration_Links` |  | Hypermedia links to related resources, such as the self link of this resource. Set by the service. |
+| `createdDate` | `string` |  | The date and time when this registration was created. Set by the service. |
 | `deviceName` | `string` |  | The name of the device. |
 | `email` | `string` |  | The email to associate with this device. |
-| `expirationDate` | `string` |  | Indicates when this registration expires. Will derive from the pool setting if not specified. |
-| `id` | `string` |  | The unique identifier for this MAC registration. |
-| `isReferenced` | `boolean` |  | This registration is referenced by an identity and cannot be deleted. |
+| `expirationDate` | `string` |  | The date and time when this registration expires. It must be in the future. When it is omitted and the pool has expiration enabled, the service sets it from the expiration settings of the pool. |
+| `id` | `string` |  | The unique identifier for this MAC registration. Set by the service. |
+| `isReferenced` | `boolean` |  | Whether an identity is linked to this registration. Set by the service. |
 | `location` | `string` |  | The location of this device. |
-| `macAddress` | `string` | ✓ | The mac address for this registration. Must be provided on post, and may not be changed. |
-| `revoked` | `boolean` |  | If this MAC registration is revoked or not. |
-| `username` | `string` |  | A username for this device, it does not reflect an authenticated user that has gone through a real authentication process. |
+| `macAddress` | `string` | ✓ | The MAC address of the device. It is required when the registration is created and cannot be changed afterwards. |
+| `revoked` | `boolean` |  | Whether this MAC registration is revoked. |
+| `username` | `string` |  | A username for this device. It does not identify a user who has gone through a real authentication process. |
 
 
 **Responses:**
@@ -123,7 +125,7 @@ operationId: `importRegistrations`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Request Body:** Yes
@@ -148,7 +150,7 @@ operationId: `importRegistrations`
 
 **Search MAC Registrations by Criteria**
 
-Search the MAC registrations by the criteria.
+Search the MAC registrations in the registration pool for the registrations that match the criteria in the body, one page at a time. A pool that does not exist returns an empty page. The call changes nothing.
 
 operationId: `searchRegistrations`
 
@@ -157,23 +159,25 @@ operationId: `searchRegistrations`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `page` | query |  | `integer` | Page index starting from 0 (0..N) |
-| `size` | query |  | `integer` | The size of the page to be returned |
-| `sort` | query |  | `array` | Sorting criteria in the format: property,(asc\|desc). Default sort order is ascending. Multiple sort criteria are supported. |
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `page` | query |  | `integer` | The index of the page to return. Pages start at 0, and the default is 0. A negative value, or a value that is not a number, is treated as 0. |
+| `size` | query |  | `integer` | The number of items on each page, from 1 to 2000. The default is 20. A value above 2000 is treated as 2000. A value below 1, or a value that is not a number, is treated as 20. |
+| `sort` | query |  | `array` | The property to sort by, optionally followed by a comma and asc or desc, for example macAddress,desc. The direction defaults to asc. Repeat the parameter to sort by more than one property. When sort i |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Request Body:** `MAC_Registration_SearchDto`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `dataOption` | `string` |  | The data option for the search. |
-| `searchCriteriaList` | `array` |  | The list of search criteria. |
+| `dataOption` | `string` | ✓ | How the criteria combine. The value all, in lower case, means that a result must match every criterion. |
+| `searchCriteriaList` | `array` |  | The criteria that the results must match. When the list is omitted or empty, the query returns everything in its scope: every pool in the tenant, or every MAC registration in the pool. |
 
 
 **Responses:**
 
-- `200` Registrations → `MAC_Registration_PageRegistration`
+- `200` One page of the MAC registrations that match the criteria. → `MAC_Registration_PageRegistration`
+- `400` The request body is not valid JSON or does not match the query schema. Also returned when the pool identifier is not a UUID. → `MAC_Registration_ApiError`
+- `401` The request does not identify a tenant, for example because the bearer token is missing. The response has no body.
 
 
 ---
@@ -191,8 +195,8 @@ operationId: `deleteRegistration`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | MAC registration id |
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `id` | path | ✓ | `string` | The identifier of the MAC registration. |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Responses:**
@@ -210,7 +214,7 @@ operationId: `deleteRegistration`
 
 **Returns the Specific MAC Registration**
 
-Return the specific MAC registration.
+Return one MAC registration by its identifier, including its expiration date and revocation state. The call changes nothing.
 
 operationId: `getRegistrationById`
 
@@ -219,15 +223,15 @@ operationId: `getRegistrationById`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | MAC registration id |
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `id` | path | ✓ | `string` | The identifier of the MAC registration. |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. The service finds the registration by its own identifier and uses this value only in the returned self link. |
 
 
 **Responses:**
 
-- `200` MAC registration → `MAC_Registration_Registration`
-- `400` Invalid id supplied → `MAC_Registration_ApiError`
-- `404` MAC registration not found → `MAC_Registration_ApiError`
+- `200` The MAC registration. → `MAC_Registration_Registration`
+- `400` The registration or pool identifier is not a UUID. → `MAC_Registration_ApiError`
+- `404` No MAC registration has this identifier. The response has no body.
 
 
 ---
@@ -245,25 +249,25 @@ operationId: `updateRegistration`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | MAC registration id |
-| `poolId` | path | ✓ | `string` | Registration pool id |
+| `id` | path | ✓ | `string` | The identifier of the MAC registration. |
+| `poolId` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Request Body:** `MAC_Registration_Registration`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `_links` | `MAC_Registration_Links` |  |  |
-| `createdDate` | `string` |  | The created date of this device. |
+| `_links` | `MAC_Registration_Links` |  | Hypermedia links to related resources, such as the self link of this resource. Set by the service. |
+| `createdDate` | `string` |  | The date and time when this registration was created. Set by the service. |
 | `deviceName` | `string` |  | The name of the device. |
 | `email` | `string` |  | The email to associate with this device. |
-| `expirationDate` | `string` |  | Indicates when this registration expires. Will derive from the pool setting if not specified. |
-| `id` | `string` |  | The unique identifier for this MAC registration. |
-| `isReferenced` | `boolean` |  | This registration is referenced by an identity and cannot be deleted. |
+| `expirationDate` | `string` |  | The date and time when this registration expires. It must be in the future. When it is omitted and the pool has expiration enabled, the service sets it from the expiration settings of the pool. |
+| `id` | `string` |  | The unique identifier for this MAC registration. Set by the service. |
+| `isReferenced` | `boolean` |  | Whether an identity is linked to this registration. Set by the service. |
 | `location` | `string` |  | The location of this device. |
-| `macAddress` | `string` | ✓ | The mac address for this registration. Must be provided on post, and may not be changed. |
-| `revoked` | `boolean` |  | If this MAC registration is revoked or not. |
-| `username` | `string` |  | A username for this device, it does not reflect an authenticated user that has gone through a real authentication process. |
+| `macAddress` | `string` | ✓ | The MAC address of the device. It is required when the registration is created and cannot be changed afterwards. |
+| `revoked` | `boolean` |  | Whether this MAC registration is revoked. |
+| `username` | `string` |  | A username for this device. It does not identify a user who has gone through a real authentication process. |
 
 
 **Responses:**
@@ -276,21 +280,97 @@ operationId: `updateRegistration`
 
 ---
 
+### `GET` `/wifiNetworks/{networkId}/macRegistrationPools`
+
+**Get Pools by Network ID**
+
+List the registration pools associated with the wireless network, one page at a time. A network with no associated pools returns an empty page. The call changes nothing.
+
+operationId: `getPoolsByNetworkId`
 
 
-## Registration Pool
+**Parameters:**
 
-*Operations for managing registration pools. Registration pools are containers that hold MAC address registrations and define access policies for devices.*
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `networkId` | path | ✓ | `string` | The identifier of the wireless network. |
+| `page` | query |  | `integer` | The index of the page to return. Pages start at 0, and the default is 0. A negative value, or a value that is not a number, is treated as 0. |
+| `size` | query |  | `integer` | The number of items on each page, from 1 to 2000. The default is 20. A value above 2000 is treated as 2000. A value below 1, or a value that is not a number, is treated as 20. |
+| `sort` | query |  | `array` | The property to sort by, optionally followed by a comma and asc or desc, for example pool.name,desc. The direction defaults to asc. Repeat the parameter to sort by more than one property. When sort is |
 
 
-*8 endpoints*
+**Responses:**
 
+- `200` One page of the registration pools associated with the network. → `MAC_Registration_PagePool`
+- `401` The request does not identify a tenant, for example because the bearer token is missing. The response has no body.
+
+
+---
+
+
+
+## Registration pools
+
+*Operations for managing registration pools and associating them with identity groups. Registration pools are containers that hold MAC address registrations and define access policies for devices.*
+
+
+*9 endpoints*
+
+
+### `POST` `/identityGroups/{identityGroupId}/macRegistrationPools`
+
+**Create Pool with Identity Group**
+
+Create a registration pool that belongs to the identity group. The service checks the pool settings before it accepts the request, then creates the pool asynchronously.
+
+operationId: `createPoolWithIdentityGroup`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `identityGroupId` | path | ✓ | `string` | The identifier of the identity group that the new pool belongs to. It replaces any identity group in the body. |
+
+
+**Request Body:** `MAC_Registration_Pool`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `_links` | `MAC_Registration_Links` |  | Hypermedia links to related resources, such as the self link of this resource. Set by the service. |
+| `autoCleanup` | `boolean` |  | A toggle determining whether MAC registrations that are 24 hours past the expiration time will be automatically removed from the pool. |
+| `createdDate` | `string` |  | The date and time when this pool was created. Set by the service. |
+| `defaultAccess` | `string` |  | The type of default access. |
+| `description` | `string` |  | A description of the pool. |
+| `expirationDate` | `string` |  | The date and time when new MAC registrations expire. It must be in the future. Required when expirationEnabled is true and expirationType is SPECIFIED_DATE. |
+| `expirationEnabled` | `boolean` |  | Whether new MAC registrations in this pool get an expiration date. When it is true, expirationType is required. |
+| `expirationOffset` | `integer` |  | The number of time units, in the unit that expirationType names, after which a new MAC registration expires. Required when expirationEnabled is true and expirationType is one of the AFTER_TIME types, such as DAYS_AFTER_TIME. |
+| `expirationType` | `string` |  | The rule that sets the expiration date of a new MAC registration. Required when expirationEnabled is true. |
+| `id` | `string` |  | The unique identifier for this pool. Set by the service. |
+| `identityGroupId` | `string` |  | The identity group of this pool. When the pool is created through an identity group, the identity group in the path replaces this value. |
+| `identityId` | `string` |  | The single identity policy of this pool. |
+| `isReferenced` | `boolean` |  | Whether the pool has any associations, such as identities or switches. Set by the service. |
+| `name` | `string` | ✓ | The unique reference name of the pool. |
+| `networkCount` | `integer` |  | The number of wireless networks associated with this pool. Set by the service. |
+| `policySetId` | `string` |  | The policy set of this pool. |
+| `registrationCount` | `integer` |  | The number of MAC registrations in the pool. Set by the service. |
+| `ssidRegex` | `string` |  | A regular expression that selects the SSIDs this registration pool allows access to. |
+| `switchAAACount` | `integer` |  | The number of switch AAA associations for this pool. Set by the service. |
+
+
+**Responses:**
+
+- `202` The service has accepted the request and will create the pool asynchronously. The body has the request identifier and the identifier of the new pool. The pool name must be unique in the tenant, and the tenant must be below its pool limit; a request that breaks either rule fails after it is accepted. Each call is a new create request, so check whether the pool exists before you retry. → `MAC_Registration_OperationResponse`
+- `400` The pool settings are not valid, for example expiration is enabled and no expiration type is set. → `MAC_Registration_ApiError`
+
+
+---
 
 ### `GET` `/macRegistrationPools`
 
 **List Registration Pools**
 
-List the registration pools.
+List the registration pools in the tenant, one page at a time. The call changes nothing.
 
 operationId: `listAllPools`
 
@@ -299,14 +379,15 @@ operationId: `listAllPools`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `page` | query |  | `integer` | Page index starting from 0 (0..N) |
-| `size` | query |  | `integer` | The size of the page to be returned |
-| `sort` | query |  | `array` | Sorting criteria in the format: property,(asc\|desc). Default sort order is ascending. Multiple sort criteria are supported. |
+| `page` | query |  | `integer` | The index of the page to return. Pages start at 0, and the default is 0. A negative value, or a value that is not a number, is treated as 0. |
+| `size` | query |  | `integer` | The number of items on each page, from 1 to 2000. The default is 20. A value above 2000 is treated as 2000. A value below 1, or a value that is not a number, is treated as 20. |
+| `sort` | query |  | `array` | The property to sort by, optionally followed by a comma and asc or desc, for example name,desc. The direction defaults to asc. Repeat the parameter to sort by more than one property. When sort is omit |
 
 
 **Responses:**
 
-- `200` Registration pools → `MAC_Registration_PagePool`
+- `200` One page of the registration pools in the tenant. → `MAC_Registration_PagePool`
+- `401` The request does not identify a tenant, for example because the bearer token is missing. The response has no body.
 
 
 ---
@@ -324,24 +405,25 @@ operationId: `createPool`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `_links` | `MAC_Registration_Links` |  |  |
+| `_links` | `MAC_Registration_Links` |  | Hypermedia links to related resources, such as the self link of this resource. Set by the service. |
 | `autoCleanup` | `boolean` |  | A toggle determining whether MAC registrations that are 24 hours past the expiration time will be automatically removed from the pool. |
-| `createdDate` | `string` |  | The created date of this pool. |
+| `createdDate` | `string` |  | The date and time when this pool was created. Set by the service. |
 | `defaultAccess` | `string` |  | The type of default access. |
 | `description` | `string` |  | A description of the pool. |
-| `expirationDate` | `string` |  | If the expiration type is specified_date then this field is the related date. |
-| `expirationEnabled` | `boolean` |  | If the expiration setting is enabled for new MAC registration. |
-| `expirationOffset` | `integer` |  | If the expiration type is not specified_date then this field is the offset amount. |
-| `expirationType` | `string` |  | Defines the rule for expiration date calculation. |
-| `id` | `string` |  | The unique identifier for this pool. |
-| `identityGroupId` | `string` |  | The identity group of this pool. |
+| `expirationDate` | `string` |  | The date and time when new MAC registrations expire. It must be in the future. Required when expirationEnabled is true and expirationType is SPECIFIED_DATE. |
+| `expirationEnabled` | `boolean` |  | Whether new MAC registrations in this pool get an expiration date. When it is true, expirationType is required. |
+| `expirationOffset` | `integer` |  | The number of time units, in the unit that expirationType names, after which a new MAC registration expires. Required when expirationEnabled is true and expirationType is one of the AFTER_TIME types, such as DAYS_AFTER_TIME. |
+| `expirationType` | `string` |  | The rule that sets the expiration date of a new MAC registration. Required when expirationEnabled is true. |
+| `id` | `string` |  | The unique identifier for this pool. Set by the service. |
+| `identityGroupId` | `string` |  | The identity group of this pool. When the pool is created through an identity group, the identity group in the path replaces this value. |
 | `identityId` | `string` |  | The single identity policy of this pool. |
-| `isReferenced` | `boolean` |  | This pool is referenced by an identity group and cannot be deleted. |
+| `isReferenced` | `boolean` |  | Whether the pool has any associations, such as identities or switches. Set by the service. |
 | `name` | `string` | ✓ | The unique reference name of the pool. |
-| `networkCount` | `integer` |  | Number of networks associated with this pool. |
+| `networkCount` | `integer` |  | The number of wireless networks associated with this pool. Set by the service. |
 | `policySetId` | `string` |  | The policy set of this pool. |
-| `registrationCount` | `integer` |  | Number of registrations in the pool. |
-| `ssidRegex` | `string` |  | A regex to determine which SSIDs this registration pool will allows access to. |
+| `registrationCount` | `integer` |  | The number of MAC registrations in the pool. Set by the service. |
+| `ssidRegex` | `string` |  | A regular expression that selects the SSIDs this registration pool allows access to. |
+| `switchAAACount` | `integer` |  | The number of switch AAA associations for this pool. Set by the service. |
 
 
 **Responses:**
@@ -358,7 +440,7 @@ operationId: `createPool`
 
 **Search Registration Pools by Criteria**
 
-Search the registration pools by the criteria.
+Search the registration pools in the tenant for the pools that match the criteria in the body, one page at a time. The call changes nothing.
 
 operationId: `searchPools`
 
@@ -367,22 +449,24 @@ operationId: `searchPools`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `page` | query |  | `integer` | Page index starting from 0 (0..N) |
-| `size` | query |  | `integer` | The size of the page to be returned |
-| `sort` | query |  | `array` | Sorting criteria in the format: property,(asc\|desc). Default sort order is ascending. Multiple sort criteria are supported. |
+| `page` | query |  | `integer` | The index of the page to return. Pages start at 0, and the default is 0. A negative value, or a value that is not a number, is treated as 0. |
+| `size` | query |  | `integer` | The number of items on each page, from 1 to 2000. The default is 20. A value above 2000 is treated as 2000. A value below 1, or a value that is not a number, is treated as 20. |
+| `sort` | query |  | `array` | The property to sort by, optionally followed by a comma and asc or desc, for example name,desc. The direction defaults to asc. Repeat the parameter to sort by more than one property. When sort is omit |
 
 
 **Request Body:** `MAC_Registration_SearchDto`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `dataOption` | `string` |  | The data option for the search. |
-| `searchCriteriaList` | `array` |  | The list of search criteria. |
+| `dataOption` | `string` | ✓ | How the criteria combine. The value all, in lower case, means that a result must match every criterion. |
+| `searchCriteriaList` | `array` |  | The criteria that the results must match. When the list is omitted or empty, the query returns everything in its scope: every pool in the tenant, or every MAC registration in the pool. |
 
 
 **Responses:**
 
-- `200` Registration pools → `MAC_Registration_PagePool`
+- `200` One page of the registration pools that match the criteria. → `MAC_Registration_PagePool`
+- `400` The request body is not valid JSON or does not match the query schema. → `MAC_Registration_ApiError`
+- `401` The request does not identify a tenant, for example because the bearer token is missing. The response has no body.
 
 
 ---
@@ -400,7 +484,7 @@ operationId: `deletePool`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | Registration pool id |
+| `id` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Responses:**
@@ -418,7 +502,7 @@ operationId: `deletePool`
 
 **Returns the Specific Registration Pool**
 
-Return the specific registration pool.
+Return one registration pool by its identifier, including its expiration settings and its registration and network counts. The call changes nothing.
 
 operationId: `getPoolById`
 
@@ -427,14 +511,14 @@ operationId: `getPoolById`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | Registration pool id |
+| `id` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Responses:**
 
-- `200` Registration pool → `MAC_Registration_Pool`
-- `400` Invalid id supplied → `MAC_Registration_ApiError`
-- `404` Registration pool not found → `MAC_Registration_ApiError`
+- `200` The registration pool. → `MAC_Registration_Pool`
+- `400` The pool identifier is not a UUID. → `MAC_Registration_ApiError`
+- `404` No registration pool has this identifier. The response has no body.
 
 
 ---
@@ -452,31 +536,32 @@ operationId: `updatePool`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | Registration pool id |
+| `id` | path | ✓ | `string` | The identifier of the registration pool. |
 
 
 **Request Body:** `MAC_Registration_Pool`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `_links` | `MAC_Registration_Links` |  |  |
+| `_links` | `MAC_Registration_Links` |  | Hypermedia links to related resources, such as the self link of this resource. Set by the service. |
 | `autoCleanup` | `boolean` |  | A toggle determining whether MAC registrations that are 24 hours past the expiration time will be automatically removed from the pool. |
-| `createdDate` | `string` |  | The created date of this pool. |
+| `createdDate` | `string` |  | The date and time when this pool was created. Set by the service. |
 | `defaultAccess` | `string` |  | The type of default access. |
 | `description` | `string` |  | A description of the pool. |
-| `expirationDate` | `string` |  | If the expiration type is specified_date then this field is the related date. |
-| `expirationEnabled` | `boolean` |  | If the expiration setting is enabled for new MAC registration. |
-| `expirationOffset` | `integer` |  | If the expiration type is not specified_date then this field is the offset amount. |
-| `expirationType` | `string` |  | Defines the rule for expiration date calculation. |
-| `id` | `string` |  | The unique identifier for this pool. |
-| `identityGroupId` | `string` |  | The identity group of this pool. |
+| `expirationDate` | `string` |  | The date and time when new MAC registrations expire. It must be in the future. Required when expirationEnabled is true and expirationType is SPECIFIED_DATE. |
+| `expirationEnabled` | `boolean` |  | Whether new MAC registrations in this pool get an expiration date. When it is true, expirationType is required. |
+| `expirationOffset` | `integer` |  | The number of time units, in the unit that expirationType names, after which a new MAC registration expires. Required when expirationEnabled is true and expirationType is one of the AFTER_TIME types, such as DAYS_AFTER_TIME. |
+| `expirationType` | `string` |  | The rule that sets the expiration date of a new MAC registration. Required when expirationEnabled is true. |
+| `id` | `string` |  | The unique identifier for this pool. Set by the service. |
+| `identityGroupId` | `string` |  | The identity group of this pool. When the pool is created through an identity group, the identity group in the path replaces this value. |
 | `identityId` | `string` |  | The single identity policy of this pool. |
-| `isReferenced` | `boolean` |  | This pool is referenced by an identity group and cannot be deleted. |
+| `isReferenced` | `boolean` |  | Whether the pool has any associations, such as identities or switches. Set by the service. |
 | `name` | `string` | ✓ | The unique reference name of the pool. |
-| `networkCount` | `integer` |  | Number of networks associated with this pool. |
+| `networkCount` | `integer` |  | The number of wireless networks associated with this pool. Set by the service. |
 | `policySetId` | `string` |  | The policy set of this pool. |
-| `registrationCount` | `integer` |  | Number of registrations in the pool. |
-| `ssidRegex` | `string` |  | A regex to determine which SSIDs this registration pool will allows access to. |
+| `registrationCount` | `integer` |  | The number of MAC registrations in the pool. Set by the service. |
+| `ssidRegex` | `string` |  | A regular expression that selects the SSIDs this registration pool allows access to. |
+| `switchAAACount` | `integer` |  | The number of switch AAA associations for this pool. Set by the service. |
 
 
 **Responses:**
@@ -493,7 +578,7 @@ operationId: `updatePool`
 
 **Remove Policy Set from Pool**
 
-Remove the policy set id from the registration pool.
+Remove the policy set from the registration pool, so that the pool has no policy set.
 
 operationId: `macPoolRemovePolicySetId`
 
@@ -502,13 +587,13 @@ operationId: `macPoolRemovePolicySetId`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | Registration pool id |
-| `policySetId` | path | ✓ | `string` | Policy set id |
+| `id` | path | ✓ | `string` | The identifier of the registration pool. |
+| `policySetId` | path | ✓ | `string` | The identifier of the policy set to remove. The service does not compare it with the policy set of the pool, and removes whichever policy set the pool has. |
 
 
 **Responses:**
 
-- `202` The remove request has been accepted and is in progress → `MAC_Registration_OperationResponse`
+- `202` The service has accepted the request and will remove the policy set from the pool asynchronously. The body has the request identifier. Repeating the request has no further effect. → `MAC_Registration_OperationResponse`
 - `404` Registration pool not found → `MAC_Registration_ApiError`
 
 
@@ -518,7 +603,7 @@ operationId: `macPoolRemovePolicySetId`
 
 **Change Policy Set for Pool**
 
-Update the policy set id for the registration pool.
+Assign the policy set to the registration pool, replacing any policy set that the pool already has. The request has no body. The service does not check that the policy set exists.
 
 operationId: `macPoolUpdatePolicySetId`
 
@@ -527,108 +612,14 @@ operationId: `macPoolUpdatePolicySetId`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `id` | path | ✓ | `string` | Registration pool id |
-| `policySetId` | path | ✓ | `string` | Policy set id |
+| `id` | path | ✓ | `string` | The identifier of the registration pool. |
+| `policySetId` | path | ✓ | `string` | The identifier of the policy set to assign to the pool. |
 
 
 **Responses:**
 
-- `202` The update request has been accepted and is in progress → `MAC_Registration_OperationResponse`
+- `202` The service has accepted the request and will assign the policy set to the pool asynchronously. The body has the request identifier. Repeating the request with the same policy set has no further effect. → `MAC_Registration_OperationResponse`
 - `404` Registration pool not found → `MAC_Registration_ApiError`
-
-
----
-
-
-
-## Assign Registration Pool Identity Group
-
-*Operations for associating registration pools with identity groups. Registration pools can be associated with identity groups to control which devices can access the pools.*
-
-
-*1 endpoint*
-
-
-### `POST` `/identityGroups/{identityGroupId}/macRegistrationPools`
-
-**Create Pool with Identity Group**
-
-Create a registration pool with the identity group.
-
-operationId: `createPoolWithIdentityGroup`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `identityGroupId` | path | ✓ | `string` | The identity group to create |
-
-
-**Request Body:** `MAC_Registration_Pool`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `_links` | `MAC_Registration_Links` |  |  |
-| `autoCleanup` | `boolean` |  | A toggle determining whether MAC registrations that are 24 hours past the expiration time will be automatically removed from the pool. |
-| `createdDate` | `string` |  | The created date of this pool. |
-| `defaultAccess` | `string` |  | The type of default access. |
-| `description` | `string` |  | A description of the pool. |
-| `expirationDate` | `string` |  | If the expiration type is specified_date then this field is the related date. |
-| `expirationEnabled` | `boolean` |  | If the expiration setting is enabled for new MAC registration. |
-| `expirationOffset` | `integer` |  | If the expiration type is not specified_date then this field is the offset amount. |
-| `expirationType` | `string` |  | Defines the rule for expiration date calculation. |
-| `id` | `string` |  | The unique identifier for this pool. |
-| `identityGroupId` | `string` |  | The identity group of this pool. |
-| `identityId` | `string` |  | The single identity policy of this pool. |
-| `isReferenced` | `boolean` |  | This pool is referenced by an identity group and cannot be deleted. |
-| `name` | `string` | ✓ | The unique reference name of the pool. |
-| `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `policySetId` | `string` |  | The policy set of this pool. |
-| `registrationCount` | `integer` |  | Number of registrations in the pool. |
-| `ssidRegex` | `string` |  | A regex to determine which SSIDs this registration pool will allows access to. |
-
-
-**Responses:**
-
-- `202` The registration pool create request is in progress → `MAC_Registration_OperationResponse`
-- `400` Invalid pool content → `MAC_Registration_ApiError`
-
-
----
-
-
-
-## Wifi Network
-
-*Operations for managing WiFi network associations with registration pools. Networks can be associated with pools to control which networks devices can access.*
-
-
-*1 endpoint*
-
-
-### `GET` `/wifiNetworks/{networkId}/macRegistrationPools`
-
-**Get Pools by Network ID**
-
-Get the registration pools by the network id.
-
-operationId: `getPoolsByNetworkId`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `networkId` | path | ✓ | `string` | Wifi network id |
-| `page` | query |  | `integer` | Page index starting from 0 (0..N) |
-| `size` | query |  | `integer` | The size of the page to be returned |
-| `sort` | query |  | `array` | Sorting criteria in the format: property,(asc\|desc). Default sort order is ascending. Multiple sort criteria are supported. |
-
-
-**Responses:**
-
-- `200` Registration pools → `MAC_Registration_PagePool`
 
 
 ---

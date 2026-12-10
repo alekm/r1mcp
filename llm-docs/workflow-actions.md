@@ -5,12 +5,12 @@
 ---
 
 
-## Enrollment Action API
+## Workflow Actions
 
-*Manages enrollment actions for workflow configuration.*
+*Manages enrollment actions for specific action types.*
 
 
-*6 endpoints*
+*10 endpoints*
 
 
 ### `GET` `/enrollmentActions`
@@ -55,6 +55,113 @@ operationId: `createEnrollmentActions`
 
 - `202` Accepted → `Workflow_Actions_AcceptedResponse`
 - `400` Bad request → `Workflow_Actions_ErrorResource`
+- `500` Internal server error → `Workflow_Actions_ErrorResource`
+
+
+---
+
+### `GET` `/enrollmentActions/actionTypes/{actionType}`
+
+**Get Enrollment Actions by Type**
+
+Gets all enrollment action configurations for a specific action type.
+
+operationId: `getAllEnrollmentActionByType`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `size` | query |  | `integer` | Number of records in a page. Will be defaulted to 20 if not specified or found invalid. |
+| `page` | query |  | `integer` | The page to retrieve (starts at zero). Will be defaulted to 0 if not specified or found invalid |
+| `sort` | query |  | `string` | The field names to sort with. Comma separated from the sort order (asc or desc). |
+| `actionType` | path | ✓ | `string` | Action Type |
+
+
+**Responses:**
+
+- `200` Ok → `Workflow_Actions_Page`
+- `500` Internal server error → `Workflow_Actions_ErrorResource`
+
+
+---
+
+### `POST` `/enrollmentActions/files`
+
+**Upload File**
+
+Allows user to upload file.
+
+operationId: `uploadFile`
+
+
+**Request Body:** Yes
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `fileDetails` | `Workflow_Actions_FileUploadDto` | ✓ |  |
+| `fileToUpload` | `string` | ✓ | File to be uploaded |
+
+
+**Responses:**
+
+- `200` Uploaded → `Workflow_Actions_FileUploadResponseDto`
+- `201` Created → `Workflow_Actions_FileUploadResponseDto`
+- `400` Bad request → `Workflow_Actions_ErrorResource`
+- `500` Internal server error → `Workflow_Actions_ErrorResource`
+
+
+---
+
+### `DELETE` `/enrollmentActions/files/{fileId}`
+
+**Delete File**
+
+Deletes the specified enrollment action file.
+
+operationId: `DeleteFile`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `fileId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` OK
+- `204` No Content
+- `400` Bad request → `Workflow_Actions_ErrorResource`
+- `404` Not found → `Workflow_Actions_ErrorResource`
+- `500` Internal server error → `Workflow_Actions_ErrorResource`
+
+
+---
+
+### `GET` `/enrollmentActions/files/{fileId}`
+
+**Get Signed URL for Download**
+
+Get signed URL for download.
+
+operationId: `getSignedUrlForDownload`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `fileId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok → `Workflow_Actions_FileResponseDto`
+- `400` Bad request → `Workflow_Actions_ErrorResource`
+- `404` Not found → `Workflow_Actions_ErrorResource`
 - `500` Internal server error → `Workflow_Actions_ErrorResource`
 
 
@@ -170,133 +277,6 @@ operationId: `editEnrollmentActions`
 - `202` Accepted → `Workflow_Actions_EntityModel`
 - `204` No Content → `Workflow_Actions_EntityModelAcceptedResponse`
 - `400` Bad request → `Workflow_Actions_ErrorResource`
-- `500` Internal server error → `Workflow_Actions_ErrorResource`
-
-
----
-
-
-
-## Enrollment Action Files API
-
-*Manages enrollment action files.*
-
-
-*3 endpoints*
-
-
-### `POST` `/enrollmentActions/files`
-
-**Upload File**
-
-Allows user to upload file.
-
-operationId: `uploadFile`
-
-
-**Request Body:** Yes
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `fileDetails` | `Workflow_Actions_FileUploadDto` | ✓ |  |
-| `fileToUpload` | `string` | ✓ | File to be uploaded |
-
-
-**Responses:**
-
-- `200` Uploaded → `Workflow_Actions_FileUploadResponseDto`
-- `201` Created → `Workflow_Actions_FileUploadResponseDto`
-- `400` Bad request → `Workflow_Actions_ErrorResource`
-- `500` Internal server error → `Workflow_Actions_ErrorResource`
-
-
----
-
-### `DELETE` `/enrollmentActions/files/{fileId}`
-
-**Delete File**
-
-Deletes the specified enrollment action file.
-
-operationId: `DeleteFile`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `fileId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` OK
-- `204` No Content
-- `400` Bad request → `Workflow_Actions_ErrorResource`
-- `404` Not found → `Workflow_Actions_ErrorResource`
-- `500` Internal server error → `Workflow_Actions_ErrorResource`
-
-
----
-
-### `GET` `/enrollmentActions/files/{fileId}`
-
-**Get Signed URL for Download**
-
-Get signed URL for download.
-
-operationId: `getSignedUrlForDownload`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `fileId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok → `Workflow_Actions_FileResponseDto`
-- `400` Bad request → `Workflow_Actions_ErrorResource`
-- `404` Not found → `Workflow_Actions_ErrorResource`
-- `500` Internal server error → `Workflow_Actions_ErrorResource`
-
-
----
-
-
-
-## Enrollment Action Type API
-
-*Manages enrollment actions for specific action types.*
-
-
-*1 endpoint*
-
-
-### `GET` `/enrollmentActions/actionTypes/{actionType}`
-
-**Get Enrollment Actions by Type**
-
-Gets all enrollment action configurations for a specific action type.
-
-operationId: `getAllEnrollmentActionByType`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `size` | query |  | `integer` | Number of records in a page. Will be defaulted to 20 if not specified or found invalid. |
-| `page` | query |  | `integer` | The page to retrieve (starts at zero). Will be defaulted to 0 if not specified or found invalid |
-| `sort` | query |  | `string` | The field names to sort with. Comma separated from the sort order (asc or desc). |
-| `actionType` | path | ✓ | `string` | Action Type |
-
-
-**Responses:**
-
-- `200` Ok → `Workflow_Actions_Page`
 - `500` Internal server error → `Workflow_Actions_ErrorResource`
 
 

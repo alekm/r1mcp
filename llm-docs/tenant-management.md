@@ -5,13 +5,40 @@
 ---
 
 
-## Notification Recipient
+## Notifications
 
-*Manage notification recipient configurations for tenants.*
+*Manage notification recipients and delivery endpoints.*
 
 
-*4 endpoints*
+*5 endpoints*
 
+
+### `POST` `/tenants/mobilePushNotifications`
+
+**Add Mobile Push Notification**
+
+Add mobile push notification.
+
+operationId: `addMobilePushNotifications`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `app` | query |  | `string` |  |
+
+
+**Request Body:** `Tenant_Management_MobilePushNotificationEndpoint`
+
+
+**Responses:**
+
+- `200` OK → `Tenant_Management_OperationResponseMobilePushNotificationEndpoint`
+- `415` Unsupported Media Type
+
+
+---
 
 ### `DELETE` `/tenants/notificationRecipients`
 
@@ -124,12 +151,12 @@ operationId: `queryNotificationRecipients`
 
 
 
-## Administrator
+## Users
 
-*Manage administrator accounts and roles.*
+*Manage administrator accounts, roles, and user profile settings.*
 
 
-*7 endpoints*
+*10 endpoints*
 
 
 ### `DELETE` `/admins`
@@ -347,15 +374,203 @@ operationId: `getAdminById`
 
 ---
 
+### `GET` `/tenants/accounts`
+
+**Get Account**
+
+Get account details for the authenticated administrator.
+
+operationId: `getAccountDetails`
 
 
-## Delegation
+**Responses:**
 
-*Manage tenant delegation access rights.*
+- `200` OK → `Tenant_Management_AccountInfo`
 
 
-*7 endpoints*
+---
 
+### `GET` `/tenants/userProfiles`
+
+**Get User Profile**
+
+Get user profile for the authenticated administrator.
+
+operationId: `getUserProfile`
+
+
+**Responses:**
+
+- `200` OK → `Tenant_Management_UserProfile`
+- `415` Unsupported Media Type
+
+
+---
+
+### `PUT` `/tenants/userProfiles`
+
+**Update User Profile**
+
+Update user profile settings for the authenticated administrator.
+
+operationId: `updateUser`
+
+
+**Request Body:** `Tenant_Management_UserProfile`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `adminId` | `string` |  | Administrator identifier unique to this administrator account. |
+| `allowedRegions` | `array` |  | Regions are the continents to which the user is allowed. Currently permitted regions are North America, European Union and Asia. |
+| `alphaStatus` | `string` |  | Alpha feature access status for the administrator. |
+| `companyName` | `string` |  | Company name associated with the administrator's account. |
+| `customRoleName` | `string` |  | Custom role name assigned to the administrator. |
+| `customRoleType` | `string` |  | Custom role type defining the administrator's permissions. |
+| `dateFormat` | `string` | ✓ | Date format preference for displaying dates in the user interface. |
+| `delegatedDogfood` | `boolean` |  | Delegation to a dog food account (internal RUCKUS test accounts, named per the saying, eat your own dog food). |
+| `detailLevel` | `string` | ✓ | Detail level for event log information displayed to the administrator. |
+| `dogfood` | `boolean` |  | Flag indicating whether this is a RUCKUS internal dog food account. |
+| `edgeBeta` | `string` |  | Edge beta feature access level for the administrator. |
+| `email` | `string` |  | Email address of the administrator user. |
+| `externalId` | `string` |  | External identifier for the user from the identity management system. |
+| `firstName` | `string` |  | First name of the administrator user. |
+| `hasSupportReadOnlyDelegations` | `boolean` |  | Flag indicating whether active SUPPORT_READ_ONLY delegations exist for this user. |
+| `lastName` | `string` |  | Last name of the administrator user. |
+| `newDateFormat` | `string` |  | New date format string for customizing date display. |
+| `phoneNumber` | `string` |  | Phone number associated with the administrator account. |
+| `preferredLanguage` | `string` |  | Preferred language code for the user interface display. |
+| `preferredNotifications` | `Tenant_Management_PreferredNotifications` |  | Preferred notification delivery methods for the administrator. |
+| `privilegeGroupName` | `string` |  | Privilege group name defining the administrator's access level. |
+| `privilegeGroupType` | `string` |  | Privilege group type categorizing the administrator's permissions. |
+| `pver` | `string` |  | Protocol version for API compatibility. |
+| `region` | `string` |  | Current geographic region for the user's API access. |
+| `role` | `string` |  | Deprecated administrator role name for backward compatibility. |
+| *… 7 more fields* | | | |
+
+
+**Responses:**
+
+- `200` Accepted → `Tenant_Management_OperationResponseUserProfile`
+- `415` Unsupported Media Type
+- `500` Internal Server Error → `Tenant_Management_OperationResponseUserProfile`
+
+
+---
+
+
+
+## Tenant management
+
+*Manage tenant accounts, configurations, delegation, and authentication.*
+
+
+*16 endpoints*
+
+
+### `GET` `/tenants/authentications`
+
+**Get Authentications**
+
+Get all authentication configurations for the tenant.
+
+operationId: `getAuthentications`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `withExtendedRole` | query |  | `boolean` |  |
+
+
+**Responses:**
+
+- `200` OK
+- `415` Unsupported Media Type
+
+
+---
+
+### `POST` `/tenants/authentications`
+
+**Add Authentication**
+
+Add a new authentication configuration for the tenant.
+
+operationId: `addAuthentication`
+
+
+**Request Body:** `Tenant_Management_AuthenticationInfo`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `authenticationType` | `string` | ✓ | Type of authentication method (e.g., OAuth, SAML, local). |
+| `authorizationURL` | `string` |  | URL for OAuth authorization endpoint. |
+| `clientID` | `string` |  | OAuth client identifier used for authentication. |
+| `clientIDStatus` | `string` |  | Status of the client ID configuration. |
+| `clientSecret` | `string` |  | OAuth client secret for secure authentication. |
+| `domains` | `array` |  | List of email domains associated with this authentication configuration. |
+| `id` | `string` |  |  |
+| `name` | `string` | ✓ | Name of the authentication configuration. |
+| `parentTenantId` | `string` |  | Parent tenant identifier for hierarchical authentication configuration. |
+| `samlEncryptionCertificateId` | `string` |  | Identifier for the certificate used for SAML encryption. |
+| `samlEncryptionPrivateKey` | `string` |  | Private key content for SAML encryption. |
+| `samlEncryptionPublicCertificate` | `string` |  | Public certificate content for SAML encryption. |
+| `samlFileType` | `string` |  | Type of SAML file (metadata or certificate). |
+| `samlFileURL` | `string` |  | URL to the SAML metadata or configuration file. |
+| `samlSignatureEnabled` | `boolean` |  | Indicates whether SAML signature validation is enabled. |
+| `scopes` | `string` |  | OAuth scopes defining the level of access requested. |
+| `tokenURL` | `string` |  | URL for obtaining OAuth tokens. |
+
+
+**Responses:**
+
+- `200` OK → `Tenant_Management_AuthenticationInfo`
+- `415` Unsupported Media Type
+
+
+---
+
+### `GET` `/tenants/betaFeatures`
+
+**Get Beta Feature Identifiers**
+
+Get list of beta features.
+
+operationId: `getFeatureIds`
+
+
+**Responses:**
+
+- `200` OK → `Tenant_Management_BetaFeatureResponse`
+- `415` Unsupported Media Type
+
+
+---
+
+### `PUT` `/tenants/betaFeatures`
+
+**Update Beta Feature Identifiers**
+
+Update beta feature identifiers.
+
+operationId: `updateFeatureIds`
+
+
+**Request Body:** `Tenant_Management_BetaFeatureRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `betaFeatureIds` | `array` |  | Set of beta feature identifiers to configure. |
+
+
+**Responses:**
+
+- `200` OK → `Tenant_Management_BetaFeatureResponse`
+- `415` Unsupported Media Type
+
+
+---
 
 ### `GET` `/tenants/delegations`
 
@@ -490,52 +705,6 @@ operationId: `acceptOrRejectDelegation`
 
 ---
 
-### `DELETE` `/tenants/supportDelegations`
-
-**Revoke Access**
-
-Revoke RUCKUS customer support's access to my account.
-
-operationId: `deleteSupportDelegation`
-
-
-**Responses:**
-
-- `202` Accepted → `Tenant_Management_OperationResponseVoid`
-- `415` Unsupported Media Type
-- `500` Internal Server Error → `Tenant_Management_OperationResponseVoid`
-
-
----
-
-### `POST` `/tenants/supportDelegations`
-
-**Grant Access**
-
-Grant RUCKUS customer support access to my account.
-
-operationId: `inviteSupport`
-
-
-**Responses:**
-
-- `202` Accepted → `Tenant_Management_OperationResponseDelegation`
-- `415` Unsupported Media Type
-- `500` Internal Server Error → `Tenant_Management_OperationResponseDelegation`
-
-
----
-
-
-
-## Privacy Features
-
-*Manage tenant privacy feature settings.*
-
-
-*3 endpoints*
-
-
 ### `GET` `/tenants/privacySettings`
 
 **Get Configured Privacy Settings**
@@ -606,150 +775,6 @@ operationId: `postPrivacySettings`
 
 ---
 
-
-
-## User Profile
-
-*Manage administrator user profile settings.*
-
-
-*3 endpoints*
-
-
-### `GET` `/tenants/accounts`
-
-**Get Account**
-
-Get account details for the authenticated administrator.
-
-operationId: `getAccountDetails`
-
-
-**Responses:**
-
-- `200` OK → `Tenant_Management_AccountInfo`
-
-
----
-
-### `GET` `/tenants/userProfiles`
-
-**Get User Profile**
-
-Get user profile for the authenticated administrator.
-
-operationId: `getUserProfile`
-
-
-**Responses:**
-
-- `200` OK → `Tenant_Management_UserProfile`
-- `415` Unsupported Media Type
-
-
----
-
-### `PUT` `/tenants/userProfiles`
-
-**Update User Profile**
-
-Update user profile settings for the authenticated administrator.
-
-operationId: `updateUser`
-
-
-**Request Body:** `Tenant_Management_UserProfile`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `adminId` | `string` |  | Administrator identifier unique to this administrator account. |
-| `allowedRegions` | `array` |  | Regions are the continents to which the user is allowed. Currently permitted regions are North America, European Union and Asia. |
-| `alphaStatus` | `string` |  | Alpha feature access status for the administrator. |
-| `companyName` | `string` |  | Company name associated with the administrator's account. |
-| `customRoleName` | `string` |  | Custom role name assigned to the administrator. |
-| `customRoleType` | `string` |  | Custom role type defining the administrator's permissions. |
-| `dateFormat` | `string` | ✓ | Date format preference for displaying dates in the user interface. |
-| `delegatedDogfood` | `boolean` |  | Delegation to a dog food account (internal RUCKUS test accounts, named per the saying, eat your own dog food). |
-| `detailLevel` | `string` | ✓ | Detail level for event log information displayed to the administrator. |
-| `dogfood` | `boolean` |  | Flag indicating whether this is a RUCKUS internal dog food account. |
-| `edgeBeta` | `string` |  | Edge beta feature access level for the administrator. |
-| `email` | `string` |  | Email address of the administrator user. |
-| `externalId` | `string` |  | External identifier for the user from the identity management system. |
-| `firstName` | `string` |  | First name of the administrator user. |
-| `hasSupportReadOnlyDelegations` | `boolean` |  | Flag indicating whether active SUPPORT_READ_ONLY delegations exist for this user. |
-| `lastName` | `string` |  | Last name of the administrator user. |
-| `newDateFormat` | `string` |  | New date format string for customizing date display. |
-| `phoneNumber` | `string` |  | Phone number associated with the administrator account. |
-| `preferredLanguage` | `string` |  | Preferred language code for the user interface display. |
-| `preferredNotifications` | `Tenant_Management_PreferredNotifications` |  | Preferred notification delivery methods for the administrator. |
-| `privilegeGroupName` | `string` |  | Privilege group name defining the administrator's access level. |
-| `privilegeGroupType` | `string` |  | Privilege group type categorizing the administrator's permissions. |
-| `pver` | `string` |  | Protocol version for API compatibility. |
-| `region` | `string` |  | Current geographic region for the user's API access. |
-| `role` | `string` |  | Deprecated administrator role name for backward compatibility. |
-| *… 7 more fields* | | | |
-
-
-**Responses:**
-
-- `200` Accepted → `Tenant_Management_OperationResponseUserProfile`
-- `415` Unsupported Media Type
-- `500` Internal Server Error → `Tenant_Management_OperationResponseUserProfile`
-
-
----
-
-
-
-## Tenant
-
-*Manage tenant accounts and configurations.*
-
-
-*6 endpoints*
-
-
-### `GET` `/tenants/betaFeatures`
-
-**Get Beta Feature Identifiers**
-
-Get list of beta features.
-
-operationId: `getFeatureIds`
-
-
-**Responses:**
-
-- `200` OK → `Tenant_Management_BetaFeatureResponse`
-- `415` Unsupported Media Type
-
-
----
-
-### `PUT` `/tenants/betaFeatures`
-
-**Update Beta Feature Identifiers**
-
-Update beta feature identifiers.
-
-operationId: `updateFeatureIds`
-
-
-**Request Body:** `Tenant_Management_BetaFeatureRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `betaFeatureIds` | `array` |  | Set of beta feature identifiers to configure. |
-
-
-**Responses:**
-
-- `200` OK → `Tenant_Management_BetaFeatureResponse`
-- `415` Unsupported Media Type
-
-
----
-
 ### `GET` `/tenants/self`
 
 **Get Tenant**
@@ -796,7 +821,7 @@ operationId: `updateTenant`
 | `newIdmId` | `string` |  | New identity management identifier for the tenant. |
 | `requestId` | `string` |  | Unique identifier for tracking this API request. |
 | `response` | `string` |  | Response message or status from the operation. |
-| `subscribes` | `string` |  | Notification subscription preferences for the tenant. |
+| `subscribes` | `string` |  | Notification subscription preferences for the tenant. Deprecated; scheduled for removal on 03/30/2027. Use the notification profile APIs instead. |
 | `tenantName` | `string` |  | Name of the tenant or organization. |
 | `userName` | `string` |  | Username of the person performing the operation. |
 | `var` | `boolean` |  | Indicates whether this tenant is a value added reseller. |
@@ -809,147 +834,38 @@ operationId: `updateTenant`
 
 ---
 
-### `GET` `/tenants/subscriptionPreferences`
+### `DELETE` `/tenants/supportDelegations`
 
-**Get subscription preferences**
+**Revoke Access**
 
-Get tenant subscription display preferences from the tenant preferences column.
+Revoke RUCKUS customer support's access to my account.
 
-operationId: `getSubscriptionPreferences`
+operationId: `deleteSupportDelegation`
 
 
 **Responses:**
 
-- `200` OK → `Tenant_Management_TenantSubscriptionPreferencesDTO`
+- `202` Accepted → `Tenant_Management_OperationResponseVoid`
+- `415` Unsupported Media Type
+- `500` Internal Server Error → `Tenant_Management_OperationResponseVoid`
 
 
 ---
 
-### `PUT` `/tenants/subscriptionPreferences`
+### `POST` `/tenants/supportDelegations`
 
-**Update subscription preferences**
+**Grant Access**
 
-Update tenant subscription display preferences in the tenant preferences column.
+Grant RUCKUS customer support access to my account.
 
-operationId: `updateSubscriptionPreferences`
-
-
-**Request Body:** `Tenant_Management_TenantSubscriptionPreferencesDTO`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `subscription` | `Tenant_Management_SubscriptionPreferences` |  | Subscription visibility and messaging preferences. |
+operationId: `inviteSupport`
 
 
 **Responses:**
 
-- `204` No Content
+- `202` Accepted → `Tenant_Management_OperationResponseDelegation`
 - `415` Unsupported Media Type
-
-
----
-
-
-
-## authentication-controller
-
-*2 endpoints*
-
-
-### `GET` `/tenants/authentications`
-
-**Get Authentications**
-
-Get all authentication configurations for the tenant.
-
-operationId: `getAuthentications`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `withExtendedRole` | query |  | `boolean` |  |
-
-
-**Responses:**
-
-- `200` OK
-- `415` Unsupported Media Type
-
-
----
-
-### `POST` `/tenants/authentications`
-
-**Add Authentication**
-
-Add a new authentication configuration for the tenant.
-
-operationId: `addAuthentication`
-
-
-**Request Body:** `Tenant_Management_AuthenticationInfo`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `authenticationType` | `string` | ✓ | Type of authentication method (e.g., OAuth, SAML, local). |
-| `authorizationURL` | `string` |  | URL for OAuth authorization endpoint. |
-| `clientID` | `string` |  | OAuth client identifier used for authentication. |
-| `clientIDStatus` | `string` |  | Status of the client ID configuration. |
-| `clientSecret` | `string` |  | OAuth client secret for secure authentication. |
-| `domains` | `array` |  | List of email domains associated with this authentication configuration. |
-| `id` | `string` |  |  |
-| `name` | `string` | ✓ | Name of the authentication configuration. |
-| `parentTenantId` | `string` |  | Parent tenant identifier for hierarchical authentication configuration. |
-| `samlEncryptionCertificateId` | `string` |  | Identifier for the certificate used for SAML encryption. |
-| `samlEncryptionPrivateKey` | `string` |  | Private key content for SAML encryption. |
-| `samlEncryptionPublicCertificate` | `string` |  | Public certificate content for SAML encryption. |
-| `samlFileType` | `string` |  | Type of SAML file (metadata or certificate). |
-| `samlFileURL` | `string` |  | URL to the SAML metadata or configuration file. |
-| `samlSignatureEnabled` | `boolean` |  | Indicates whether SAML signature validation is enabled. |
-| `scopes` | `string` |  | OAuth scopes defining the level of access requested. |
-| `tokenURL` | `string` |  | URL for obtaining OAuth tokens. |
-
-
-**Responses:**
-
-- `200` OK → `Tenant_Management_AuthenticationInfo`
-- `415` Unsupported Media Type
-
-
----
-
-
-
-## acx-mobile-push-notification-endpoint-controller
-
-*1 endpoint*
-
-
-### `POST` `/tenants/mobilePushNotifications`
-
-**Add Mobile Push Notification**
-
-Add mobile push notification.
-
-operationId: `addMobilePushNotifications`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `app` | query |  | `string` |  |
-
-
-**Request Body:** `Tenant_Management_MobilePushNotificationEndpoint`
-
-
-**Responses:**
-
-- `200` OK → `Tenant_Management_OperationResponseMobilePushNotificationEndpoint`
-- `415` Unsupported Media Type
+- `500` Internal Server Error → `Tenant_Management_OperationResponseDelegation`
 
 
 ---

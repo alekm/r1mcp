@@ -5,39 +5,13 @@
 ---
 
 
-## APIs for DPSK Service
+## DPSK Management
 
-*Operations for managing DPSK pools, including create, update, delete, and policy management.*
-
-
-*13 endpoints*
+*Operations for managing DPSK pools, passphrases, devices, and identity group scoped passphrases.*
 
 
-### `GET` `/dpskServices`
+*29 endpoints*
 
-**Get DPSK Pools**
-
-This method will be removed no sooner than 08/31/2026. The following URL /dpskServices/query can be used for this content.
-
-operationId: `listAllDpskPools`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `name` | query |  | `string` | Filter by dpsk service name |
-| `networkId` | query |  | `string` | Filter by associated wifi network |
-| `locked` | query |  | `boolean` | Filter by association status. true if locked by other service |
-| `pageable` | query | ✓ | `DPSK_Service_Pageable` | parameters for paging |
-
-
-**Responses:**
-
-- `200` DPSK pools → `DPSK_Service_Page`
-
-
----
 
 ### `POST` `/dpskServices`
 
@@ -64,12 +38,15 @@ operationId: `createDpskPool_1`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -96,7 +73,7 @@ operationId: `queryDpskPoolsV1_2`
 |-------|------|:--------:|-------------|
 | `fields` | `array` |  | List of field names to include in the response. |
 | `filters` | `DPSK_Service_DpskPoolFilters` |  | Filter criteria used to query DPSK pools. |
-| `page` | `integer` |  | Page number, starting from index 0. |
+| `page` | `integer` |  | Page number starting from 1. Page 0 is also accepted and treated as the first page. |
 | `pageSize` | `integer` |  | Number of items per page. |
 | `searchString` | `string` |  | Search string to match against the specified searchTargetFields. |
 | `searchTargetFields` | `array` |  | List of field names to search within. |
@@ -190,12 +167,15 @@ operationId: `patchDpskPool`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -238,12 +218,15 @@ operationId: `updateDpskPool`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -305,137 +288,85 @@ operationId: `associateIdentityGroup`
 
 ---
 
-### `DELETE` `/dpskServices/{poolId}/policySets/{policySetId}`
+### `POST` `/dpskServices/{poolId}/identityGroups/{groupId}/passphrases`
 
-**Remove DPSK Pool Policy Set**
+**Create DPSK Passphrase for Identity Group**
 
-Remove the policy set associated with the specified DPSK pool.
+Create DPSK passphrase(s) for the specified pool and identity group.
 
-operationId: `removePolicySetId`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` | DPSK passphrase id |
-| `policySetId` | path | ✓ | `string` | Policy set id |
-
-
-**Responses:**
-
-- `202` The update request has been accepted and is in progress → `DPSK_Service_OperationResponse`
-
-
----
-
-### `PUT` `/dpskServices/{poolId}/policySets/{policySetId}`
-
-**Update DPSK Pool Policy Set**
-
-Update the policy set associated with the DPSK pool.
-
-operationId: `updatePolicySetId`
+operationId: `createPassphrase_1`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` | DPSK passphrase id |
-| `policySetId` | path | ✓ | `string` | Policy set id |
+| `poolId` | path | ✓ | `string` | DPSK pool id |
+| `groupId` | path | ✓ | `string` | Identity group id |
 
 
-**Responses:**
-
-- `202` The update request has been accepted and is in progress → `DPSK_Service_OperationResponse`
-
-
----
-
-### `POST` `/identityGroups/{identityGroupId}/dpskServices`
-
-**Create New DPSK Pool**
-
-Create a new DPSK pool under the specified identity group.
-
-operationId: `createDpskPool`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `identityGroupId` | path | ✓ | `string` | Identity group id |
-
-
-**Request Body:** `DPSK_Service_DpskPoolDto`
+**Request Body:** `DPSK_Service_DpskPassphraseCreateDto`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `autoNotificationsEnabled` | `boolean` |  | Whether to automatically send email/SMS notifications for passphrase create, update, or delete operations. |
-| `createdDate` | `string` |  | Creation date timestamp record. |
-| `deviceCountLimit` | `integer` |  | Maximum number of devices allowed per passphrase. |
-| `expirationDate` | `string` |  | Expiration date of pool. |
-| `expirationOffset` | `integer` |  | Date of expiration offset. |
-| `expirationType` | `string` |  | Expiration date rule of pool. |
-| `id` | `string` |  | Unique identifier for pool. |
-| `identityGroupId` | `string` |  | Linked identity group ID. Only editable for template. |
-| `identityId` | `string` |  | Deprecated. Use identity group ID instead. |
-| `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
-| `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
-| `lastModifiedDate` | `string` |  | Last modification timestamp record. |
-| `name` | `string` | ✓ |  |
-| `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
-| `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
-| `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
-| `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
-| `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
+| `email` | `string` |  | The email for passphrase. |
+| `expiration` | `string` |  | The expiration for passphrase. |
+| `expirationDate` | `string` |  | The expiration for passphrase. |
+| `format` | `string` |  | The format for passphrase. |
+| `id` | `string` |  | Unique identifier for passphrase. |
+| `identityId` | `string` |  | The identity ID for passphrase. |
+| `length` | `integer` |  | Length of the passphrase. |
+| `mac` | `string` |  | The mac for passphrase. |
+| `numberOfDevices` | `integer` |  | Number of devices. Must be between 1 and 512. Inputs outside this range will be adjusted. |
+| `numberOfDevicesType` | `string` |  | Number of devices type. |
+| `numberOfPassphrases` | `integer` |  | The number of PSK to be generated if passphrase is not provided. |
+| `passphrase` | `string` |  | The actual passphrase value to be created. |
+| `phoneNumber` | `string` |  | The number for passphrase. |
+| `username` | `string` |  | The username for passphrase. |
+| `vlanId` | `integer` |  | The VLAN for passphrase. |
+| `vxlanId` | `integer` |  | The VNI to associate with this PSK. |
 
 
 **Responses:**
 
-- `202` DPSK pool created → `DPSK_Service_OperationResponse`
-- `400` Invalid pool content → `DPSK_Service_ApiError`
+- `202` Create DPSK passphrase(s) accepted → `DPSK_Service_OperationResponse`
+- `400` Invalid content supplied or identity group not associated with pool → `DPSK_Service_ApiError`
 
 
 ---
 
-### `GET` `/wifiNetworks/{networkId}/dpskServices`
+### `POST` `/dpskServices/{poolId}/identityGroups/{groupId}/passphrases/csvFiles`
 
-**Get DPSK Pools by Network**
+**Import Passphrase from CSV for Identity Group**
 
-Get DPSK pools associated with the specified Wi-Fi network.
+Import DPSK passphrases from a CSV file for the specified pool and identity group.
 
-operationId: `getDpskPoolsByNetworkId`
+operationId: `importPassphrasesFromCsv`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `networkId` | path | ✓ | `string` | Wifi network id |
-| `pageable` | query | ✓ | `DPSK_Service_Pageable` | parameters for paging |
+| `poolId` | path | ✓ | `string` |  |
+| `groupId` | path | ✓ | `string` |  |
+| `usernamePrefix` | query |  | `string` | Prefix for generated user names when the Username column is empty. |
+
+
+**Request Body:** Yes
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `file` | `string` | ✓ |  |
 
 
 **Responses:**
 
-- `200` DPSK pool → `DPSK_Service_DpskPoolQueryResponse`
-- `404` DPSK pool not found → `DPSK_Service_ApiError`
+- `202` Import accepted → `DPSK_Service_OperationResponse`
+- `400` Invalid content or identity group not associated with pool → `DPSK_Service_ApiError`
 
 
 ---
-
-
-
-## APIs for DPSK Passphrase
-
-*Operations for managing DPSK passphrases, CSV import/export, and query support.*
-
-
-*11 endpoints*
-
 
 ### `DELETE` `/dpskServices/{poolId}/passphrases`
 
@@ -652,7 +583,7 @@ operationId: `queryResponse`
 | `fields` | `array` |  | List of field names to include in the response. |
 | `filters` | `DPSK_Service_DpskPassphraseFilters` |  | Filter criteria used to query DPSK passphrases. |
 | `maxDevicesPerPassphrase` | `integer` |  | Maximum number of devices to return per passphrase, preventing excessive data retrieval for passphrases with large device counts. |
-| `page` | `integer` |  | Page number, starting from index 0. |
+| `page` | `integer` |  | Page number starting from 1. Page 0 is also accepted and treated as the first page. |
 | `pageSize` | `integer` |  | Number of items per page. |
 | `searchString` | `string` |  | Search string to match against the specified searchTargetFields. |
 | `searchTargetFields` | `array` |  | List of field names to search within. |
@@ -692,7 +623,7 @@ operationId: `exportDpskPassphrase`
 | `fields` | `array` |  | List of field names to include in the response. |
 | `filters` | `DPSK_Service_DpskPassphraseFilters` |  | Filter criteria used to query DPSK passphrases. |
 | `maxDevicesPerPassphrase` | `integer` |  | Maximum number of devices to return per passphrase, preventing excessive data retrieval for passphrases with large device counts. |
-| `page` | `integer` |  | Page number, starting from index 0. |
+| `page` | `integer` |  | Page number starting from 1. Page 0 is also accepted and treated as the first page. |
 | `pageSize` | `integer` |  | Number of items per page. |
 | `searchString` | `string` |  | Search string to match against the specified searchTargetFields. |
 | `searchTargetFields` | `array` |  | List of field names to search within. |
@@ -825,16 +756,6 @@ operationId: `updatePassphrase`
 
 ---
 
-
-
-## APIs for DPSK Passphrase Device
-
-*Operations for managing devices linked to DPSK passphrases.*
-
-
-*4 endpoints*
-
-
 ### `DELETE` `/dpskServices/{poolId}/passphrases/{passphraseId}/devices`
 
 **Delete Devices Associated with Passphrase**
@@ -951,9 +872,134 @@ operationId: `listAllPassphraseDevices`
 
 ---
 
+### `DELETE` `/dpskServices/{poolId}/policySets/{policySetId}`
+
+**Remove DPSK Pool Policy Set**
+
+Remove the policy set associated with the specified DPSK pool.
+
+operationId: `removePolicySetId`
 
 
-## APIs for DPSK Service Template
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `poolId` | path | ✓ | `string` | DPSK passphrase id |
+| `policySetId` | path | ✓ | `string` | Policy set id |
+
+
+**Responses:**
+
+- `202` The update request has been accepted and is in progress → `DPSK_Service_OperationResponse`
+
+
+---
+
+### `PUT` `/dpskServices/{poolId}/policySets/{policySetId}`
+
+**Update DPSK Pool Policy Set**
+
+Update the policy set associated with the DPSK pool.
+
+operationId: `updatePolicySetId`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `poolId` | path | ✓ | `string` | DPSK passphrase id |
+| `policySetId` | path | ✓ | `string` | Policy set id |
+
+
+**Responses:**
+
+- `202` The update request has been accepted and is in progress → `DPSK_Service_OperationResponse`
+
+
+---
+
+### `POST` `/identityGroups/{identityGroupId}/dpskServices`
+
+**Create New DPSK Pool**
+
+Create a new DPSK pool under the specified identity group.
+
+operationId: `createDpskPool`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `identityGroupId` | path | ✓ | `string` | Identity group id |
+
+
+**Request Body:** `DPSK_Service_DpskPoolDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `autoNotificationsEnabled` | `boolean` |  | Whether to automatically send email/SMS notifications for passphrase create, update, or delete operations. |
+| `createdDate` | `string` |  | Creation date timestamp record. |
+| `deviceCountLimit` | `integer` |  | Maximum number of devices allowed per passphrase. |
+| `expirationDate` | `string` |  | Expiration date of pool. |
+| `expirationOffset` | `integer` |  | Date of expiration offset. |
+| `expirationType` | `string` |  | Expiration date rule of pool. |
+| `id` | `string` |  | Unique identifier for pool. |
+| `identityGroupId` | `string` |  | Linked identity group ID. Only editable for template. |
+| `identityId` | `string` |  | Deprecated. Use identity group ID instead. |
+| `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
+| `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
+| `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
+| `name` | `string` | ✓ |  |
+| `networkCount` | `integer` |  | Number of networks associated with this pool. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
+| `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
+| `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
+| `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
+| `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
+
+
+**Responses:**
+
+- `202` DPSK pool created → `DPSK_Service_OperationResponse`
+- `400` Invalid pool content → `DPSK_Service_ApiError`
+
+
+---
+
+### `GET` `/wifiNetworks/{networkId}/dpskServices`
+
+**Get DPSK Pools by Network**
+
+Get DPSK pools associated with the specified Wi-Fi network.
+
+operationId: `getDpskPoolsByNetworkId`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `networkId` | path | ✓ | `string` | Wifi network id |
+| `pageable` | query | ✓ | `DPSK_Service_Pageable` | parameters for paging |
+
+
+**Responses:**
+
+- `200` DPSK pool → `DPSK_Service_DpskPoolQueryResponse`
+- `404` DPSK pool not found → `DPSK_Service_ApiError`
+
+
+---
+
+
+
+## DPSK templates
 
 *Operations for managing DPSK templates, including creation, cloning, and network template association.*
 
@@ -986,12 +1032,15 @@ operationId: `createDpskPoolTemplate_1`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -1018,7 +1067,7 @@ operationId: `queryDpskPoolTemplates`
 |-------|------|:--------:|-------------|
 | `fields` | `array` |  | List of field names to include in the response. |
 | `filters` | `DPSK_Service_DpskPoolFilters` |  | Filter criteria used to query DPSK pools. |
-| `page` | `integer` |  | Page number, starting from index 0. |
+| `page` | `integer` |  | Page number starting from 1. Page 0 is also accepted and treated as the first page. |
 | `pageSize` | `integer` |  | Number of items per page. |
 | `searchString` | `string` |  | Search string to match against the specified searchTargetFields. |
 | `searchTargetFields` | `array` |  | List of field names to search within. |
@@ -1112,12 +1161,15 @@ operationId: `patchDpskPoolTemplate`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -1160,12 +1212,15 @@ operationId: `updateDpskPoolTemplate`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -1239,12 +1294,15 @@ operationId: `createDpskPoolTemplate`
 | `isEnforced` | `boolean` |  | Whether enforcement is enabled for this template. |
 | `isReferenced` | `boolean` |  | If this entity is referenced by an identity group and cannot be deleted. |
 | `lastModifiedDate` | `string` |  | Last modification timestamp record. |
+| `messageTemplateEmailId` | `string` |  | Optional email message template identifier bound to this pool. |
+| `messageTemplateSmsId` | `string` |  | Optional SMS message template identifier bound to this pool. |
 | `name` | `string` | ✓ |  |
 | `networkCount` | `integer` |  | Number of networks associated with this pool. |
-| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary-word passphrases. |
+| `numericSuffixEnabled` | `boolean` |  | When true, append a numeric suffix to generated dictionary word passphrases. |
 | `passphraseFormat` | `string` | ✓ | Format type of the passphrase. |
 | `passphraseLength` | `integer` | ✓ | Minimum allowed length for the passphrase. |
 | `policyDefaultAccess` | `boolean` |  | Default access if no policy rule matches. |
+| `type` | `string` |  |  |
 | `wordCount` | `integer` |  | Number of dictionary words when passphrase format is DICTIONARY_WORDS; ignored for other formats. |
 
 
@@ -1277,103 +1335,6 @@ operationId: `getDpskPoolTemplatesByNetworkTemplateId`
 
 - `200` DPSK pool template → `DPSK_Service_DpskPoolDto`
 - `404` DPSK pool not found → `DPSK_Service_ApiError`
-
-
----
-
-
-
-## APIs for DPSK REC Template
-
-*Operations for managing DPSK REC templates.*
-
-
-*0 endpoints*
-
-
-
-
-## APIs for DPSK Passphrase by Identity Group
-
-*2 endpoints*
-
-
-### `POST` `/dpskServices/{poolId}/identityGroups/{groupId}/passphrases`
-
-**Create DPSK Passphrase for Identity Group**
-
-Create DPSK passphrase(s) for the specified pool and identity group.
-
-operationId: `createPassphrase_1`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` | DPSK pool id |
-| `groupId` | path | ✓ | `string` | Identity group id |
-
-
-**Request Body:** `DPSK_Service_DpskPassphraseCreateDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `email` | `string` |  | The email for passphrase. |
-| `expiration` | `string` |  | The expiration for passphrase. |
-| `expirationDate` | `string` |  | The expiration for passphrase. |
-| `format` | `string` |  | The format for passphrase. |
-| `id` | `string` |  | Unique identifier for passphrase. |
-| `identityId` | `string` |  | The identity ID for passphrase. |
-| `length` | `integer` |  | Length of the passphrase. |
-| `mac` | `string` |  | The mac for passphrase. |
-| `numberOfDevices` | `integer` |  | Number of devices. Must be between 1 and 512. Inputs outside this range will be adjusted. |
-| `numberOfDevicesType` | `string` |  | Number of devices type. |
-| `numberOfPassphrases` | `integer` |  | The number of PSK to be generated if passphrase is not provided. |
-| `passphrase` | `string` |  | The actual passphrase value to be created. |
-| `phoneNumber` | `string` |  | The number for passphrase. |
-| `username` | `string` |  | The username for passphrase. |
-| `vlanId` | `integer` |  | The VLAN for passphrase. |
-| `vxlanId` | `integer` |  | The VNI to associate with this PSK. |
-
-
-**Responses:**
-
-- `202` Create DPSK passphrase(s) accepted → `DPSK_Service_OperationResponse`
-- `400` Invalid content supplied or identity group not associated with pool → `DPSK_Service_ApiError`
-
-
----
-
-### `POST` `/dpskServices/{poolId}/identityGroups/{groupId}/passphrases/csvFiles`
-
-**Import Passphrase from CSV for Identity Group**
-
-Import DPSK passphrases from a CSV file for the specified pool and identity group.
-
-operationId: `importPassphrasesFromCsv`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `poolId` | path | ✓ | `string` |  |
-| `groupId` | path | ✓ | `string` |  |
-| `usernamePrefix` | query |  | `string` | Prefix for generated user names when the Username column is empty. |
-
-
-**Request Body:** Yes
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `file` | `string` | ✓ |  |
-
-
-**Responses:**
-
-- `202` Import accepted → `DPSK_Service_OperationResponse`
-- `400` Invalid content or identity group not associated with pool → `DPSK_Service_ApiError`
 
 
 ---

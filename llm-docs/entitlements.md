@@ -5,12 +5,12 @@
 ---
 
 
-## Entitlement
+## Entitlements
 
 *Entitlement management and license operations.*
 
 
-*16 endpoints*
+*21 endpoints*
 
 
 ### `DELETE` `/assignments`
@@ -259,7 +259,6 @@ operationId: `getUsageReport`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `licenseType` | query |  | `string` | Specific license type if the tenant is an ALM tenant, valid value: MSP_APSW (default), MSP_URLF, MSP_EDGE_SECS, MSP_EDGE_SECL |
 | `startDate` | query |  | `string` | The first date included in the usage report, for example, startDate=2024-01-15; if omitted, the startDate is set to last month's first date. |
 | `endDate` | query |  | `string` | The end date included in the usage report, for example, endDate=2024-01-31; if omitted, the endDate is set to last month's last date. |
 | `month` | query |  | `string` | month=MM |
@@ -461,13 +460,6 @@ operationId: `syncMspEntitlements`
 
 
 ---
-
-
-
-## Manage Entitlements
-
-*5 endpoints*
-
 
 ### `POST` `/tenants/self/entitlements/assignments`
 

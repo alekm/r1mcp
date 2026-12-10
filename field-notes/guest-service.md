@@ -14,5 +14,5 @@ and accepts only a subset — see GENERAL.md §7.
 
 Response is `content` + `paging`, with the total nested at `paging.totalCount`.
 
-`GET /portalServiceProfiles` returns the same shape with no body.
-`GET /portalServiceProfiles/networks` and `/tags` return bare arrays.
+The bare `GET /portalServiceProfiles`, `/networks` and `/tags` list endpoints were
+removed in the December 2026 spec. This query is now the only way to list them.

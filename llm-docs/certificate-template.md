@@ -5,13 +5,201 @@
 ---
 
 
-## Server and Client Certificate
+## Certificates and authorities
 
-*APIs for server and client certificate management.*
+*APIs for certificate and certificate authority management.*
 
 
-*19 endpoints*
+*46 endpoints*
 
+
+### `POST` `/certificateAuthorities`
+
+**Create certificate authority**
+
+Creates a new certificate authority.
+
+operationId: `uploadCa`
+
+
+**Request Body:** `Certificate_Template_CaDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | The algorithm with which to generate the certificate authority. For EC: SHA_256 with P-256, SHA_384 with P-384. |
+| `chain` | `string` |  | The chain of the certificate. |
+| `commonName` | `string` | ✓ | The common name of this authority. |
+| `country` | `string` |  | The country where your organization is located. |
+| `description` | `string` |  | The description of this authority. |
+| `details` | `string` |  | The details of the certificate. |
+| `email` | `string` |  | The email address for the party responsible for the certificate authority. |
+| `expireDate` | `string` | ✓ | The expires date of the certificate authority. |
+| `id` | `string` |  | The unique identifier for this authority. |
+| `keyLength` | `integer` | ✓ | The key length for the certificate authority. RSA: positive multiple of 8 between 2048 and 4096 (e.g. 2048, 4096). EC: 256 (P-256) or 384 (P-384). |
+| `keyType` | `Certificate_Template_KeyTypeEnum` |  | The key type for the certificate authority. RSA (default) or EC (P-256 / P-384). |
+| `keyUsages` | `array` |  | The key usage for the CA. |
+| `locality` | `string` |  | The city where your organization is located. |
+| `name` | `string` | ✓ | The name of this authority. |
+| `ocspHash` | `string` |  | The hash of online certificate status protocol. |
+| `ocspName` | `string` |  | The name hash of online certificate status protocol. |
+| `organization` | `string` |  | The organization for the certificate authority. |
+| `organizationUnit` | `string` |  | The division of your organization responsible for the certificate authority. |
+| `privateKeyBase64` | `string` |  | Base64 string of the private key. |
+| `publicKeyBase64` | `string` |  | Base64 string of the public key. |
+| `publicKeyShaThumbprint` | `string` |  | Thumbprint of public key. |
+| `serialNumber` | `string` |  | The serial number of public key of this authority. |
+| `startDate` | `string` | ✓ | The expires date of the certificate authority. |
+| `state` | `string` |  | The state or region where your organization is located. |
+| `status` | `array` |  | The status of the certificate of the CA. |
+| *… 4 more fields* | | | |
+
+
+**Responses:**
+
+- `202` Certificate Authority created → `Certificate_Template_OperationResponse`
+- `400` Invalid Certificate Authority content → `Certificate_Template_ApiError`
+
+
+---
+
+### `POST` `/certificateAuthorities/query`
+
+**Search certificate authorities**
+
+Searches for certificate authorities matching the search criteria.
+
+operationId: `queryCas`
+
+
+**Request Body:** `Certificate_Template_CaQueryRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `fields` | `array` |  | List of field names to include in the response. |
+| `filters` | `Certificate_Template_CaFilters` |  | Filters to apply when querying certificate authorities. |
+| `page` | `integer` |  |  |
+| `pageSize` | `integer` |  | Number of items per page for pagination. |
+| `searchString` | `string` |  | Search string to filter results. |
+| `searchTargetFields` | `array` |  | List of field names to search within. |
+| `sortField` | `string` |  | Field name to sort the results by. |
+| `sortOrder` | `string` |  | Sort order direction (ASC or DESC). |
+
+
+**Responses:**
+
+- `200` Certificate Authorities → `Certificate_Template_CaQueryResponse`
+
+
+---
+
+### `DELETE` `/certificateAuthorities/{caId}`
+
+**Delete certificate authority**
+
+Deletes a certificate authority.
+
+operationId: `deleteCa`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate Authority id |
+
+
+**Responses:**
+
+- `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+
+
+---
+
+### `GET` `/certificateAuthorities/{caId}`
+
+**Get certificate authority by ID**
+
+Retrieves a specific certificate authority by ID.
+
+operationId: `downloadCaDer`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | CA id |
+
+
+**Responses:**
+
+- `200` Certificate Authority → `Certificate_Template_CaDto`
+- `404` Certificate Authority not found → `Certificate_Template_ApiError`
+
+
+---
+
+### `PATCH` `/certificateAuthorities/{caId}`
+
+**Update certificate authority**
+
+Updates a certificate authority.
+
+operationId: `patchCa`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate Authority id |
+
+
+**Request Body:** `Certificate_Template_UpdateCaDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `description` | `string` |  | The description of this authority. |
+| `name` | `string` |  | The name of this authority. |
+
+
+**Responses:**
+
+- `202` The update request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+
+
+---
+
+### `POST` `/certificateAuthorities/{caId}`
+
+**Download CA private key**
+
+Downloads the private key of certificate authority.
+
+operationId: `downloadCaP12`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate id |
+
+
+**Request Body:** `Certificate_Template_CertDownloadRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `includeChain` | `boolean` |  | Whether to include the certificate chain in the download. |
+| `password` | `string` |  | The password to use to encrypt the private key. If encryption is not required, please leave it blank. |
+
+
+**Responses:**
+
+- `200` Downloaded private key of CA
+
+
+---
 
 ### `POST` `/certificateAuthorities/{caId}/certificates`
 
@@ -33,7 +221,7 @@ operationId: `createCert_1`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | SHA-256 - the SHA-2 hash using 256 bits. SHA-384 - the SHA-2 hash using 384 bits. SHA-512 - the SHA-2 hash using 512 bits. |
+| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | SHA-256 - the SHA-2 hash using 256 bits. SHA-384 - the SHA-2 hash using 384 bits. SHA-512 - the SHA-2 hash using 512 bits. For EC: SHA_256 with P-256, SHA_384 with P-384. |
 | `certificateAuthorityName` | `string` |  | The name of the certificate authority that issued this certificate. |
 | `chain` | `string` |  | The chain of the certificate. |
 | `commonName` | `string` |  | The common name of the certificate. |
@@ -45,7 +233,8 @@ operationId: `createCert_1`
 | `email` | `string` |  | The email of the certificate. |
 | `extendedKeyUsages` | `array` |  | The extended key usage of the certificate. |
 | `id` | `string` |  | The unique for this certificate. |
-| `keyLength` | `integer` | ✓ | The length of the key. |
+| `keyLength` | `integer` | ✓ | The length of the key. RSA: positive multiple of 8 between 2048 and 4096 (e.g. 2048, 4096). EC: 256 (P-256) or 384 (P-384). |
+| `keyType` | `Certificate_Template_KeyTypeEnum` |  | The key type for the certificate. RSA (default) or EC (P-256 / P-384). |
 | `keyUsages` | `array` |  | The key usages of the certificate. |
 | `locality` | `string` |  | The locality included in the certificate. |
 | `name` | `string` | ✓ | The name of the certificate. |
@@ -57,8 +246,7 @@ operationId: `createCert_1`
 | `publicKeyBase64` | `string` |  | The public key of the certificate. |
 | `revocationDate` | `string` |  | The date after which the certificate be revoked. |
 | `revocationReason` | `string` |  | Reason for revocation of certificate. |
-| `serialNumber` | `string` |  | The serial number of the certificate. |
-| *… 4 more fields* | | | |
+| *… 5 more fields* | | | |
 
 
 **Responses:**
@@ -106,6 +294,83 @@ operationId: `getByCaId_1`
 
 ---
 
+### `GET` `/certificateAuthorities/{caId}/chains`
+
+**Download CA certificate chain**
+
+Downloads the certificate chain of a certificate authority in PEM format.
+
+operationId: `downloadCaChainPKCS7`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate id |
+
+
+**Responses:**
+
+- `200` Downloaded chain
+
+
+---
+
+### `DELETE` `/certificateAuthorities/{caId}/privateKeys`
+
+**Delete CA private key**
+
+Deletes the private key for a certificate authority.
+
+operationId: `deleteCaPrivateKey`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate Authority id |
+
+
+**Responses:**
+
+- `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+
+
+---
+
+### `POST` `/certificateAuthorities/{caId}/privateKeys`
+
+**Upload CA private key**
+
+Uploads the private key for a certificate authority.
+
+operationId: `uploadCaPrivateKey`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate Authority id |
+
+
+**Request Body:** Yes
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `password` | `string` |  | If upload private key is password-protected, specify the password. If not, leave the password blank. |
+| `privateKey` | `string` | ✓ | Upload the private key of the certificate authority in PEM format. |
+
+
+**Responses:**
+
+- `202` The upload request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+
+
+---
+
 ### `POST` `/certificateAuthorities/{caId}/serverCertificates`
 
 **Create certificate**
@@ -126,7 +391,7 @@ operationId: `createCert`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | SHA-256 - the SHA-2 hash using 256 bits. SHA-384 - the SHA-2 hash using 384 bits. SHA-512 - the SHA-2 hash using 512 bits. |
+| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | SHA-256 - the SHA-2 hash using 256 bits. SHA-384 - the SHA-2 hash using 384 bits. SHA-512 - the SHA-2 hash using 512 bits. For EC: SHA_256 with P-256, SHA_384 with P-384. |
 | `certificateAuthorityName` | `string` |  | The name of the certificate authority that issued this certificate. |
 | `chain` | `string` |  | The chain of the certificate. |
 | `commonName` | `string` |  | The common name of the certificate. |
@@ -138,7 +403,8 @@ operationId: `createCert`
 | `email` | `string` |  | The email of the certificate. |
 | `extendedKeyUsages` | `array` |  | The extended key usage of the certificate. |
 | `id` | `string` |  | The unique for this certificate. |
-| `keyLength` | `integer` | ✓ | The length of the key. |
+| `keyLength` | `integer` | ✓ | The length of the key. RSA: positive multiple of 8 between 2048 and 4096 (e.g. 2048, 4096). EC: 256 (P-256) or 384 (P-384). |
+| `keyType` | `Certificate_Template_KeyTypeEnum` |  | The key type for the certificate. RSA (default) or EC (P-256 / P-384). |
 | `keyUsages` | `array` |  | The key usages of the certificate. |
 | `locality` | `string` |  | The locality included in the certificate. |
 | `name` | `string` | ✓ | The name of the certificate. |
@@ -150,8 +416,7 @@ operationId: `createCert`
 | `publicKeyBase64` | `string` |  | The public key of the certificate. |
 | `revocationDate` | `string` |  | The date after which the certificate be revoked. |
 | `revocationReason` | `string` |  | Reason for revocation of certificate. |
-| `serialNumber` | `string` |  | The serial number of the certificate. |
-| *… 4 more fields* | | | |
+| *… 5 more fields* | | | |
 
 
 **Responses:**
@@ -199,47 +464,84 @@ operationId: `getByCaId`
 
 ---
 
-### `POST` `/certificates`
+### `POST` `/certificateAuthorities/{caId}/subCas`
 
-**Upload certificate**
+**Create sub certificate authority**
 
-Uploads a server or client certificate.
+Creates a new sub certificate authority.
 
-operationId: `uploadCert_1`
+operationId: `createSubCa`
 
 
-**Request Body:** Yes
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Root Certificate Authority id |
+
+
+**Request Body:** `Certificate_Template_CaDto`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `certificateFile` | `string` | ✓ | The certificate in P12, DER or PEM format be uploaded. |
-| `name` | `string` | ✓ | The name for the certificate. |
-| `password` | `string` |  | If private key or key store is password-protected, specify the password. If not, leave the password blank. |
-| `privateKeyFile` | `string` |  | The private key in PEM format be uploaded. |
+| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | The algorithm with which to generate the certificate authority. For EC: SHA_256 with P-256, SHA_384 with P-384. |
+| `chain` | `string` |  | The chain of the certificate. |
+| `commonName` | `string` | ✓ | The common name of this authority. |
+| `country` | `string` |  | The country where your organization is located. |
+| `description` | `string` |  | The description of this authority. |
+| `details` | `string` |  | The details of the certificate. |
+| `email` | `string` |  | The email address for the party responsible for the certificate authority. |
+| `expireDate` | `string` | ✓ | The expires date of the certificate authority. |
+| `id` | `string` |  | The unique identifier for this authority. |
+| `keyLength` | `integer` | ✓ | The key length for the certificate authority. RSA: positive multiple of 8 between 2048 and 4096 (e.g. 2048, 4096). EC: 256 (P-256) or 384 (P-384). |
+| `keyType` | `Certificate_Template_KeyTypeEnum` |  | The key type for the certificate authority. RSA (default) or EC (P-256 / P-384). |
+| `keyUsages` | `array` |  | The key usage for the CA. |
+| `locality` | `string` |  | The city where your organization is located. |
+| `name` | `string` | ✓ | The name of this authority. |
+| `ocspHash` | `string` |  | The hash of online certificate status protocol. |
+| `ocspName` | `string` |  | The name hash of online certificate status protocol. |
+| `organization` | `string` |  | The organization for the certificate authority. |
+| `organizationUnit` | `string` |  | The division of your organization responsible for the certificate authority. |
+| `privateKeyBase64` | `string` |  | Base64 string of the private key. |
+| `publicKeyBase64` | `string` |  | Base64 string of the public key. |
+| `publicKeyShaThumbprint` | `string` |  | Thumbprint of public key. |
+| `serialNumber` | `string` |  | The serial number of public key of this authority. |
+| `startDate` | `string` | ✓ | The expires date of the certificate authority. |
+| `state` | `string` |  | The state or region where your organization is located. |
+| `status` | `array` |  | The status of the certificate of the CA. |
+| *… 4 more fields* | | | |
 
 
 **Responses:**
 
-- `202` The upload request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+- `202` Certificate Authority created → `Certificate_Template_OperationResponse`
+- `400` Invalid Certificate Authority content → `Certificate_Template_ApiError`
 
 
 ---
 
-### `POST` `/certificates/query`
+### `POST` `/certificateAuthorities/{caId}/subCas/query`
 
-**Search certificates**
+**Search sub certificate authorities**
 
-Searches for server or client certificates matching the search criteria.
+Searches for sub certificate authorities matching the search criteria.
 
-operationId: `queryCerts_1`
+operationId: `querySubCas`
 
 
-**Request Body:** `Certificate_Template_CertQueryRequest`
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `caId` | path | ✓ | `string` | Certificate Authority id |
+
+
+**Request Body:** `Certificate_Template_CaQueryRequest`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
 | `fields` | `array` |  | List of field names to include in the response. |
-| `filters` | `Certificate_Template_CertFilters` |  | Filters to apply when querying server certificates. |
+| `filters` | `Certificate_Template_CaFilters` |  | Filters to apply when querying certificate authorities. |
 | `page` | `integer` |  |  |
 | `pageSize` | `integer` |  | Number of items per page for pagination. |
 | `searchString` | `string` |  | Search string to filter results. |
@@ -250,213 +552,79 @@ operationId: `queryCerts_1`
 
 **Responses:**
 
-- `200` Certificate → `Certificate_Template_CertQueryResponse`
+- `200` Certificate Authorities → `Certificate_Template_CaQueryResponse`
 
 
 ---
 
-### `DELETE` `/certificates/{certId}`
+### `POST` `/certificateAuthorities/{caId}/templates`
 
-**Delete certificate**
+**Create template for CA**
 
-Deletes a server or client certificate.
+Creates a new certificate template for a specific certificate authority.
 
-operationId: `deleteCert_1`
+operationId: `createTemplateWithOnboardCa`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
+| `caId` | path | ✓ | `string` | Onboard Certificate Authority id |
 
 
-**Responses:**
-
-- `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
-- `404` Certificate not found → `Certificate_Template_ApiError`
-- `409` Certificate cannot be deleted because it is currently in use → `Certificate_Template_ApiError`
-
-
----
-
-### `GET` `/certificates/{certId}`
-
-**Get certificate by ID**
-
-Retrieves a specific server or client certificate by ID.
-
-operationId: `downloadCertPem_1`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Responses:**
-
-- `200` Certificate → `Certificate_Template_CertificateDto`
-- `404` Certificate not found → `Certificate_Template_ApiError`
-
-
----
-
-### `PATCH` `/certificates/{certId}`
-
-**Update certificate**
-
-Updates a server or client certificate.
-
-operationId: `patchCert_1`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Request Body:** `Certificate_Template_UpdateServerCertificateDto`
+**Request Body:** `Certificate_Template_CertificateTemplateDto`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `description` | `string` |  | The description of this certificate. |
-| `name` | `string` |  | The name for the certificate. |
-| `notAfterDate` | `string` |  | The expiration date for the renewed certificate. The start date for the validity period will also be set to today. |
-| `revocationReason` | `string` |  | The reason for revocation of passphrase. If not revoked, this field should be null. |
+| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | The algorithm to use for certificates generated using this template. |
+| `caType` | `string` | ✓ | Which CA signs the certificates from the template. |
+| `certificateCount` | `integer` |  | The count of certificate generated from this template. |
+| `certificateNames` | `array` |  | The names of certificate generated from this template. |
+| `chromebook` | `Certificate_Template_ChromebookDto` |  | The configuration of the Chromebook. |
+| `defaultAccess` | `boolean` |  | Default RADIUS access response will either be accepted or rejected. |
+| `description` | `string` |  | The description identifier for this template. |
+| `id` | `string` |  | The unique identifier for this template. |
+| `identityGroupId` | `string` | ✓ | The identity group id associated with the template. |
+| `keyLength` | `integer` | ✓ | The key length for certificates generated using this template. |
+| `name` | `string` | ✓ | The name for the certificate template. |
+| `networkCount` | `integer` |  | The count of network assigned to this template. |
+| `onboard` | `Certificate_Template_OnboardDto` |  | The configuration of the onboard CA. |
+| `policySetId` | `string` |  | The policy set that is assigned to this template. |
+| `switchAAACount` | `integer` |  | The count of switch AAA associations for this template. |
+| `variables` | `array` |  | The variables for replacing the variables in the generated certificate. |
 
 
 **Responses:**
 
-- `202` The update request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+- `202` Certificate Template created → `Certificate_Template_OperationResponse`
+- `400` Invalid Certificate Template content → `Certificate_Template_ApiError`
 
 
 ---
 
-### `POST` `/certificates/{certId}`
+### `POST` `/certificateAuthorities/{caId}/templates/query`
 
-**Download certificate private key**
+**Search templates for CA**
 
-Downloads the private key of a certificate.
+Searches for templates belonging to a specific certificate authority.
 
-operationId: `downloadServerCertP12_1`
+operationId: `queryTemplatesByCa`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
+| `caId` | path | ✓ | `string` | Certificate Authority id |
 
 
-**Request Body:** `Certificate_Template_CertDownloadRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `includeChain` | `boolean` |  | Whether to include the certificate chain in the download. |
-| `password` | `string` |  | The password to use to encrypt the private key. If encryption is not required, please leave it blank. |
-
-
-**Responses:**
-
-- `200` Downloaded private key of CA
-
-
----
-
-### `GET` `/certificates/{certId}/chains`
-
-**Download certificate chain**
-
-Downloads the certificate chain in PEM format.
-
-operationId: `downloadServerCertChainInPkcs7`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Responses:**
-
-- `200` Downloaded certificate in chain.
-
-
----
-
-### `GET` `/radiusProfiles/{radiusProfileId}/certificates`
-
-**Get certificates by RADIUS**
-
-Retrieves certificates associated with a RADIUS profile.
-
-operationId: `getCertificatesByRadiusId`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certType` | query | ✓ | `string` |  |
-| `radiusProfileId` | path | ✓ | `string` | Radius id |
-| `pageable` | query | ✓ | `Certificate_Template_Pageable` | parameters for paging |
-
-
-**Responses:**
-
-- `200` Certificate → `Certificate_Template_CertificateDto`
-
-
----
-
-### `POST` `/serverCertificates`
-
-**Upload certificate**
-
-Uploads a server or client certificate.
-
-operationId: `uploadCert`
-
-
-**Request Body:** Yes
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `certificateFile` | `string` | ✓ | The certificate in P12, DER or PEM format be uploaded. |
-| `name` | `string` | ✓ | The name for the certificate. |
-| `password` | `string` |  | If private key or key store is password-protected, specify the password. If not, leave the password blank. |
-| `privateKeyFile` | `string` |  | The private key in PEM format be uploaded. |
-
-
-**Responses:**
-
-- `202` The upload request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
-
-
----
-
-### `POST` `/serverCertificates/query`
-
-**Search certificates**
-
-Searches for server or client certificates matching the search criteria.
-
-operationId: `queryCerts`
-
-
-**Request Body:** `Certificate_Template_CertQueryRequest`
+**Request Body:** `Certificate_Template_CertTemplateQueryRequest`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
 | `fields` | `array` |  | List of field names to include in the response. |
-| `filters` | `Certificate_Template_CertFilters` |  | Filters to apply when querying server certificates. |
+| `filters` | `Certificate_Template_TemplateFilters` |  | Filters to apply when querying certificate templates. |
 | `page` | `integer` |  |  |
 | `pageSize` | `integer` |  | Number of items per page for pagination. |
 | `searchString` | `string` |  | Search string to filter results. |
@@ -467,156 +635,10 @@ operationId: `queryCerts`
 
 **Responses:**
 
-- `200` Certificate → `Certificate_Template_CertQueryResponse`
+- `200` Certificate Templates → `Certificate_Template_CertTemplateQueryResponse`
 
 
 ---
-
-### `DELETE` `/serverCertificates/{certId}`
-
-**Delete certificate**
-
-Deletes a server or client certificate.
-
-operationId: `deleteCert`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Responses:**
-
-- `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
-- `404` Certificate not found → `Certificate_Template_ApiError`
-- `409` Certificate cannot be deleted because it is currently in use → `Certificate_Template_ApiError`
-
-
----
-
-### `GET` `/serverCertificates/{certId}`
-
-**Get certificate by ID**
-
-Retrieves a specific server or client certificate by ID.
-
-operationId: `downloadCertPem`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Responses:**
-
-- `200` Certificate → `Certificate_Template_CertificateDto`
-- `404` Certificate not found → `Certificate_Template_ApiError`
-
-
----
-
-### `PATCH` `/serverCertificates/{certId}`
-
-**Update certificate**
-
-Updates a server or client certificate.
-
-operationId: `patchCert`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Request Body:** `Certificate_Template_UpdateServerCertificateDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `description` | `string` |  | The description of this certificate. |
-| `name` | `string` |  | The name for the certificate. |
-| `notAfterDate` | `string` |  | The expiration date for the renewed certificate. The start date for the validity period will also be set to today. |
-| `revocationReason` | `string` |  | The reason for revocation of passphrase. If not revoked, this field should be null. |
-
-
-**Responses:**
-
-- `202` The update request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
-
-
----
-
-### `POST` `/serverCertificates/{certId}`
-
-**Download certificate private key**
-
-Downloads the private key of a certificate.
-
-operationId: `downloadServerCertP12`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Request Body:** `Certificate_Template_CertDownloadRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `includeChain` | `boolean` |  | Whether to include the certificate chain in the download. |
-| `password` | `string` |  | The password to use to encrypt the private key. If encryption is not required, please leave it blank. |
-
-
-**Responses:**
-
-- `200` Downloaded private key of CA
-
-
----
-
-### `GET` `/serverCertificates/{certId}/chains`
-
-**Download certificate chain**
-
-Downloads the certificate chain in PEM format.
-
-operationId: `downloadServerCertChainInPkcs7_1`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `certId` | path | ✓ | `string` | Certificate id |
-
-
-**Responses:**
-
-- `200` Downloaded certificate in chain.
-
-
----
-
-
-
-## Device Certificate
-
-*APIs for device certificate management.*
-
-
-*11 endpoints*
-
 
 ### `POST` `/certificateTemplates/certificates/query`
 
@@ -881,7 +903,7 @@ operationId: `generateCertsForIdentities`
 |-------|------|:--------:|-------------|
 | `csrString` | `string` |  | The certificate signing request that should be signed by the CA. |
 | `description` | `string` |  | Description of the item for reference. |
-| `identityIds` | `array` | ✓ | List of identity IDs for which certificates should be generated |
+| `identityIds` | `array` | ✓ | List of identity IDs for which certificates should be generated. |
 | `variableValues` | `object` |  | The values in this map will be used to replace the variables in the generated certificate. |
 
 
@@ -966,80 +988,47 @@ operationId: `getCertsByIdentity`
 
 ---
 
+### `POST` `/certificates`
+
+**Upload certificate**
+
+Uploads a server or client certificate.
+
+operationId: `uploadCert_1`
 
 
-## Certificate Authority
-
-*APIs for certificate authority management.*
-
-
-*14 endpoints*
-
-
-### `POST` `/certificateAuthorities`
-
-**Create certificate authority**
-
-Creates a new certificate authority.
-
-operationId: `uploadCa`
-
-
-**Request Body:** `Certificate_Template_CaDto`
+**Request Body:** Yes
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | The algorithm with which to generate the certificate authority. |
-| `chain` | `string` |  | The chain of the certificate. |
-| `commonName` | `string` | ✓ | The common name of this authority. |
-| `country` | `string` |  | The country where your organization is located. |
-| `description` | `string` |  | The description of this authority. |
-| `details` | `string` |  | The details of the certificate. |
-| `email` | `string` |  | The email address for the party responsible for the certificate authority. |
-| `expireDate` | `string` | ✓ | The expires date of the certificate authority. |
-| `id` | `string` |  | The unique identifier for this authority. |
-| `keyLength` | `integer` | ✓ | The key length for the certificate authority. |
-| `keyUsages` | `array` |  | The key usage for the CA. |
-| `locality` | `string` |  | The city where your organization is located. |
-| `name` | `string` | ✓ | The name of this authority. |
-| `ocspHash` | `string` |  | The hash of online certificate status protocol. |
-| `ocspName` | `string` |  | The name hash of online certificate status protocol. |
-| `organization` | `string` |  | The organization for the certificate authority. |
-| `organizationUnit` | `string` |  | The division of your organization responsible for the certificate authority. |
-| `privateKeyBase64` | `string` |  | Base64 string of the private key. |
-| `publicKeyBase64` | `string` |  | Base64 string of the public key. |
-| `publicKeyShaThumbprint` | `string` |  | Thumbprint of public key. |
-| `serialNumber` | `string` |  | The serial number of public key of this authority. |
-| `startDate` | `string` | ✓ | The expires date of the certificate authority. |
-| `state` | `string` |  | The state or region where your organization is located. |
-| `status` | `array` |  | The status of the certificate of the CA. |
-| `templateCount` | `integer` |  | The count of template assign this CA. |
-| *… 3 more fields* | | | |
+| `certificateFile` | `string` | ✓ | The certificate in P12, DER or PEM format be uploaded. |
+| `name` | `string` | ✓ | The name for the certificate. |
+| `password` | `string` |  | If private key or key store is password-protected, specify the password. If not, leave the password blank. |
+| `privateKeyFile` | `string` |  | The private key in PEM format be uploaded. |
 
 
 **Responses:**
 
-- `202` Certificate Authority created → `Certificate_Template_OperationResponse`
-- `400` Invalid Certificate Authority content → `Certificate_Template_ApiError`
+- `202` The upload request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
 
 
 ---
 
-### `POST` `/certificateAuthorities/query`
+### `POST` `/certificates/query`
 
-**Search certificate authorities**
+**Search certificates**
 
-Searches for certificate authorities matching the search criteria.
+Searches for server or client certificates matching the search criteria.
 
-operationId: `queryCas`
+operationId: `queryCerts_1`
 
 
-**Request Body:** `Certificate_Template_CaQueryRequest`
+**Request Body:** `Certificate_Template_CertQueryRequest`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
 | `fields` | `array` |  | List of field names to include in the response. |
-| `filters` | `Certificate_Template_CaFilters` |  | Filters to apply when querying certificate authorities. |
+| `filters` | `Certificate_Template_CertFilters` |  | Filters to apply when querying server certificates. |
 | `page` | `integer` |  |  |
 | `pageSize` | `integer` |  | Number of items per page for pagination. |
 | `searchString` | `string` |  | Search string to filter results. |
@@ -1050,80 +1039,84 @@ operationId: `queryCas`
 
 **Responses:**
 
-- `200` Certificate Authorities → `Certificate_Template_CaQueryResponse`
+- `200` Certificate → `Certificate_Template_CertQueryResponse`
 
 
 ---
 
-### `DELETE` `/certificateAuthorities/{caId}`
+### `DELETE` `/certificates/{certId}`
 
-**Delete certificate authority**
+**Delete certificate**
 
-Deletes a certificate authority.
+Deletes a server or client certificate.
 
-operationId: `deleteCa`
+operationId: `deleteCert_1`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate Authority id |
+| `certId` | path | ✓ | `string` | Certificate id |
 
 
 **Responses:**
 
 - `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+- `404` Certificate not found → `Certificate_Template_ApiError`
+- `409` Certificate cannot be deleted because it is currently in use → `Certificate_Template_ApiError`
 
 
 ---
 
-### `GET` `/certificateAuthorities/{caId}`
+### `GET` `/certificates/{certId}`
 
-**Get certificate authority by ID**
+**Get certificate by ID**
 
-Retrieves a specific certificate authority by ID.
+Retrieves a specific server or client certificate by ID.
 
-operationId: `downloadCaDer`
+operationId: `downloadCertPem_1`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | CA id |
+| `certId` | path | ✓ | `string` | Certificate id |
 
 
 **Responses:**
 
-- `200` Certificate Authority → `Certificate_Template_CaDto`
-- `404` Certificate Authority not found → `Certificate_Template_ApiError`
+- `200` Certificate → `Certificate_Template_CertificateDto`
+- `404` Certificate not found → `Certificate_Template_ApiError`
 
 
 ---
 
-### `PATCH` `/certificateAuthorities/{caId}`
+### `PATCH` `/certificates/{certId}`
 
-**Update certificate authority**
+**Update certificate**
 
-Updates a certificate authority.
+Updates a server or client certificate.
 
-operationId: `patchCa`
+operationId: `patchCert_1`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate Authority id |
+| `certId` | path | ✓ | `string` | Certificate id |
 
 
-**Request Body:** `Certificate_Template_UpdateCaDto`
+**Request Body:** `Certificate_Template_UpdateServerCertificateDto`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `description` | `string` |  | The description of this authority. |
-| `name` | `string` |  | The name of this authority. |
+| `description` | `string` |  | The description of this certificate. |
+| `name` | `string` |  | The name for the certificate. |
+| `notAfterDate` | `string` |  | The expiration date for the renewed certificate. The start date for the validity period will also be set to today. |
+| `revocationReason` | `string` |  | The reason for revocation of passphrase. If not revoked, this field should be null. |
 
 
 **Responses:**
@@ -1133,20 +1126,20 @@ operationId: `patchCa`
 
 ---
 
-### `POST` `/certificateAuthorities/{caId}`
+### `POST` `/certificates/{certId}`
 
-**Download CA private key**
+**Download certificate private key**
 
-Downloads the private key of certificate authority.
+Downloads the private key of a certificate.
 
-operationId: `downloadCaP12`
+operationId: `downloadServerCertP12_1`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate id |
+| `certId` | path | ✓ | `string` | Certificate id |
 
 
 **Request Body:** `Certificate_Template_CertDownloadRequest`
@@ -1164,254 +1157,25 @@ operationId: `downloadCaP12`
 
 ---
 
-### `GET` `/certificateAuthorities/{caId}/chains`
+### `GET` `/certificates/{certId}/chains`
 
-**Download CA certificate chain**
+**Download certificate chain**
 
-Downloads the certificate chain of a certificate authority in PEM format.
+Downloads the certificate chain in PEM format.
 
-operationId: `downloadCaChainPKCS7`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate id |
-
-
-**Responses:**
-
-- `200` Downloaded chain
-
-
----
-
-### `DELETE` `/certificateAuthorities/{caId}/privateKeys`
-
-**Delete CA private key**
-
-Deletes the private key for a certificate authority.
-
-operationId: `deleteCaPrivateKey`
+operationId: `downloadServerCertChainInPkcs7`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate Authority id |
+| `certId` | path | ✓ | `string` | Certificate id |
 
 
 **Responses:**
 
-- `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
-
-
----
-
-### `POST` `/certificateAuthorities/{caId}/privateKeys`
-
-**Upload CA private key**
-
-Uploads the private key for a certificate authority.
-
-operationId: `uploadCaPrivateKey`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate Authority id |
-
-
-**Request Body:** Yes
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `password` | `string` |  | If upload private key is password-protected, specify the password. If not, leave the password blank. |
-| `privateKey` | `string` | ✓ | Upload the private key of the certificate authority in PEM format. |
-
-
-**Responses:**
-
-- `202` The upload request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
-
-
----
-
-### `POST` `/certificateAuthorities/{caId}/subCas`
-
-**Create sub certificate authority**
-
-Creates a new sub certificate authority.
-
-operationId: `createSubCa`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Root Certificate Authority id |
-
-
-**Request Body:** `Certificate_Template_CaDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | The algorithm with which to generate the certificate authority. |
-| `chain` | `string` |  | The chain of the certificate. |
-| `commonName` | `string` | ✓ | The common name of this authority. |
-| `country` | `string` |  | The country where your organization is located. |
-| `description` | `string` |  | The description of this authority. |
-| `details` | `string` |  | The details of the certificate. |
-| `email` | `string` |  | The email address for the party responsible for the certificate authority. |
-| `expireDate` | `string` | ✓ | The expires date of the certificate authority. |
-| `id` | `string` |  | The unique identifier for this authority. |
-| `keyLength` | `integer` | ✓ | The key length for the certificate authority. |
-| `keyUsages` | `array` |  | The key usage for the CA. |
-| `locality` | `string` |  | The city where your organization is located. |
-| `name` | `string` | ✓ | The name of this authority. |
-| `ocspHash` | `string` |  | The hash of online certificate status protocol. |
-| `ocspName` | `string` |  | The name hash of online certificate status protocol. |
-| `organization` | `string` |  | The organization for the certificate authority. |
-| `organizationUnit` | `string` |  | The division of your organization responsible for the certificate authority. |
-| `privateKeyBase64` | `string` |  | Base64 string of the private key. |
-| `publicKeyBase64` | `string` |  | Base64 string of the public key. |
-| `publicKeyShaThumbprint` | `string` |  | Thumbprint of public key. |
-| `serialNumber` | `string` |  | The serial number of public key of this authority. |
-| `startDate` | `string` | ✓ | The expires date of the certificate authority. |
-| `state` | `string` |  | The state or region where your organization is located. |
-| `status` | `array` |  | The status of the certificate of the CA. |
-| `templateCount` | `integer` |  | The count of template assign this CA. |
-| *… 3 more fields* | | | |
-
-
-**Responses:**
-
-- `202` Certificate Authority created → `Certificate_Template_OperationResponse`
-- `400` Invalid Certificate Authority content → `Certificate_Template_ApiError`
-
-
----
-
-### `POST` `/certificateAuthorities/{caId}/subCas/query`
-
-**Search sub certificate authorities**
-
-Searches for sub certificate authorities matching the search criteria.
-
-operationId: `querySubCas`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate Authority id |
-
-
-**Request Body:** `Certificate_Template_CaQueryRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `fields` | `array` |  | List of field names to include in the response. |
-| `filters` | `Certificate_Template_CaFilters` |  | Filters to apply when querying certificate authorities. |
-| `page` | `integer` |  |  |
-| `pageSize` | `integer` |  | Number of items per page for pagination. |
-| `searchString` | `string` |  | Search string to filter results. |
-| `searchTargetFields` | `array` |  | List of field names to search within. |
-| `sortField` | `string` |  | Field name to sort the results by. |
-| `sortOrder` | `string` |  | Sort order direction (ASC or DESC). |
-
-
-**Responses:**
-
-- `200` Certificate Authorities → `Certificate_Template_CaQueryResponse`
-
-
----
-
-### `POST` `/certificateAuthorities/{caId}/templates`
-
-**Create template for CA**
-
-Creates a new certificate template for a specific certificate authority.
-
-operationId: `createTemplateWithOnboardCa`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Onboard Certificate Authority id |
-
-
-**Request Body:** `Certificate_Template_CertificateTemplateDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | The algorithm to use for certificates generated using this template. |
-| `caType` | `string` | ✓ | Which CA signs the certificates from the template. |
-| `certificateCount` | `integer` |  | The count of certificate generated from this template. |
-| `certificateNames` | `array` |  | The names of certificate generated from this template. |
-| `chromebook` | `Certificate_Template_ChromebookDto` |  | The configuration of the Chromebook. |
-| `defaultAccess` | `boolean` |  | Default RADIUS access response will either be accepted or rejected. |
-| `description` | `string` |  | The description identifier for this template. |
-| `id` | `string` |  | The unique identifier for this template. |
-| `identityGroupId` | `string` | ✓ | The identity group id associated with the template. |
-| `keyLength` | `integer` | ✓ | The key length for certificates generated using this template. |
-| `name` | `string` | ✓ | The name for the certificate template. |
-| `networkCount` | `integer` |  | The count of network assigned to this template. |
-| `onboard` | `Certificate_Template_OnboardDto` |  | The configuration of the onboard CA. |
-| `policySetId` | `string` |  | The policy set that is assigned to this template. |
-| `variables` | `array` |  | The variables for replacing the variables in the generated certificate. |
-
-
-**Responses:**
-
-- `202` Certificate Template created → `Certificate_Template_OperationResponse`
-- `400` Invalid Certificate Template content → `Certificate_Template_ApiError`
-
-
----
-
-### `POST` `/certificateAuthorities/{caId}/templates/query`
-
-**Search templates for CA**
-
-Searches for templates belonging to a specific certificate authority.
-
-operationId: `queryTemplatesByCa`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `caId` | path | ✓ | `string` | Certificate Authority id |
-
-
-**Request Body:** `Certificate_Template_CertTemplateQueryRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `fields` | `array` |  | List of field names to include in the response. |
-| `filters` | `Certificate_Template_TemplateFilters` |  | Filters to apply when querying certificate templates. |
-| `page` | `integer` |  |  |
-| `pageSize` | `integer` |  | Number of items per page for pagination. |
-| `searchString` | `string` |  | Search string to filter results. |
-| `searchTargetFields` | `array` |  | List of field names to search within. |
-| `sortField` | `string` |  | Field name to sort the results by. |
-| `sortOrder` | `string` |  | Sort order direction (ASC or DESC). |
-
-
-**Responses:**
-
-- `200` Certificate Templates → `Certificate_Template_CertTemplateQueryResponse`
+- `200` Downloaded certificate in chain.
 
 
 ---
@@ -1440,9 +1204,289 @@ operationId: `getCAsByRadiusId`
 
 ---
 
+### `GET` `/radiusProfiles/{radiusProfileId}/certificates`
+
+**Get certificates by RADIUS**
+
+Retrieves certificates associated with a RADIUS profile.
+
+operationId: `getCertificatesByRadiusId`
 
 
-## Certificate Template
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `certType` | query | ✓ | `string` |  |
+| `radiusProfileId` | path | ✓ | `string` | Radius id |
+| `pageable` | query | ✓ | `Certificate_Template_Pageable` | parameters for paging |
+
+
+**Responses:**
+
+- `200` Certificate → `Certificate_Template_CertificateDto`
+
+
+---
+
+### `POST` `/serverCertificates`
+
+**Upload certificate**
+
+Uploads a server or client certificate.
+
+operationId: `uploadCert`
+
+
+**Request Body:** Yes
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `certificateFile` | `string` | ✓ | The certificate in P12, DER or PEM format be uploaded. |
+| `name` | `string` | ✓ | The name for the certificate. |
+| `password` | `string` |  | If private key or key store is password-protected, specify the password. If not, leave the password blank. |
+| `privateKeyFile` | `string` |  | The private key in PEM format be uploaded. |
+
+
+**Responses:**
+
+- `202` The upload request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+
+
+---
+
+### `POST` `/serverCertificates/query`
+
+**Search certificates**
+
+Searches for server or client certificates matching the search criteria.
+
+operationId: `queryCerts`
+
+
+**Request Body:** `Certificate_Template_CertQueryRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `fields` | `array` |  | List of field names to include in the response. |
+| `filters` | `Certificate_Template_CertFilters` |  | Filters to apply when querying server certificates. |
+| `page` | `integer` |  |  |
+| `pageSize` | `integer` |  | Number of items per page for pagination. |
+| `searchString` | `string` |  | Search string to filter results. |
+| `searchTargetFields` | `array` |  | List of field names to search within. |
+| `sortField` | `string` |  | Field name to sort the results by. |
+| `sortOrder` | `string` |  | Sort order direction (ASC or DESC). |
+
+
+**Responses:**
+
+- `200` Certificate → `Certificate_Template_CertQueryResponse`
+
+
+---
+
+### `DELETE` `/serverCertificates/{certId}`
+
+**Delete certificate**
+
+Deletes a server or client certificate.
+
+operationId: `deleteCert`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `certId` | path | ✓ | `string` | Certificate id |
+
+
+**Responses:**
+
+- `202` The delete request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+- `404` Certificate not found → `Certificate_Template_ApiError`
+- `409` Certificate cannot be deleted because it is currently in use → `Certificate_Template_ApiError`
+
+
+---
+
+### `GET` `/serverCertificates/{certId}`
+
+**Get certificate by ID**
+
+Retrieves a specific server or client certificate by ID.
+
+operationId: `downloadCertPem`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `certId` | path | ✓ | `string` | Certificate id |
+
+
+**Responses:**
+
+- `200` Certificate → `Certificate_Template_CertificateDto`
+- `404` Certificate not found → `Certificate_Template_ApiError`
+
+
+---
+
+### `PATCH` `/serverCertificates/{certId}`
+
+**Update certificate**
+
+Updates a server or client certificate.
+
+operationId: `patchCert`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `certId` | path | ✓ | `string` | Certificate id |
+
+
+**Request Body:** `Certificate_Template_UpdateServerCertificateDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `description` | `string` |  | The description of this certificate. |
+| `name` | `string` |  | The name for the certificate. |
+| `notAfterDate` | `string` |  | The expiration date for the renewed certificate. The start date for the validity period will also be set to today. |
+| `revocationReason` | `string` |  | The reason for revocation of passphrase. If not revoked, this field should be null. |
+
+
+**Responses:**
+
+- `202` The update request has been accepted and is in progress. → `Certificate_Template_OperationResponse`
+
+
+---
+
+### `POST` `/serverCertificates/{certId}`
+
+**Download certificate private key**
+
+Downloads the private key of a certificate.
+
+operationId: `downloadServerCertP12`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `certId` | path | ✓ | `string` | Certificate id |
+
+
+**Request Body:** `Certificate_Template_CertDownloadRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `includeChain` | `boolean` |  | Whether to include the certificate chain in the download. |
+| `password` | `string` |  | The password to use to encrypt the private key. If encryption is not required, please leave it blank. |
+
+
+**Responses:**
+
+- `200` Downloaded private key of CA
+
+
+---
+
+### `GET` `/serverCertificates/{certId}/chains`
+
+**Download certificate chain**
+
+Downloads the certificate chain in PEM format.
+
+operationId: `downloadServerCertChainInPkcs7_1`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `certId` | path | ✓ | `string` | Certificate id |
+
+
+**Responses:**
+
+- `200` Downloaded certificate in chain.
+
+
+---
+
+### `GET` `/systems/certificateAuthorities`
+
+operationId: `queryDefaultCas`
+
+
+**Responses:**
+
+- `200` OK
+
+
+---
+
+### `POST` `/systems/certificates`
+
+operationId: `generateCertByDefaultCa`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `defaultCaType` | query |  | `string` |  |
+
+
+**Request Body:** `Certificate_Template_CertificateDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | SHA-256 - the SHA-2 hash using 256 bits. SHA-384 - the SHA-2 hash using 384 bits. SHA-512 - the SHA-2 hash using 512 bits. For EC: SHA_256 with P-256, SHA_384 with P-384. |
+| `certificateAuthorityName` | `string` |  | The name of the certificate authority that issued this certificate. |
+| `chain` | `string` |  | The chain of the certificate. |
+| `commonName` | `string` |  | The common name of the certificate. |
+| `country` | `string` |  | The country included in the certificate. |
+| `createDate` | `string` |  | The date that creates the certificate. |
+| `csrString` | `string` |  | The certificate signing request that should be signed by the CA. |
+| `description` | `string` |  | The description of the certificate. |
+| `details` | `string` |  | The details of the certificate. |
+| `email` | `string` |  | The email of the certificate. |
+| `extendedKeyUsages` | `array` |  | The extended key usage of the certificate. |
+| `id` | `string` |  | The unique for this certificate. |
+| `keyLength` | `integer` | ✓ | The length of the key. RSA: positive multiple of 8 between 2048 and 4096 (e.g. 2048, 4096). EC: 256 (P-256) or 384 (P-384). |
+| `keyType` | `Certificate_Template_KeyTypeEnum` |  | The key type for the certificate. RSA (default) or EC (P-256 / P-384). |
+| `keyUsages` | `array` |  | The key usages of the certificate. |
+| `locality` | `string` |  | The locality included in the certificate. |
+| `name` | `string` | ✓ | The name of the certificate. |
+| `notAfterDate` | `string` | ✓ | The expires date of the certificate. |
+| `notBeforeDate` | `string` | ✓ | The start date of the certificate. |
+| `organization` | `string` |  | The organization of the certificate. |
+| `organizationUnit` | `string` |  | The organization unit of the certificate. |
+| `privateKeyBase64` | `string` |  | The private key of the certificate. |
+| `publicKeyBase64` | `string` |  | The public key of the certificate. |
+| `revocationDate` | `string` |  | The date after which the certificate be revoked. |
+| `revocationReason` | `string` |  | Reason for revocation of certificate. |
+| *… 5 more fields* | | | |
+
+
+**Responses:**
+
+- `200` OK
+
+
+---
+
+
+
+## Certificate templates
 
 *APIs for certificate template management.*
 
@@ -2113,69 +2157,6 @@ operationId: `getTemplateByNetworkId`
 
 - `200` Certificate Template → `Certificate_Template_CertificateTemplateDto`
 - `404` Certificate Template not found → `Certificate_Template_ApiError`
-
-
----
-
-
-
-## system-controller
-
-*2 endpoints*
-
-
-### `GET` `/systems/certificateAuthorities`
-
-operationId: `queryDefaultCa`
-
-
-**Responses:**
-
-- `200` OK
-
-
----
-
-### `POST` `/systems/certificates`
-
-operationId: `generateCertByDefaultCa`
-
-
-**Request Body:** `Certificate_Template_CertificateDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `algorithm` | `Certificate_Template_AlgorithmEnum` | ✓ | SHA-256 - the SHA-2 hash using 256 bits. SHA-384 - the SHA-2 hash using 384 bits. SHA-512 - the SHA-2 hash using 512 bits. |
-| `certificateAuthorityName` | `string` |  | The name of the certificate authority that issued this certificate. |
-| `chain` | `string` |  | The chain of the certificate. |
-| `commonName` | `string` |  | The common name of the certificate. |
-| `country` | `string` |  | The country included in the certificate. |
-| `createDate` | `string` |  | The date that creates the certificate. |
-| `csrString` | `string` |  | The certificate signing request that should be signed by the CA. |
-| `description` | `string` |  | The description of the certificate. |
-| `details` | `string` |  | The details of the certificate. |
-| `email` | `string` |  | The email of the certificate. |
-| `extendedKeyUsages` | `array` |  | The extended key usage of the certificate. |
-| `id` | `string` |  | The unique for this certificate. |
-| `keyLength` | `integer` | ✓ | The length of the key. |
-| `keyUsages` | `array` |  | The key usages of the certificate. |
-| `locality` | `string` |  | The locality included in the certificate. |
-| `name` | `string` | ✓ | The name of the certificate. |
-| `notAfterDate` | `string` | ✓ | The expires date of the certificate. |
-| `notBeforeDate` | `string` | ✓ | The start date of the certificate. |
-| `organization` | `string` |  | The organization of the certificate. |
-| `organizationUnit` | `string` |  | The organization unit of the certificate. |
-| `privateKeyBase64` | `string` |  | The private key of the certificate. |
-| `publicKeyBase64` | `string` |  | The public key of the certificate. |
-| `revocationDate` | `string` |  | The date after which the certificate be revoked. |
-| `revocationReason` | `string` |  | Reason for revocation of certificate. |
-| `serialNumber` | `string` |  | The serial number of the certificate. |
-| *… 4 more fields* | | | |
-
-
-**Responses:**
-
-- `200` OK
 
 
 ---

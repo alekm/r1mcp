@@ -5,7 +5,7 @@
 ---
 
 
-## Identity Group
+## Identity groups
 
 *Operations for managing identity groups.*
 
@@ -40,7 +40,7 @@ operationId: `getGroups`
 
 **Create an Identity Group**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Create a new identity group for the tenant.
 
 operationId: `createGroup`
 
@@ -57,19 +57,20 @@ operationId: `createGroup`
 | `dpskPoolId` | `string` |  | The identifier of the DPSK pool associated with the group. |
 | `id` | `string` |  | The identifier for the group. |
 | `identityCount` | `integer` |  | The number of identities belongs to the group. |
+| `inactiveAfterDays` | `integer` |  | The inactivity threshold in days. Identities with no login for this many consecutive days are revoked when inactive marking is enabled. Required when supportsMarkingInactive is true. For identities that have never logged in, the period is measured fr |
 | `macRegistrationPoolId` | `string` |  | The identifier of the MAC registration pool associated with the group. |
 | `name` | `string` | ✓ | The name for the group. |
 | `networkCount` | `integer` |  | The number of the networks associated with the group. |
 | `personalIdentityNetworkId` | `string` |  | The identifier of the personal identity network associated with the group. |
 | `policySetId` | `string` |  | The identifier of the policy set associated with the group. |
 | `propertyId` | `string` |  | Then identifier of the property associated with the group. |
+| `supportsMarkingInactive` | `boolean` |  | Whether automatic revocation of inactive identities is enabled for the group. When true, a scheduled job revokes identities that exceed the inactivity threshold defined by inactiveAfterDays. |
 | `templateVersion` | `integer` |  | The version of template. |
 | `updatedAt` | `string` |  | The timestamp that the group get last update. |
 
 
 **Responses:**
 
-- `201` Group created → `Identity_Management_IdentityGroup`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid Group → `Identity_Management_ApiError`
 
@@ -102,7 +103,7 @@ operationId: `exportGroupsCSV`
 | `dpskPoolId` | `string` |  | The filter to search by DPSK pool. |
 | `groupIds` | `array` |  | The filter to search by identifiers. |
 | `hasDpskService` | `boolean` |  | When true, only return identity groups with a DPSK service associated. When false, only return identity groups without a DPSK service. |
-| `keyword` | `string` |  | The filter to search by keyword. |
+| `keyword` | `string` |  | Partial match against identity group name or description, ignoring letter case. |
 | `macRegistrationPoolId` | `string` |  | The filter to search by MAC registration list. |
 | `networkId` | `string` |  | The filter to search by network. |
 | `personalIdentityNetworkId` | `string` |  | The filter to search by personal identity network. |
@@ -141,7 +142,7 @@ operationId: `searchGroups`
 | `dpskPoolId` | `string` |  | The filter to search by DPSK pool. |
 | `groupIds` | `array` |  | The filter to search by identifiers. |
 | `hasDpskService` | `boolean` |  | When true, only return identity groups with a DPSK service associated. When false, only return identity groups without a DPSK service. |
-| `keyword` | `string` |  | The filter to search by keyword. |
+| `keyword` | `string` |  | Partial match against identity group name or description, ignoring letter case. |
 | `macRegistrationPoolId` | `string` |  | The filter to search by MAC registration list. |
 | `networkId` | `string` |  | The filter to search by network. |
 | `personalIdentityNetworkId` | `string` |  | The filter to search by personal identity network. |
@@ -160,7 +161,7 @@ operationId: `searchGroups`
 
 **Delete the Identity Group**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Delete a specific identity group by its ID.
 
 operationId: `deleteGroupById`
 
@@ -174,12 +175,9 @@ operationId: `deleteGroupById`
 
 **Responses:**
 
-- `200` Group deleted → `Identity_Management_EmptyResponse`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid id supplied → `Identity_Management_ApiError`
-- `403` Operation forbidden → `Identity_Management_ApiError`
 - `404` Group not found → `Identity_Management_ApiError`
-- `405` Not allowed to delete → `Identity_Management_ApiError`
 
 
 ---
@@ -213,7 +211,7 @@ operationId: `getGroupById`
 
 **Update the Identity Group**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Update an existing identity group with the supplied changes.
 
 operationId: `updateGroup`
 
@@ -237,22 +235,22 @@ operationId: `updateGroup`
 | `dpskPoolId` | `string` |  | The identifier of the DPSK pool associated with the group. |
 | `id` | `string` |  | The identifier for the group. |
 | `identityCount` | `integer` |  | The number of identities belongs to the group. |
+| `inactiveAfterDays` | `integer` |  | The inactivity threshold in days. Identities with no login for this many consecutive days are revoked when inactive marking is enabled. Required when supportsMarkingInactive is true. For identities that have never logged in, the period is measured fr |
 | `macRegistrationPoolId` | `string` |  | The identifier of the MAC registration pool associated with the group. |
 | `name` | `string` | ✓ | The name for the group. |
 | `networkCount` | `integer` |  | The number of the networks associated with the group. |
 | `personalIdentityNetworkId` | `string` |  | The identifier of the personal identity network associated with the group. |
 | `policySetId` | `string` |  | The identifier of the policy set associated with the group. |
 | `propertyId` | `string` |  | Then identifier of the property associated with the group. |
+| `supportsMarkingInactive` | `boolean` |  | Whether automatic revocation of inactive identities is enabled for the group. When true, a scheduled job revokes identities that exceed the inactivity threshold defined by inactiveAfterDays. |
 | `templateVersion` | `integer` |  | The version of template. |
 | `updatedAt` | `string` |  | The timestamp that the group get last update. |
 
 
 **Responses:**
 
-- `200` Group updated → `Identity_Management_IdentityGroup`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid id or change supplied → `Identity_Management_ApiError`
-- `403` Not allowed to delete → `Identity_Management_ApiError`
 - `404` Group not found → `Identity_Management_ApiError`
 
 
@@ -364,19 +362,49 @@ operationId: `updatePolicySetAssociation`
 
 
 
-## Identity
+## Identities
 
-*Operations for managing identities.*
+*Operations for managing identities and external identities.*
 
 
-*15 endpoints*
+*16 endpoints*
 
+
+### `POST` `/externalIdentities/query`
+
+**Query External Identities**
+
+Search and filter external identities based on specified criteria.
+
+operationId: `queryExternalIdentity`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `pageable` | query | ✓ | `Identity_Management_Pageable` | Parameters for paging |
+
+
+**Request Body:** `Identity_Management_ExternalIdentitySearch`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `ids` | `array` |  | External identity identifiers filter. |
+
+
+**Responses:**
+
+- `200` External identities found → `Identity_Management_PageExternal Identity`
+
+
+---
 
 ### `GET` `/identities`
 
 **Returns Identities in All Groups**
 
-Retrieve a paginated list of all identities across all groups for the tenant.
+Retrieve a paginated list of all identities across all groups for the tenant. Each identity includes clientCount and certificateCount fields maintained by client management and certificate template management respectively.
 
 operationId: `listIdentities`
 
@@ -399,7 +427,7 @@ operationId: `listIdentities`
 
 **Export Identities Into File**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Export identities into a csv file based on specified criteria.
 
 operationId: `exportIdentityToCSV`
 
@@ -419,10 +447,10 @@ operationId: `exportIdentityToCSV`
 |-------|------|:--------:|-------------|
 | `dpskPoolId` | `string` |  | The filter to search by DPSK pool. |
 | `ethernetPort` | `Identity_Management_EthernetPort` |  | The filter to search by ethernet port. |
-| `filter` | `object` |  | The filter to search by additional fields. |
+| `filter` | `object` |  | Additional field filters as key value pairs. Supported keys include virtual network identifier (integer or null), network identifier (string), and unit identifier (string or null). |
 | `groupId` | `string` |  | The filter to search by group. |
 | `ids` | `array` |  | The filter to search by identifiers. |
-| `keyword` | `string` |  | The filter to search by keyword. |
+| `keyword` | `string` |  | Partial match against identity name, description, email, display name, or associated ethernet port name, ignoring letter case. |
 | `propertyId` | `string` |  | The filter to search by property. |
 
 
@@ -437,7 +465,7 @@ operationId: `exportIdentityToCSV`
 
 **Query Identities**
 
-Search and filter identities across all groups based on specified criteria.
+Search and filter identities across all groups based on specified criteria. Each identity includes clientCount and certificateCount fields maintained by client management and certificate template management respectively. Results can be sorted by either using sort=clientCount,asc|desc or sort=certificateCount,asc|desc.
 
 operationId: `queryIdentity`
 
@@ -455,10 +483,10 @@ operationId: `queryIdentity`
 |-------|------|:--------:|-------------|
 | `dpskPoolId` | `string` |  | The filter to search by DPSK pool. |
 | `ethernetPort` | `Identity_Management_EthernetPort` |  | The filter to search by ethernet port. |
-| `filter` | `object` |  | The filter to search by additional fields. |
+| `filter` | `object` |  | Additional field filters as key value pairs. Supported keys include virtual network identifier (integer or null), network identifier (string), and unit identifier (string or null). |
 | `groupId` | `string` |  | The filter to search by group. |
 | `ids` | `array` |  | The filter to search by identifiers. |
-| `keyword` | `string` |  | The filter to search by keyword. |
+| `keyword` | `string` |  | Partial match against identity name, description, email, display name, or associated ethernet port name, ignoring letter case. |
 | `propertyId` | `string` |  | The filter to search by property. |
 
 
@@ -473,7 +501,7 @@ operationId: `queryIdentity`
 
 **Delete the Identities in Group**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Delete one or more identities from the specified identity group.
 
 operationId: `bulkDeleteIdentities`
 
@@ -490,10 +518,8 @@ operationId: `bulkDeleteIdentities`
 
 **Responses:**
 
-- `200` Identities deleted → `Identity_Management_EmptyResponse`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid supplied id → `Identity_Management_ApiError`
-- `403` Operation forbidden → `Identity_Management_ApiError`
 - `404` Identities not found → `Identity_Management_ApiError`
 - `405` Not allowed to delete the Identities → `Identity_Management_ApiError`
 
@@ -519,7 +545,7 @@ operationId: `listIdentitiesByGroup`
 
 **Responses:**
 
-- `200` Identities returned
+- `200` Paginated identities returned → `Identity_Management_PageIdentity`
 - `400` Invalid group id supplied → `Identity_Management_ApiError`
 
 
@@ -529,7 +555,7 @@ operationId: `listIdentitiesByGroup`
 
 **Create Identity Into the Group**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Create a new identity in the specified identity group.
 
 operationId: `createIdentity`
 
@@ -547,6 +573,8 @@ operationId: `createIdentity`
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
 | `_links` | `Identity_Management_Links` |  |  |
+| `certificateCount` | `integer` |  | The count of certificates associated with the identity, maintained by certificate template management. |
+| `clientCount` | `integer` |  | The count of network clients associated with the identity, maintained by client management. |
 | `createdAt` | `string` |  | The timestamp that the identity get created. |
 | `description` | `string` |  | The description for the identity. |
 | `deviceCount` | `integer` |  | The count of devices belongs to the identity. |
@@ -569,19 +597,14 @@ operationId: `createIdentity`
 | `primary` | `boolean` |  | The field to determine if identity is primary. |
 | `revoked` | `boolean` |  | The field to determine if identity is revoked. |
 | `switches` | `array` |  | The list of switch for the identity. |
-| `updatedAt` | `string` |  | The timestamp that the identity get last update. |
-| `vlan` | `integer` |  | The VLAN for the identity. |
-| *… 1 more fields* | | | |
+| *… 3 more fields* | | | |
 
 
 **Responses:**
 
-- `201` Identity created → `Identity_Management_Identity`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid identity → `Identity_Management_ApiError`
-- `403` Not allowed to create an Identity into the Group → `Identity_Management_ApiError`
 - `404` Identity group not found → `Identity_Management_ApiError`
-- `419` Resource limitation has already been reached → `Identity_Management_ApiError`
 
 
 ---
@@ -590,7 +613,7 @@ operationId: `createIdentity`
 
 **Import Identities Into the Specified Identity Group**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Import identities into the specified identity group from a CSV file.
 
 operationId: `importIdentities`
 
@@ -612,13 +635,10 @@ operationId: `importIdentities`
 
 **Responses:**
 
-- `201` The Identities get created
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid Identity → `Identity_Management_ApiError`
-- `403` The tenant is not allowed to create an Identity into the group → `Identity_Management_ApiError`
 - `404` Identity group not found → `Identity_Management_ApiError`
 - `413` The file size is too large → `Identity_Management_ApiError`
-- `419` The resource limitation has already been reached → `Identity_Management_ApiError`
 
 
 ---
@@ -627,7 +647,7 @@ operationId: `importIdentities`
 
 **Delete the Identity**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Delete a specific identity from the specified identity group.
 
 operationId: `deleteIdentityById`
 
@@ -642,10 +662,8 @@ operationId: `deleteIdentityById`
 
 **Responses:**
 
-- `200` Identity get deleted → `Identity_Management_EmptyResponse`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid supplied id → `Identity_Management_ApiError`
-- `403` Operation forbidden → `Identity_Management_ApiError`
 - `404` Identity not found → `Identity_Management_ApiError`
 - `405` Not allowed to delete the Identity → `Identity_Management_ApiError`
 
@@ -682,7 +700,7 @@ operationId: `getIdentityById`
 
 **Update the Identity**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Update an existing identity with the supplied changes.
 
 operationId: `updateIdentity`
 
@@ -700,6 +718,8 @@ operationId: `updateIdentity`
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
 | `_links` | `Identity_Management_Links` |  |  |
+| `certificateCount` | `integer` |  | The count of certificates associated with the identity, maintained by certificate template management. |
+| `clientCount` | `integer` |  | The count of network clients associated with the identity, maintained by client management. |
 | `createdAt` | `string` |  | The timestamp that the identity get created. |
 | `description` | `string` |  | The description for the identity. |
 | `deviceCount` | `integer` |  | The count of devices belongs to the identity. |
@@ -722,17 +742,13 @@ operationId: `updateIdentity`
 | `primary` | `boolean` |  | The field to determine if identity is primary. |
 | `revoked` | `boolean` |  | The field to determine if identity is revoked. |
 | `switches` | `array` |  | The list of switch for the identity. |
-| `updatedAt` | `string` |  | The timestamp that the identity get last update. |
-| `vlan` | `integer` |  | The VLAN for the identity. |
-| *… 1 more fields* | | | |
+| *… 3 more fields* | | | |
 
 
 **Responses:**
 
-- `200` Identity updated → `Identity_Management_Identity`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid change supplied → `Identity_Management_ApiError`
-- `403` Operation forbidden → `Identity_Management_ApiError`
 - `404` Identity not found → `Identity_Management_ApiError`
 
 
@@ -742,7 +758,7 @@ operationId: `updateIdentity`
 
 **Create Devices Into the Identity**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Add one or more devices to the specified identity.
 
 operationId: `createDevices`
 
@@ -760,10 +776,8 @@ operationId: `createDevices`
 
 **Responses:**
 
-- `201` Devices created
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid id or content supplied → `Identity_Management_ApiError`
-- `403` Operation forbidden → `Identity_Management_ApiError`
 - `404` Identity not found → `Identity_Management_ApiError`
 
 
@@ -773,7 +787,7 @@ operationId: `createDevices`
 
 **Delete Device from Identity**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Delete a specific device from the identity by MAC address.
 
 operationId: `deleteDevice`
 
@@ -789,10 +803,8 @@ operationId: `deleteDevice`
 
 **Responses:**
 
-- `200` Device deleted → `Identity_Management_EmptyResponse`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid id supplied → `Identity_Management_ApiError`
-- `403` The tenant is not allowed to delete the device → `Identity_Management_ApiError`
 - `404` Device not found → `Identity_Management_ApiError`
 
 
@@ -802,7 +814,7 @@ operationId: `deleteDevice`
 
 **Delete Ethernet Port from Identity**
 
-This method will be removed no sooner than 08/31/2026 and application/json is currently tied to application/vnd.ruckus.v1+json which will be moved to application/vnd.ruckus.v1.1+json on 08/31/2026.
+Delete a specific ethernet port from the identity by MAC address and port index.
 
 operationId: `deleteEthernetPort`
 
@@ -819,10 +831,8 @@ operationId: `deleteEthernetPort`
 
 **Responses:**
 
-- `200` Ethernet Port deleted → `Identity_Management_EmptyResponse`
 - `202` Request accepted → `Identity_Management_OperationResponse`
 - `400` Invalid id supplied → `Identity_Management_ApiError`
-- `403` Operation forbidden → `Identity_Management_ApiError`
 - `404` Ethernet port not found → `Identity_Management_ApiError`
 
 
@@ -881,46 +891,6 @@ operationId: `allocateIdentityVni`
 - `400` The request is invalid → `Identity_Management_ApiError`
 - `403` The tenant is not allowed to retry the vni for the Identity → `Identity_Management_ApiError`
 - `404` Identity not found → `Identity_Management_ApiError`
-
-
----
-
-
-
-## External Identity
-
-*Operations for managing external identities.*
-
-
-*1 endpoint*
-
-
-### `POST` `/externalIdentities/query`
-
-**Query External Identities**
-
-Search and filter external identities based on specified criteria.
-
-operationId: `queryExternalIdentity`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `pageable` | query | ✓ | `Identity_Management_Pageable` | Parameters for paging |
-
-
-**Request Body:** `Identity_Management_ExternalIdentitySearch`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `ids` | `array` |  | External identity identifiers filter. |
-
-
-**Responses:**
-
-- `200` External identities found → `Identity_Management_PageExternal Identity`
 
 
 ---

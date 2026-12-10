@@ -5,21 +5,21 @@
 ---
 
 
-## Resident Portal Login API
+## Portal config
 
-*Manages resident portal access.*
-
-
-*1 endpoint*
+*Manages resident portal configuration and UI configuration.*
 
 
-### `POST` `/residents/properties/{propertyId}/units/logins`
+*6 endpoints*
 
-**Access Resident Portal**
 
-Enables user authentication and authorization.
+### `GET` `/residents/properties/{propertyId}`
 
-operationId: `residentLogin`
+**Gets Property Details**
+
+Gets details of the property.
+
+operationId: `residentFetchProperty`
 
 
 **Parameters:**
@@ -29,32 +29,15 @@ operationId: `residentLogin`
 | `propertyId` | path | ✓ | `string` | Property identifier. |
 
 
-**Request Body:** `Resident_Portal_LoginResource`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `hashedSecret` | `string` |  | Hashed secret used for login authentication. |
-
-
 **Responses:**
 
-- `200` Ok → `Resident_Portal_PortalTokenResource`
+- `200` Ok → `Resident_Portal_EntityModelPropertyDto`
 - `400` Bad request → `Resident_Portal_ErrorResource`
-- `401` Unauthorized → `Resident_Portal_ErrorResource`
+- `404` Property requested is not found → `Resident_Portal_ErrorResource`
 - `500` Internal server error → `Resident_Portal_ErrorResource`
 
 
 ---
-
-
-
-## Resident Portal UI Configuration
-
-*Provides resident portal UI configuration.*
-
-
-*3 endpoints*
-
 
 ### `GET` `/residents/properties/{propertyId}/access`
 
@@ -108,68 +91,6 @@ operationId: `downloadFavicons`
 
 ---
 
-### `GET` `/residents/properties/{propertyId}/styles`
-
-**Gets Resident Portal Styles**
-
-Gets resident portal page details.
-
-operationId: `getPropertyStyles`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `propertyId` | path | ✓ | `string` | Property identifier. |
-
-
-**Responses:**
-
-- `200` Ok
-- `400` Bad request → `Resident_Portal_ErrorResource`
-- `404` Not found → `Resident_Portal_ErrorResource`
-- `500` Internal server error → `Resident_Portal_ErrorResource`
-
-
----
-
-
-
-## Resident Portal Configuration
-
-*Manages resident portal configuration.*
-
-
-*3 endpoints*
-
-
-### `GET` `/residents/properties/{propertyId}`
-
-**Gets Property Details**
-
-Gets details of the property.
-
-operationId: `residentFetchProperty`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `propertyId` | path | ✓ | `string` | Property identifier. |
-
-
-**Responses:**
-
-- `200` Ok → `Resident_Portal_EntityModelPropertyDto`
-- `400` Bad request → `Resident_Portal_ErrorResource`
-- `404` Property requested is not found → `Resident_Portal_ErrorResource`
-- `500` Internal server error → `Resident_Portal_ErrorResource`
-
-
----
-
 ### `GET` `/residents/properties/{propertyId}/files/{type}`
 
 **Gets Resident Portal File**
@@ -185,6 +106,32 @@ operationId: `residentDownloadPortalFile`
 |------|----|:--------:|------|-------------|
 | `propertyId` | path | ✓ | `string` | Property identifier. |
 | `type` | path | ✓ | `string` | Resident Portal file type. |
+
+
+**Responses:**
+
+- `200` Ok
+- `400` Bad request → `Resident_Portal_ErrorResource`
+- `404` Not found → `Resident_Portal_ErrorResource`
+- `500` Internal server error → `Resident_Portal_ErrorResource`
+
+
+---
+
+### `GET` `/residents/properties/{propertyId}/styles`
+
+**Gets Resident Portal Styles**
+
+Gets resident portal page details.
+
+operationId: `getPropertyStyles`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `propertyId` | path | ✓ | `string` | Property identifier. |
 
 
 **Responses:**
@@ -225,12 +172,55 @@ operationId: `residentFetchUiConfiguration`
 
 
 
-## Resident Portal Unit API
+## Portal access
 
-*Manages units associated to the resident portal.*
+*Manages resident portal access.*
 
 
-*4 endpoints*
+*1 endpoint*
+
+
+### `POST` `/residents/properties/{propertyId}/units/logins`
+
+**Access Resident Portal**
+
+Enables user authentication and authorization.
+
+operationId: `residentLogin`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `propertyId` | path | ✓ | `string` | Property identifier. |
+
+
+**Request Body:** `Resident_Portal_LoginResource`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `hashedSecret` | `string` |  | Hashed secret used for login authentication. |
+
+
+**Responses:**
+
+- `200` Ok → `Resident_Portal_PortalTokenResource`
+- `400` Bad request → `Resident_Portal_ErrorResource`
+- `401` Unauthorized → `Resident_Portal_ErrorResource`
+- `500` Internal server error → `Resident_Portal_ErrorResource`
+
+
+---
+
+
+
+## Portal units
+
+*Manages units and unit users associated to the resident portal.*
+
+
+*9 endpoints*
 
 
 ### `GET` `/residents/properties/{propertyId}/units`
@@ -350,16 +340,6 @@ operationId: `residentRemoveDevice`
 
 
 ---
-
-
-
-## Resident Portal Unit Users API
-
-*Manages users of unit associated to the resident portal.*
-
-
-*5 endpoints*
-
 
 ### `POST` `/residents/properties/{propertyId}/units/users/query`
 

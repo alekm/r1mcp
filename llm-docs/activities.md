@@ -5,7 +5,7 @@
 ---
 
 
-## View Activities
+## Activities
 
 *View platform information. Note: this group of endpoints is used to view activities data. They don't provide the means to manage configuration.*
 
@@ -33,14 +33,14 @@ operationId: `findActivityList`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `fields` | `array` |  | Available fields |
-| `filters` | `object` |  | Filters |
+| `fields` | `array` |  | List of fields to include in response. |
+| `filters` | `object` |  | Filters to apply to query results as name and value pairs. |
 | `page` | `integer` |  |  |
-| `pageSize` | `integer` |  | Page size |
-| `searchString` | `string` |  | Target string for search |
-| `searchTargetFields` | `array` |  | Target fields for search |
-| `sortField` | `string` |  | Sort fields |
-| `sortOrder` | `string` |  | Sort order |
+| `pageSize` | `integer` |  | Number of items per page for pagination. |
+| `searchString` | `string` |  | The search string to match against target fields. |
+| `searchTargetFields` | `array` |  | List of field names to search within. |
+| `sortField` | `string` |  | Field name to use for sorting results. |
+| `sortOrder` | `string` |  | Sort order direction for query results. |
 
 
 **Responses:**
@@ -57,7 +57,7 @@ operationId: `findActivityList`
 
 **Access Activity by ID**
 
-Get activity details.
+Retrieve detailed activity information by ID.
 
 operationId: `getDetails`
 
@@ -68,6 +68,7 @@ operationId: `getDetails`
 |------|----|:--------:|------|-------------|
 | `activityId` | path | ✓ | `string` |  |
 | `rks-scopes` | header |  | `string` |  |
+| `childrenDepth` | query |  | `integer` | Maximum depth of descendant activities to include in the children counts (1 = direct children only, 2 = children + grandchildren, …). Defaults to 1 (direct children only). Pass a higher value or omit  |
 
 
 **Responses:**
@@ -100,14 +101,14 @@ operationId: `findActivityDevices`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `fields` | `array` |  | Available fields |
-| `filters` | `object` |  | Filters |
+| `fields` | `array` |  | List of fields to include in response. |
+| `filters` | `object` |  | Filters to apply to query results as name and value pairs. |
 | `page` | `integer` |  |  |
-| `pageSize` | `integer` |  | Page size |
-| `searchString` | `string` |  | Target string for search |
-| `searchTargetFields` | `array` |  | Target fields for search |
-| `sortField` | `string` |  | Sort fields |
-| `sortOrder` | `string` |  | Sort order |
+| `pageSize` | `integer` |  | Number of items per page for pagination. |
+| `searchString` | `string` |  | The search string to match against target fields. |
+| `searchTargetFields` | `array` |  | List of field names to search within. |
+| `sortField` | `string` |  | Field name to use for sorting results. |
+| `sortOrder` | `string` |  | Sort order direction for query results. |
 
 
 **Responses:**
@@ -140,8 +141,8 @@ operationId: `updateActivityNotification`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `enabled` | `boolean` |  | Checked if its enabled. |
-| `endpoint` | `string` |  | Notification endpoint |
+| `enabled` | `boolean` |  | Indicates whether notifications are enabled for this activity. |
+| `endpoint` | `string` |  | The endpoint URL where notifications will be sent. |
 | `type` | `string` |  |  |
 
 

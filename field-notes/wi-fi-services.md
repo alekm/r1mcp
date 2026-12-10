@@ -45,9 +45,9 @@ deployed. `GET /wifiNetworks` is 405.
 PUT /venues/{venueId}/apModels/{apModel}/lanPortSpecificSettings   {"poeMode": "802.3at"}
 ```
 
-Covers every AP of that model running `useVenueSettings: true`, no reboot. Prefer
-it over `PUT /venues/{venueId}/apModelLanPortSettings`, which takes the whole
-~50-model list and rewrites every model.
+Covers every AP of that model running `useVenueSettings: true`, no reboot. (The
+whole-list `PUT /venues/{venueId}/apModelLanPortSettings` that rewrote every model was
+removed in the December 2026 spec.)
 
 `poeMode`: `Auto | 802.3af | 802.3at | 802.3bt-Class_5…8`
 

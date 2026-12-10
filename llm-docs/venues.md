@@ -5,7 +5,7 @@
 ---
 
 
-## Venue Template
+## Venue templates
 
 *Manage venue template instances and settings.*
 
@@ -32,6 +32,7 @@ operationId: `createVenueTemplate`
 | `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
 | `isTemplate` | `boolean` |  | Checked if its created as a template. |
 | `name` | `string` | ✓ | Venue name. |
+| `propertyManagement` | `Venues_PropertyManagementCloneSettings` |  | Property management clone settings. |
 | `tags` | `array` |  | List of venue tags. |
 | `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
 | `templateVersion` | `integer` |  | Version number of the venue template. |
@@ -135,6 +136,7 @@ operationId: `updateVenueTemplate`
 | `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
 | `isTemplate` | `boolean` |  | Checked if its created as a template. |
 | `name` | `string` | ✓ | Venue name. |
+| `propertyManagement` | `Venues_PropertyManagementCloneSettings` |  | Property management clone settings. |
 | `tags` | `array` |  | List of venue tags. |
 | `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
 | `templateVersion` | `integer` |  | Version number of the venue template. |
@@ -155,227 +157,7 @@ operationId: `updateVenueTemplate`
 
 
 
-## Venue
-
-*Manage venue instances and settings.*
-
-
-*7 endpoints*
-
-
-### `DELETE` `/venues`
-
-**Revoke Venues by IDs**
-
-Delete venues by list.
-Warning: note that all network devices under these venues will be removed as well.
-This method will be removed no sooner than 08/31/2026.
-
-operationId: `DeleteVenues`
-
-
-**Request Body:** Yes
-
-
-**Responses:**
-
-- `202` Accepted → `Venues_OperationResponseVoid`
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-### `GET` `/venues`
-
-**Access Venues**
-
-Get venue list.
-This method will be removed no sooner than 08/31/2026.
-
-operationId: `GetVenues`
-
-
-**Responses:**
-
-- `200` OK
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-### `POST` `/venues`
-
-**Request Venue**
-
-Create a new venue instance.
-
-operationId: `CreateVenue`
-
-
-**Request Body:** `Venues_VenueView`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `address` | `Venues_AddressView` | ✓ | Venue address and location information. |
-| `description` | `string` |  | Venue description. |
-| `id` | `string` |  | Venue identifier |
-| `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
-| `isTemplate` | `boolean` |  | Checked if its created as a template. |
-| `name` | `string` | ✓ | Venue name. |
-| `tags` | `array` |  | List of venue tags. |
-| `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
-
-
-**Responses:**
-
-- `202` Accepted → `Venues_OperationResponseVenueView`
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-### `GET` `/venues/tags`
-
-**Access Venue Tags**
-
-Get list of venue tags.
-
-operationId: `GetVenueTags`
-
-
-**Responses:**
-
-- `200` OK
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-### `DELETE` `/venues/{venueId}`
-
-**Revoke Venue by ID**
-
-Delete venues by ID.
-Warning: note that all network devices under this venue will be removed as well.
-
-operationId: `DeleteVenue`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `202` Accepted → `Venues_OperationResponseVoid`
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-### `GET` `/venues/{venueId}`
-
-**Access Venue by ID**
-
-Get venue by ID.
-
-operationId: `GetVenue`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` OK → `Venues_VenueView`
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-### `PUT` `/venues/{venueId}`
-
-**Replace Venue**
-
-Update venue by ID.
-
-operationId: `UpdateVenue`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `Venues_VenueView`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `address` | `Venues_AddressView` | ✓ | Venue address and location information. |
-| `description` | `string` |  | Venue description. |
-| `id` | `string` |  | Venue identifier |
-| `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
-| `isTemplate` | `boolean` |  | Checked if its created as a template. |
-| `name` | `string` | ✓ | Venue name. |
-| `tags` | `array` |  | List of venue tags. |
-| `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
-
-
-**Responses:**
-
-- `202` Accepted → `Venues_OperationResponseVenueView`
-- `400` Bad/malformed request → `Venues_ErrorResponse`
-- `401` Not authorized → `Venues_ErrorResponse`
-- `403` Forbidden → `Venues_ErrorResponse`
-- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
-- `422` Validation error → `Venues_ErrorResponse`
-- `500` Internal Server Error → `Venues_ErrorResponse`
-
-
----
-
-
-
-## Floor Plan
+## Floor plans
 
 *Manage venue floor plans.*
 
@@ -692,6 +474,222 @@ operationId: `GetFloorPlanImageDownloadUrl`
 **Responses:**
 
 - `200` Returns with the signed url → `Venues_SignedUrlResponse`
+- `400` Bad/malformed request → `Venues_ErrorResponse`
+- `401` Not authorized → `Venues_ErrorResponse`
+- `403` Forbidden → `Venues_ErrorResponse`
+- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
+- `422` Validation error → `Venues_ErrorResponse`
+- `500` Internal Server Error → `Venues_ErrorResponse`
+
+
+---
+
+
+
+## Venues
+
+*Manage venue instances and settings.*
+
+
+*6 endpoints*
+
+
+### `POST` `/venues`
+
+**Request Venue**
+
+Create a new venue instance.
+
+operationId: `CreateVenue`
+
+
+**Request Body:** `Venues_VenueView`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `address` | `Venues_AddressView` | ✓ | Venue address and location information. |
+| `description` | `string` |  | Venue description. |
+| `id` | `string` |  | Venue identifier |
+| `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
+| `isTemplate` | `boolean` |  | Checked if its created as a template. |
+| `name` | `string` | ✓ | Venue name. |
+| `propertyManagement` | `Venues_PropertyManagementCloneSettings` |  | Property management clone settings. |
+| `tags` | `array` |  | List of venue tags. |
+| `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `Venues_OperationResponseVenueView`
+- `400` Bad/malformed request → `Venues_ErrorResponse`
+- `401` Not authorized → `Venues_ErrorResponse`
+- `403` Forbidden → `Venues_ErrorResponse`
+- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
+- `422` Validation error → `Venues_ErrorResponse`
+- `500` Internal Server Error → `Venues_ErrorResponse`
+
+
+---
+
+### `GET` `/venues/tags`
+
+**Access Venue Tags**
+
+Get list of venue tags.
+
+operationId: `GetVenueTags`
+
+
+**Responses:**
+
+- `200` OK
+- `400` Bad/malformed request → `Venues_ErrorResponse`
+- `401` Not authorized → `Venues_ErrorResponse`
+- `403` Forbidden → `Venues_ErrorResponse`
+- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
+- `422` Validation error → `Venues_ErrorResponse`
+- `500` Internal Server Error → `Venues_ErrorResponse`
+
+
+---
+
+### `DELETE` `/venues/{venueId}`
+
+**Revoke Venue by ID**
+
+Delete venues by ID.
+Warning: note that all network devices under this venue will be removed as well.
+
+operationId: `DeleteVenue`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `202` Accepted → `Venues_OperationResponseVoid`
+- `400` Bad/malformed request → `Venues_ErrorResponse`
+- `401` Not authorized → `Venues_ErrorResponse`
+- `403` Forbidden → `Venues_ErrorResponse`
+- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
+- `422` Validation error → `Venues_ErrorResponse`
+- `500` Internal Server Error → `Venues_ErrorResponse`
+
+
+---
+
+### `GET` `/venues/{venueId}`
+
+**Access Venue by ID**
+
+Get venue by ID.
+
+operationId: `GetVenue`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` OK → `Venues_VenueView`
+- `400` Bad/malformed request → `Venues_ErrorResponse`
+- `401` Not authorized → `Venues_ErrorResponse`
+- `403` Forbidden → `Venues_ErrorResponse`
+- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
+- `422` Validation error → `Venues_ErrorResponse`
+- `500` Internal Server Error → `Venues_ErrorResponse`
+
+
+---
+
+### `PUT` `/venues/{venueId}`
+
+**Replace Venue**
+
+Update venue by ID.
+
+operationId: `UpdateVenue`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `Venues_VenueView`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `address` | `Venues_AddressView` | ✓ | Venue address and location information. |
+| `description` | `string` |  | Venue description. |
+| `id` | `string` |  | Venue identifier |
+| `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
+| `isTemplate` | `boolean` |  | Checked if its created as a template. |
+| `name` | `string` | ✓ | Venue name. |
+| `propertyManagement` | `Venues_PropertyManagementCloneSettings` |  | Property management clone settings. |
+| `tags` | `array` |  | List of venue tags. |
+| `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `Venues_OperationResponseVenueView`
+- `400` Bad/malformed request → `Venues_ErrorResponse`
+- `401` Not authorized → `Venues_ErrorResponse`
+- `403` Forbidden → `Venues_ErrorResponse`
+- `404` Requested resource or related entity not found → `Venues_ErrorResponse`
+- `422` Validation error → `Venues_ErrorResponse`
+- `500` Internal Server Error → `Venues_ErrorResponse`
+
+
+---
+
+### `POST` `/venues/{venueId}/cloneSettings`
+
+**Clone Venue**
+
+Clone venue settings by ID.
+
+operationId: `cloneVenue`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `Venues_VenueView`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `address` | `Venues_AddressView` | ✓ | Venue address and location information. |
+| `description` | `string` |  | Venue description. |
+| `id` | `string` |  | Venue identifier |
+| `isEnforced` | `boolean` |  | Checked if its allowed to be updated. |
+| `isTemplate` | `boolean` |  | Checked if its created as a template. |
+| `name` | `string` | ✓ | Venue name. |
+| `propertyManagement` | `Venues_PropertyManagementCloneSettings` |  | Property management clone settings. |
+| `tags` | `array` |  | List of venue tags. |
+| `templateContext` | `string` |  | Checked if its for MSP or MSP-EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `Venues_OperationResponseVenueView`
 - `400` Bad/malformed request → `Venues_ErrorResponse`
 - `401` Not authorized → `Venues_ErrorResponse`
 - `403` Forbidden → `Venues_ErrorResponse`

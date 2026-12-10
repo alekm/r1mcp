@@ -7,234 +7,11 @@
 
 ## Guest User
 
-*Manage guest users and their access credentials.*
+*Manage guest users and credentials.*
 
 
-*12 endpoints*
+*5 endpoints*
 
-
-### `DELETE` `/guestUsers`
-
-**Delete Guest Users**
-
-Delete one or more guest users per their IDs as defined in the payload. This method will be removed no sooner than 08/31/2026.
-
-operationId: `DeleteGuestUsersByIds`
-
-
-**Request Body:** Yes
-
-
-**Responses:**
-
-- `200` OK → `Guest_Service_OperationResponseVoid`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `GET` `/guestUsers`
-
-**Get Guest Users**
-
-Get user details for the list of provisioned guest users. This method will be removed no sooner than 08/31/2026.
-
-operationId: `GetGuestUsers`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `page` | query |  | `integer` | Page index |
-| `size` | query |  | `integer` | The size of the page to be returned |
-
-
-**Responses:**
-
-- `200` OK → `Guest_Service_PageResponseGuestUser`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `POST` `/guestUsers`
-
-**Add Guest Users**
-
-Provision one or more guest users as defined in the payload. This method will be removed no sooner than 08/31/2026.
-
-operationId: `AddGuestUsers`
-
-
-**Request Body:** Yes
-
-
-**Responses:**
-
-- `201` Created → `Guest_Service_OperationResponseListGuestUser`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `DELETE` `/guestUsers/{guestUserId}`
-
-**Delete Guest User by ID**
-
-Delete a guest user. This method will be removed no sooner than 08/31/2026.
-
-operationId: `DeleteGuestUserById`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `guestUserId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` OK → `Guest_Service_OperationResponseVoid`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `GET` `/guestUsers/{guestUserId}`
-
-**Get Guest User by ID**
-
-Get a guest user. This method will be removed no sooner than 08/31/2026.
-
-operationId: `GetGuestUserById`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `guestUserId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` OK → `Guest_Service_GuestUser`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `PATCH` `/guestUsers/{guestUserId}`
-
-**Update Guest User**
-
-Update guest user enable/disable status or create new password for the guest user. This method will be removed no sooner than 08/31/2026.
-
-operationId: `UpdateByGuestUserId`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `guestUserId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `Guest_Service_GuestUserUpdateDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `action` | `string` | ✓ | Action for updating guest user. |
-| `deliveryMethods` | `array` |  | At least one delivery method. |
-
-
-**Responses:**
-
-- `200` OK → `Guest_Service_OperationResponseGuestUser`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `POST` `/networks/{networkId}/guestUsers`
-
-**Import Guest Users**
-
-Import one or more guest pass users from the payload's CSV file. This method will be removed no sooner than 08/31/2026.
-
-operationId: `ImportGuestUsers`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `networkId` | path | ✓ | `string` | Network ID of the guest network to which the guest user will connect. |
-| `expiration.activationType` | query | ✓ | `string` | When activation type is set to creation, the guest pass is valid when it's created until the specified expiration duration, even if it's not being used; when set to login, the guest pass is valid star |
-| `expiration.duration` | query | ✓ | `integer` |  |
-| `expiration.unit` | query | ✓ | `string` |  |
-| `maxDevices` | query | ✓ | `integer` | Maximum number of devices the guest user can simultaneously connect to the guest network. If set to -1, no limit is enforced. |
-| `deliveryMethods` | query |  | `array` | At least one delivery method. |
-
-
-**Request Body:** Yes
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `file` | `['string']` | ✓ |  |
-
-
-**Responses:**
-
-- `201` Created → `Guest_Service_OperationResponseGuestUserImport`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
 
 ### `PATCH` `/wifiNetworks/{wifiNetworkId}/guestUsers`
 
@@ -436,143 +213,35 @@ operationId: `UpdateByGuestUserIdAndWifiNetworkId`
 
 
 
-## Portal Service Profile
+## Wi-Fi Portal Service Profile
 
-*Manage portal service profile.*
-
-
-*12 endpoints*
+*Manage portal service profiles.*
 
 
-### `DELETE` `/portalServiceProfiles`
+*16 endpoints*
 
-**Remove Portal Service Profile**
-
-Remove portal service profile by ids. This method will be removed no sooner than 08/31/2026.
-
-operationId: `DeletePortalServiceProfiles`
-
-
-**Request Body:** Yes
-
-
-**Responses:**
-
-- `202` Accepted → `Guest_Service_OperationResponseVoid`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `GET` `/portalServiceProfiles`
-
-**Get Portal Service Profiles**
-
-Get portal service profile for the list. This method will be removed no sooner than 08/31/2026.
-
-operationId: `GetPortalServiceProfiles`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `serviceName` | query |  | `string` | Portal Service Profile Name |
-| `networkId` | query |  | `string` | NetworkId |
-| `tags` | query |  | `string` | Tags |
-| `page` | query |  | `integer` | Indicates the page to return, will be 1 based, and default to page 1 |
-| `pageSize` | query |  | `integer` | Default is 256, indicates the page size to return |
-| `excludeContent` | query |  | `boolean` | Get the total count information from the query and NOT pull the data |
-
-
-**Responses:**
-
-- `200` OK → `Guest_Service_PagingResponsePortalServiceProfileDto`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
 
 ### `POST` `/portalServiceProfiles`
 
 **Add Portal Service Profile**
 
-Provision one portal service profile as defined in the payload.
+Provision one portal service profile as defined in the payload. Content type application/vnd.ruckus.v1+json will be removed no sooner than 08/31/2026.
 
-operationId: `AddPortalServiceProfile_1_1`
+operationId: `AddPortalServiceProfile`
 
 
-**Request Body:** `Guest_Service_PortalServiceProfileDto`
+**Request Body:** `Guest_Service_PortalServiceProfile`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `content` | `Guest_Service_PortalServiceProfileContentDto` |  | Content configuration for the portal profile. |
+| `content` | `Guest_Service_PortalServiceProfileContentDtoV1_1` |  | Content configuration for the portal profile. |
 | `id` | `string` |  | Unique identifier for the portal service profile. |
-| `serviceName` | `string` |  | Name of the portal service. |
-| `tags` | `string` |  | Tags associated with the portal service profile for categorization. |
+| `name` | `string` |  | Name of the portal service. |
 
 
 **Responses:**
 
 - `201` Created → `Guest_Service_EntityIdOperationResponse`
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `GET` `/portalServiceProfiles/networks`
-
-**Get Network Filter**
-
-Get network filter for portal service profile lists. This method will be removed no sooner than 08/31/2026.
-
-operationId: `GetPortalServiceProfilesOfNetworkFilter`
-
-
-**Responses:**
-
-- `200` OK
-- `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
-- `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
-- `403` Forbidden. → `Guest_Service_ErrorResponse`
-- `404` Requested resource or related entity not found. → `Guest_Service_ErrorResponse`
-- `422` Validation error. → `Guest_Service_ErrorResponse`
-- `423` Locked. → `Guest_Service_ErrorResponse`
-- `500` Internal Server Error. → `Guest_Service_ErrorResponse`
-
-
----
-
-### `GET` `/portalServiceProfiles/tags`
-
-**Get Tags Filter**
-
-Get tags filter for portal service profile lists. This method will be removed no sooner than 08/31/2026.
-
-operationId: `GetPortalServiceProfilesOfTagsFilter`
-
-
-**Responses:**
-
-- `200` OK
 - `400` Bad/malformed request. → `Guest_Service_ErrorResponse`
 - `401` The request is unauthorized. → `Guest_Service_ErrorResponse`
 - `403` Forbidden. → `Guest_Service_ErrorResponse`
@@ -618,9 +287,9 @@ operationId: `DeletePortalServiceProfileById`
 
 **Retrieve Portal Service Profile**
 
-Retrieve a portal service profile.
+Retrieve a portal service profile. Content type application/vnd.ruckus.v1+json will be removed no sooner than 08/31/2026.
 
-operationId: `GetPortalServiceProfileById_1_1`
+operationId: `GetPortalServiceProfileById`
 
 
 **Parameters:**
@@ -648,9 +317,9 @@ operationId: `GetPortalServiceProfileById_1_1`
 
 **Update Portal Service Profile**
 
-Update portal service profile by id.
+Update portal service profile by id. Content type application/vnd.ruckus.v1+json will be removed no sooner than 08/31/2026.
 
-operationId: `UpdatePortalServiceProfileById_1_1`
+operationId: `UpdatePortalServiceProfileById`
 
 
 **Parameters:**
@@ -660,14 +329,13 @@ operationId: `UpdatePortalServiceProfileById_1_1`
 | `portalServiceProfileId` | path | ✓ | `string` |  |
 
 
-**Request Body:** `Guest_Service_PortalServiceProfileDto`
+**Request Body:** `Guest_Service_PortalServiceProfile`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `content` | `Guest_Service_PortalServiceProfileContentDto` |  | Content configuration for the portal profile. |
+| `content` | `Guest_Service_PortalServiceProfileContentDtoV1_1` |  | Content configuration for the portal profile. |
 | `id` | `string` |  | Unique identifier for the portal service profile. |
-| `serviceName` | `string` |  | Name of the portal service. |
-| `tags` | `string` |  | Tags associated with the portal service profile for categorization. |
+| `name` | `string` |  | Name of the portal service. |
 
 
 **Responses:**
@@ -831,16 +499,6 @@ operationId: `UpdatePortalServiceProfilePoweredImage`
 
 
 ---
-
-
-
-## Portal Service Template
-
-*Manage portal service profile template. Use /rec/templates for REC templates.*
-
-
-*8 endpoints*
-
 
 ### `POST` `/templates/portalServiceProfiles`
 

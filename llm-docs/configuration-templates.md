@@ -5,7 +5,7 @@
 ---
 
 
-## Configuration Template
+## Configuration templates
 
 *Manage the configuration templates.*
 
@@ -147,7 +147,7 @@ operationId: `applyTemplateV1`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `overrides` | `array` |  | List of key value pairs to override the template. Only venue template is supported with overriding the following attributes: name, description, address.addressLine, address.city, address.country, address.countryCode, address.latitude, address.longitu |
+| `overrides` | `array` |  | List of Json objects to override the template on apply. Venue Details (always): name, description, address.addressLine, address.city, address.country, address.countryCode, address.latitude, address.longitude, address.timezone. NAS ID (feature flag ac |
 
 
 **Responses:**

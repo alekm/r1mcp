@@ -5,394 +5,9 @@
 ---
 
 
-## Units Identity API
+## Properties
 
-*Manages linked identities for a unit.*
-
-
-*3 endpoints*
-
-
-### `POST` `/venues/{venueId}/units/identities/query`
-
-**Query Unit Identities**
-
-Gets the list of identities using the specified query.
-
-operationId: `queryIdentities`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `excludeContent` | query |  | `boolean` | Indicates that the content should be excluded from the query and only count and size data returned. |
-| `venueId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `Property_Management_QueryData`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `fields` | `array` |  | List of field names to include in results. |
-| `filters` | `object` |  | Filter criteria specified as name and value pairs. |
-| `keyword` | `string` |  | Search keyword for filtering results. |
-| `page` | `integer` | ✓ | Page number to retrieve starting from one. |
-| `pageSize` | `integer` | ✓ | Number of items to include per page. |
-| `sortField` | `string` |  | Field name to use for sorting results. |
-| `sortOrder` | `string` | ✓ | Sort direction: ASC for ascending or DESC for descending. |
-
-
-**Responses:**
-
-- `200` Identities for venue. → `Property_Management_PageEntityModelPersona`
-- `400` Invalid query data supplied. → `Property_Management_ErrorResource`
-
-
----
-
-### `DELETE` `/venues/{venueId}/units/{unitId}/identities/{identityId}`
-
-**Delete Unit Identity **
-
-Allows the user to delete associated identity of the unit.
-
-operationId: `deleteIdentity`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-| `unitId` | path | ✓ | `string` | Unit Id |
-| `identityId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok
-- `400` Bad request → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-### `PUT` `/venues/{venueId}/units/{unitId}/identities/{identityId}`
-
-**Associate Identity to Unit**
-
-Allows the user to associate identities on the specified unit.
-
-operationId: `associateIdentity`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` |  |
-| `unitId` | path | ✓ | `string` |  |
-| `identityId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok → `Property_Management_Persona`
-- `400` Bad request → `Property_Management_Persona`
-- `409` Conflict - The unit trying to add already exists → `Property_Management_Persona`
-- `500` Internal server error → `Property_Management_Persona`
-
-
----
-
-
-
-## Units API
-
-*Manages units for a venue.*
-
-
-*8 endpoints*
-
-
-### `DELETE` `/venues/{venueId}/units`
-
-**Delete Units for Venue**
-
-Allows the user to delete units with the given ids. This method will be removed no sooner than 08/31/2026. The following URL DELETE /venues/{venueId}/units/{unitId} can be used for this content.
-
-operationId: `deleteUnits`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-
-
-**Request Body:** Yes
-
-
-**Responses:**
-
-- `200` Ok → `Property_Management_AcceptedResponse`
-- `202` Accepted → `Property_Management_AcceptedResponse`
-- `400` Bad request → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-### `GET` `/venues/{venueId}/units`
-
-**Gets Units for Venue**
-
-Gets the list of units paged.
-
-operationId: `getAllUnits`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-| `size` | query |  | `integer` | Page size |
-| `page` | query |  | `integer` | The page to retrieve (starts at one). |
-| `sort` | query |  | `string` | The field name to sort, comma separated from the sort order (asc or desc). |
-
-
-**Responses:**
-
-- `200` Units for venue. → `Property_Management_Page`
-- `400` Invalid input supplied. → `Property_Management_ErrorResource`
-
-
----
-
-### `POST` `/venues/{venueId}/units`
-
-**Adds Unit to Venue**
-
-Allows the user to add a unit on the specified venue.
-
-operationId: `addUnit`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-| `bulk` | query | ✓ | `boolean` | Flag to indicate bulk operation |
-| `venueId` | query |  | `string` | Venue Id |
-| `category` | query |  | `string` | Category applied to every imported unit. |
-
-
-**Request Body:** `Property_Management_Unit`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `accessPoint` | `Property_Management_UnitAp` |  | Access point configuration for the unit. |
-| `category` | `string` |  | Category of the unit. |
-| `dpsks` | `array` |  | List of DPSK passphrase configurations. |
-| `guestPersonaId` | `string` |  | Unique identifier of the guest persona. |
-| `id` | `string` |  | Unique identifier of the unit. |
-| `identityCount` | `integer` |  | Count of identities associated with the unit. |
-| `name` | `string` | ✓ | Unit name. |
-| `personaId` | `string` |  | Unique identifier of the unit persona. |
-| `pmsUnitId` | `string` |  | Property management system unit identifier. |
-| `resident` | `Property_Management_Resident` | ✓ | Contact details of the unit resident. |
-| `status` | `string` |  | Unit status. |
-| `trafficControl` | `Property_Management_TrafficControl` |  | Traffic control and QoS profile details. |
-| `type` | `string` |  | Unit type. |
-
-
-**Responses:**
-
-- `200` OK → `Property_Management_BulkUnitsResponse`
-- `202` Accepted → `Property_Management_EntityModelAcceptedResponse`
-- `400` Bad request → `Property_Management_ErrorResource`
-- `409` Conflict - The unit trying to add already exists. → `Property_Management_ErrorResource`
-- `422` Unable to process the file → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-### `POST` `/venues/{venueId}/units/notifications`
-
-**Gets Notifications for Units**
-
-Allows the user to resend notifications for units with the given ids.
-
-operationId: `resendNotifications`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-
-
-**Request Body:** Yes
-
-
-**Responses:**
-
-- `200` Notifications sent successfully.
-- `400` Bad request → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-### `POST` `/venues/{venueId}/units/query`
-
-**Query Units for Venue**
-
-Gets the list of units using the specified query.
-
-operationId: `queryUnits`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` |  |
-| `excludeContent` | query |  | `boolean` | Indicates that the content should be excluded from the query and only count and size data returned. |
-
-
-**Request Body:** `Property_Management_QueryData`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `fields` | `array` |  | List of field names to include in results. |
-| `filters` | `object` |  | Filter criteria specified as name and value pairs. |
-| `keyword` | `string` |  | Search keyword for filtering results. |
-| `page` | `integer` | ✓ | Page number to retrieve starting from one. |
-| `pageSize` | `integer` | ✓ | Number of items to include per page. |
-| `sortField` | `string` |  | Field name to use for sorting results. |
-| `sortOrder` | `string` | ✓ | Sort direction: ASC for ascending or DESC for descending. |
-
-
-**Responses:**
-
-- `200` Units for venue. → `Property_Management_PageEntityModelUnit`
-- `400` Invalid query data supplied. → `Property_Management_ErrorResource`
-
-
----
-
-### `DELETE` `/venues/{venueId}/units/{unitId}`
-
-**Delete Unit for Venue**
-
-Allows the user to delete a unit with the given id.
-
-operationId: `deleteUnit`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-| `unitId` | path | ✓ | `string` | Unit Id |
-
-
-**Responses:**
-
-- `200` Ok → `Property_Management_AcceptedResponse`
-- `202` Accepted → `Property_Management_AcceptedResponse`
-- `400` Bad request → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-### `GET` `/venues/{venueId}/units/{unitId}`
-
-**Gets Unit for Venue**
-
-Allows the user to get a unit with the given id.
-
-operationId: `fetchUnit`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-| `unitId` | path | ✓ | `string` | Unit Id |
-
-
-**Responses:**
-
-- `200` Ok → `Property_Management_EntityModelUnit`
-- `400` Bad request → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-### `PATCH` `/venues/{venueId}/units/{unitId}`
-
-**Selectively Updates Unit Configurations**
-
-Allows the user to selectively update unit configurations on the specified venue.
-
-operationId: `editUnit`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` | Venue Id |
-| `unitId` | path | ✓ | `string` | Unit Id |
-
-
-**Request Body:** `Property_Management_Unit`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `accessPoint` | `Property_Management_UnitAp` |  | Access point configuration for the unit. |
-| `category` | `string` |  | Category of the unit. |
-| `dpsks` | `array` |  | List of DPSK passphrase configurations. |
-| `guestPersonaId` | `string` |  | Unique identifier of the guest persona. |
-| `id` | `string` |  | Unique identifier of the unit. |
-| `identityCount` | `integer` |  | Count of identities associated with the unit. |
-| `name` | `string` | ✓ | Unit name. |
-| `personaId` | `string` |  | Unique identifier of the unit persona. |
-| `pmsUnitId` | `string` |  | Property management system unit identifier. |
-| `resident` | `Property_Management_Resident` | ✓ | Contact details of the unit resident. |
-| `status` | `string` |  | Unit status. |
-| `trafficControl` | `Property_Management_TrafficControl` |  | Traffic control and QoS profile details. |
-| `type` | `string` |  | Unit type. |
-
-
-**Responses:**
-
-- `200` Unit configuration updated → `Property_Management_EntityModelAcceptedResponse`
-- `202` Accepted → `Property_Management_EntityModelAcceptedResponse`
-- `400` Missing or invalid request body → `Property_Management_ErrorResource`
-- `404` Unit configuration not found for the given venue id → `Property_Management_ErrorResource`
-- `500` Internal error → `Property_Management_ErrorResource`
-
-
----
-
-
-
-## Property Configuration
-
-*Manages property configuration for venue.*
+*Manages property configuration for a venue.*
 
 
 *6 endpoints*
@@ -605,53 +220,9 @@ operationId: `assignResidentPortal`
 
 
 
-## QoS Profile Assignment API
+## Residents
 
-*Manages QoS profile assignments.*
-
-
-*1 endpoint*
-
-
-### `PUT` `/venues/{venueId}/units/qosProfileAssignments/{qosProfileId}`
-
-**Update QoS Profile Assignment**
-
-Allows the user to update QoS profile assignments.
-
-operationId: `qosProfileAssignments`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `venueId` | path | ✓ | `string` |  |
-| `qosProfileId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `Property_Management_QoSProfileAssignment`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `profileExpiry` | `string` | ✓ | Expiration date and time for the metering profile. |
-| `unitIds` | `array` | ✓ | List of unit identifiers to assign the QoS profile to. |
-
-
-**Responses:**
-
-- `202` Accepted → `Property_Management_AcceptedResponse`
-- `400` Bad request → `Property_Management_ErrorResource`
-- `500` Internal server error → `Property_Management_ErrorResource`
-
-
----
-
-
-
-## Resident Portals
-
-*Manages, creates and gets configuration of resident portals for a tenant.*
+*Manages resident portals and announcements for a tenant.*
 
 
 *9 endpoints*
@@ -904,6 +475,415 @@ operationId: `downloadPortalFile`
 - `400` Bad request → `Property_Management_ErrorResource`
 - `404` Not found → `Property_Management_ErrorResource`
 - `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+
+
+## Units
+
+*Manages units for a venue.*
+
+
+*12 endpoints*
+
+
+### `DELETE` `/venues/{venueId}/units`
+
+**Delete Units for Venue**
+
+Allows the user to delete units with the given ids. This method will be removed no sooner than 08/31/2026. The following URL DELETE /venues/{venueId}/units/{unitId} can be used for this content.
+
+operationId: `deleteUnits`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+
+
+**Request Body:** Yes
+
+
+**Responses:**
+
+- `200` Ok → `Property_Management_AcceptedResponse`
+- `202` Accepted → `Property_Management_AcceptedResponse`
+- `400` Bad request → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `GET` `/venues/{venueId}/units`
+
+**Gets Units for Venue**
+
+Gets the list of units paged.
+
+operationId: `getAllUnits`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+| `size` | query |  | `integer` | Page size |
+| `page` | query |  | `integer` | The page to retrieve (starts at one). |
+| `sort` | query |  | `string` | The field name to sort, comma separated from the sort order (asc or desc). |
+
+
+**Responses:**
+
+- `200` Units for venue. → `Property_Management_Page`
+- `400` Invalid input supplied. → `Property_Management_ErrorResource`
+
+
+---
+
+### `POST` `/venues/{venueId}/units`
+
+**Adds Unit to Venue**
+
+Allows the user to add a unit on the specified venue.
+
+operationId: `addUnit`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+| `bulk` | query | ✓ | `boolean` | Flag to indicate bulk operation |
+| `venueId` | query |  | `string` | Venue Id |
+| `category` | query |  | `string` | Category applied to every imported unit. |
+
+
+**Request Body:** `Property_Management_Unit`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `accessPoint` | `Property_Management_UnitAp` |  | Access point configuration for the unit. |
+| `category` | `string` |  | Category of the unit. |
+| `dpsks` | `array` |  | List of DPSK passphrase configurations. |
+| `guestPersonaId` | `string` |  | Unique identifier of the guest persona. |
+| `id` | `string` |  | Unique identifier of the unit. |
+| `identityCount` | `integer` |  | Count of identities associated with the unit. |
+| `name` | `string` | ✓ | Unit name. |
+| `personaId` | `string` |  | Unique identifier of the unit persona. |
+| `pmsUnitId` | `string` |  | Property management system unit identifier. |
+| `resident` | `Property_Management_Resident` | ✓ | Contact details of the unit resident. |
+| `status` | `string` |  | Unit status. |
+| `trafficControl` | `Property_Management_TrafficControl` |  | Traffic control and QoS profile details. |
+| `type` | `string` |  | Unit type. |
+
+
+**Responses:**
+
+- `200` OK → `Property_Management_BulkUnitsResponse`
+- `202` Accepted → `Property_Management_EntityModelAcceptedResponse`
+- `400` Bad request → `Property_Management_ErrorResource`
+- `409` Conflict - The unit trying to add already exists. → `Property_Management_ErrorResource`
+- `422` Unable to process the file → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `POST` `/venues/{venueId}/units/identities/query`
+
+**Query Unit Identities**
+
+Gets the list of identities using the specified query.
+
+operationId: `queryIdentities`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `excludeContent` | query |  | `boolean` | Indicates that the content should be excluded from the query and only count and size data returned. |
+| `venueId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `Property_Management_QueryData`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `fields` | `array` |  | List of field names to include in results. |
+| `filters` | `object` |  | Filter criteria specified as name and value pairs. |
+| `keyword` | `string` |  | Search keyword for filtering results. |
+| `page` | `integer` | ✓ | Page number to retrieve starting from one. |
+| `pageSize` | `integer` | ✓ | Number of items to include per page. |
+| `sortField` | `string` |  | Field name to use for sorting results. |
+| `sortOrder` | `string` | ✓ | Sort direction: ASC for ascending or DESC for descending. |
+
+
+**Responses:**
+
+- `200` Identities for venue. → `Property_Management_PageEntityModelPersona`
+- `400` Invalid query data supplied. → `Property_Management_ErrorResource`
+
+
+---
+
+### `POST` `/venues/{venueId}/units/notifications`
+
+**Gets Notifications for Units**
+
+Allows the user to resend notifications for units with the given ids.
+
+operationId: `resendNotifications`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+
+
+**Request Body:** Yes
+
+
+**Responses:**
+
+- `200` Notifications sent successfully.
+- `400` Bad request → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `PUT` `/venues/{venueId}/units/qosProfileAssignments/{qosProfileId}`
+
+**Update QoS Profile Assignment**
+
+Allows the user to update QoS profile assignments.
+
+operationId: `qosProfileAssignments`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+| `qosProfileId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `Property_Management_QoSProfileAssignment`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `profileExpiry` | `string` | ✓ | Expiration date and time for the metering profile. |
+| `unitIds` | `array` | ✓ | List of unit identifiers to assign the QoS profile to. |
+
+
+**Responses:**
+
+- `202` Accepted → `Property_Management_AcceptedResponse`
+- `400` Bad request → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `POST` `/venues/{venueId}/units/query`
+
+**Query Units for Venue**
+
+Gets the list of units using the specified query.
+
+operationId: `queryUnits`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+| `excludeContent` | query |  | `boolean` | Indicates that the content should be excluded from the query and only count and size data returned. |
+
+
+**Request Body:** `Property_Management_QueryData`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `fields` | `array` |  | List of field names to include in results. |
+| `filters` | `object` |  | Filter criteria specified as name and value pairs. |
+| `keyword` | `string` |  | Search keyword for filtering results. |
+| `page` | `integer` | ✓ | Page number to retrieve starting from one. |
+| `pageSize` | `integer` | ✓ | Number of items to include per page. |
+| `sortField` | `string` |  | Field name to use for sorting results. |
+| `sortOrder` | `string` | ✓ | Sort direction: ASC for ascending or DESC for descending. |
+
+
+**Responses:**
+
+- `200` Units for venue. → `Property_Management_PageEntityModelUnit`
+- `400` Invalid query data supplied. → `Property_Management_ErrorResource`
+
+
+---
+
+### `DELETE` `/venues/{venueId}/units/{unitId}`
+
+**Delete Unit for Venue**
+
+Allows the user to delete a unit with the given id.
+
+operationId: `deleteUnit`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+| `unitId` | path | ✓ | `string` | Unit Id |
+
+
+**Responses:**
+
+- `200` Ok → `Property_Management_AcceptedResponse`
+- `202` Accepted → `Property_Management_AcceptedResponse`
+- `400` Bad request → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `GET` `/venues/{venueId}/units/{unitId}`
+
+**Gets Unit for Venue**
+
+Allows the user to get a unit with the given id.
+
+operationId: `fetchUnit`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+| `unitId` | path | ✓ | `string` | Unit Id |
+
+
+**Responses:**
+
+- `200` Ok → `Property_Management_EntityModelUnit`
+- `400` Bad request → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `PATCH` `/venues/{venueId}/units/{unitId}`
+
+**Selectively Updates Unit Configurations**
+
+Allows the user to selectively update unit configurations on the specified venue.
+
+operationId: `editUnit`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+| `unitId` | path | ✓ | `string` | Unit Id |
+
+
+**Request Body:** `Property_Management_Unit`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `accessPoint` | `Property_Management_UnitAp` |  | Access point configuration for the unit. |
+| `category` | `string` |  | Category of the unit. |
+| `dpsks` | `array` |  | List of DPSK passphrase configurations. |
+| `guestPersonaId` | `string` |  | Unique identifier of the guest persona. |
+| `id` | `string` |  | Unique identifier of the unit. |
+| `identityCount` | `integer` |  | Count of identities associated with the unit. |
+| `name` | `string` | ✓ | Unit name. |
+| `personaId` | `string` |  | Unique identifier of the unit persona. |
+| `pmsUnitId` | `string` |  | Property management system unit identifier. |
+| `resident` | `Property_Management_Resident` | ✓ | Contact details of the unit resident. |
+| `status` | `string` |  | Unit status. |
+| `trafficControl` | `Property_Management_TrafficControl` |  | Traffic control and QoS profile details. |
+| `type` | `string` |  | Unit type. |
+
+
+**Responses:**
+
+- `200` Unit configuration updated → `Property_Management_EntityModelAcceptedResponse`
+- `202` Accepted → `Property_Management_EntityModelAcceptedResponse`
+- `400` Missing or invalid request body → `Property_Management_ErrorResource`
+- `404` Unit configuration not found for the given venue id → `Property_Management_ErrorResource`
+- `500` Internal error → `Property_Management_ErrorResource`
+
+
+---
+
+### `DELETE` `/venues/{venueId}/units/{unitId}/identities/{identityId}`
+
+**Delete Unit Identity **
+
+Allows the user to delete associated identity of the unit.
+
+operationId: `deleteIdentity`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` | Venue Id |
+| `unitId` | path | ✓ | `string` | Unit Id |
+| `identityId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `400` Bad request → `Property_Management_ErrorResource`
+- `500` Internal server error → `Property_Management_ErrorResource`
+
+
+---
+
+### `PUT` `/venues/{venueId}/units/{unitId}/identities/{identityId}`
+
+**Associate Identity to Unit**
+
+Allows the user to associate identities on the specified unit.
+
+operationId: `associateIdentity`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `venueId` | path | ✓ | `string` |  |
+| `unitId` | path | ✓ | `string` |  |
+| `identityId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok → `Property_Management_Persona`
+- `400` Bad request → `Property_Management_Persona`
+- `409` Conflict - The unit trying to add already exists → `Property_Management_Persona`
+- `500` Internal server error → `Property_Management_Persona`
 
 
 ---

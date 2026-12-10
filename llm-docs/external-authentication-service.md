@@ -5,12 +5,12 @@
 ---
 
 
-## Directory Profile
+## Directory Server Profile
 
-*Manage directory server profiles for LDAP and active directory integration enabling enterprise user authentication and authorization.*
+*Manage directory server profiles.*
 
 
-*4 endpoints*
+*8 endpoints*
 
 
 ### `POST` `/directoryServerProfiles`
@@ -55,7 +55,7 @@ operationId: `addDirectoryServerProfile`
 
 ### `DELETE` `/directoryServerProfiles/{directoryServerProfileId}`
 
-**Delete **
+**Delete Directory Server Profile**
 
 Delete an existing directory server profile removing LDAP or active directory integration configuration from the system.
 
@@ -127,6 +127,153 @@ operationId: `updateDirectoryServerProfile`
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
 | `directoryServerProfileId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `External_Authentication_Service_DirectoryServerProfileDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `adminDomainName` | `string` | ✓ | The administrative domain name (admin DN) for directory server authentication. Used for binding to the directory server. |
+| `adminPassword` | `string` | ✓ | The administrative password for directory server authentication. This password is encrypted and masked in logs. |
+| `attributeMappings` | `array` |  | List of attribute mappings that map directory server attributes to local attribute names. This field is hidden and used for internal configuration purposes. |
+| `domainName` | `string` | ✓ | The domain name for directory server authentication. This is the base DN for LDAP or domain name for active directory. |
+| `host` | `string` | ✓ | The hostname, IPv4 address, or IPv6 address of the directory server. Must be a valid hostname or IP address. |
+| `keyAttribute` | `string` |  | The key attribute name used for user identification in directory searches. Optional field, must start with a letter if specified. |
+| `name` | `string` | ✓ | The unique name of the directory server profile. Must be 2-32 characters. |
+| `port` | `integer` | ✓ | The port number for connecting to the directory server. Typically 389 for LDAP or 636 for LDAPs. |
+| `searchFilter` | `string` |  | The LDAP search filter for finding users in the directory. Optional field, must follow LDAP filter syntax if specified. |
+| `tlsEnabled` | `boolean` |  | Indicates whether TLS encryption is enabled for directory server connections. When enabled, connections are secured with TLS/SSL. |
+| `type` | `string` | ✓ | The type of directory server, either AD (Active Directory) or LDAP. |
+
+
+**Responses:**
+
+- `200` OK → `External_Authentication_Service_OperationResponseRequestIdOnly`
+- `400` Bad/malformed request. → `External_Authentication_Service_ErrorResponse`
+- `401` The request is unauthorized. → `External_Authentication_Service_ErrorResponse`
+- `403` Forbidden. → `External_Authentication_Service_ErrorResponse`
+- `404` Requested resource or related entity not found. → `External_Authentication_Service_ErrorResponse`
+- `422` Validation error. → `External_Authentication_Service_ErrorResponse`
+- `423` Locked. → `External_Authentication_Service_ErrorResponse`
+- `500` Internal Server Error. → `External_Authentication_Service_ErrorResponse`
+
+
+---
+
+### `POST` `/templates/directoryServerProfiles`
+
+**Create Directory Server Profile Template**
+
+Create a new directory server profile template for LDAP or active directory integration enabling enterprise user authentication.
+
+operationId: `addDirectoryServerProfileTemplate`
+
+
+**Request Body:** `External_Authentication_Service_DirectoryServerProfileDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `adminDomainName` | `string` | ✓ | The administrative domain name (admin DN) for directory server authentication. Used for binding to the directory server. |
+| `adminPassword` | `string` | ✓ | The administrative password for directory server authentication. This password is encrypted and masked in logs. |
+| `attributeMappings` | `array` |  | List of attribute mappings that map directory server attributes to local attribute names. This field is hidden and used for internal configuration purposes. |
+| `domainName` | `string` | ✓ | The domain name for directory server authentication. This is the base DN for LDAP or domain name for active directory. |
+| `host` | `string` | ✓ | The hostname, IPv4 address, or IPv6 address of the directory server. Must be a valid hostname or IP address. |
+| `keyAttribute` | `string` |  | The key attribute name used for user identification in directory searches. Optional field, must start with a letter if specified. |
+| `name` | `string` | ✓ | The unique name of the directory server profile. Must be 2-32 characters. |
+| `port` | `integer` | ✓ | The port number for connecting to the directory server. Typically 389 for LDAP or 636 for LDAPs. |
+| `searchFilter` | `string` |  | The LDAP search filter for finding users in the directory. Optional field, must follow LDAP filter syntax if specified. |
+| `tlsEnabled` | `boolean` |  | Indicates whether TLS encryption is enabled for directory server connections. When enabled, connections are secured with TLS/SSL. |
+| `type` | `string` | ✓ | The type of directory server, either AD (Active Directory) or LDAP. |
+
+
+**Responses:**
+
+- `200` OK → `External_Authentication_Service_EntityIdOperationResponse`
+- `400` Bad/malformed request. → `External_Authentication_Service_ErrorResponse`
+- `401` The request is unauthorized. → `External_Authentication_Service_ErrorResponse`
+- `403` Forbidden. → `External_Authentication_Service_ErrorResponse`
+- `404` Requested resource or related entity not found. → `External_Authentication_Service_ErrorResponse`
+- `422` Validation error. → `External_Authentication_Service_ErrorResponse`
+- `423` Locked. → `External_Authentication_Service_ErrorResponse`
+- `500` Internal Server Error. → `External_Authentication_Service_ErrorResponse`
+
+
+---
+
+### `DELETE` `/templates/directoryServerProfiles/{directoryServerProfileTemplateId}`
+
+**Delete Directory Server Profile Template**
+
+Delete an existing directory server profile template removing LDAP or active directory integration configuration from the system.
+
+operationId: `deleteDirectoryServerProfileTemplate`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `directoryServerProfileTemplateId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` OK → `External_Authentication_Service_OperationResponseRequestIdOnly`
+- `400` Bad/malformed request. → `External_Authentication_Service_ErrorResponse`
+- `401` The request is unauthorized. → `External_Authentication_Service_ErrorResponse`
+- `403` Forbidden. → `External_Authentication_Service_ErrorResponse`
+- `404` Requested resource or related entity not found. → `External_Authentication_Service_ErrorResponse`
+- `422` Validation error. → `External_Authentication_Service_ErrorResponse`
+- `423` Locked. → `External_Authentication_Service_ErrorResponse`
+- `500` Internal Server Error. → `External_Authentication_Service_ErrorResponse`
+
+
+---
+
+### `GET` `/templates/directoryServerProfiles/{directoryServerProfileTemplateId}`
+
+**Get Directory Server Profile Template**
+
+Retrieve detailed configuration information for a specific directory server profile template using the unique profile identifier.
+
+operationId: `getDirectoryServerProfileTemplate`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `directoryServerProfileTemplateId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` OK → `External_Authentication_Service_DirectoryServerProfileDto`
+- `400` Bad/malformed request. → `External_Authentication_Service_ErrorResponse`
+- `401` The request is unauthorized. → `External_Authentication_Service_ErrorResponse`
+- `403` Forbidden. → `External_Authentication_Service_ErrorResponse`
+- `404` Requested resource or related entity not found. → `External_Authentication_Service_ErrorResponse`
+- `422` Validation error. → `External_Authentication_Service_ErrorResponse`
+- `423` Locked. → `External_Authentication_Service_ErrorResponse`
+- `500` Internal Server Error. → `External_Authentication_Service_ErrorResponse`
+
+
+---
+
+### `PUT` `/templates/directoryServerProfiles/{directoryServerProfileTemplateId}`
+
+**Update Directory Server Profile Template**
+
+Update the configuration settings of an existing directory server profile template for LDAP or active directory integration.
+
+operationId: `updateDirectoryServerProfileTemplate`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `directoryServerProfileTemplateId` | path | ✓ | `string` |  |
 
 
 **Request Body:** `External_Authentication_Service_DirectoryServerProfileDto`

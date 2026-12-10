@@ -7,52 +7,17 @@
 
 ## Criteria Evaluation
 
-*Evaluates policy criteria provided and identifies the matching policy.*
+*Evaluates criteria against the policies in a policy set and returns the first matching policy.*
 
 
-*2 endpoints*
+*1 endpoint*
 
-
-### `POST` `/policySetEvaluations`
-
-**Evaluate Policy Criteria**
-
-Evaluates provided policy criteria against all policies within a specified policy set to determine which policy matches the criteria. The evaluation process compares string, number, boolean, and date-time criteria against policy requirements. Returns the first matching policy with detailed evaluation results, or indicates no match was found. If a policy requires additional criteria that are not provided in the evaluation request, the evaluation will fail for that policy. Extra criteria provided
-
-operationId: `evaluateReport_1`
-
-
-**Request Body:** `Policy_Evaluation_Evaluation Report`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `_links` | `Policy_Evaluation_Links` |  |  |
-| `evaluationCriteria` | `array` | ✓ | The complete list of criteria to evaluate against this policy set. |
-| `identityGroupId` | `string` |  | Identity group identifier. If provided policy set associated to the identity group is evaluated prior to user provided policy set. |
-| `onMatchResponse` | `string` |  | The response value that was defined in the policy that was matched. |
-| `policyId` | `string` |  | The unique identifier of the specific policy that was found during evaluation. It will be ignored on the post and will not be set if no matching policy was found. |
-| `policyName` | `string` |  | The name of the specific policy that was matched. Ignored on the post, and will not be set if no match was made. |
-| `policyOverrideEnabled` | `boolean` |  | Indicates if policy override is enabled. |
-| `policySetId` | `string` |  | The identifier for the policy set to evaluate. |
-| `policyType` | `string` |  | The type of policy that was found during evaluation. Optional, and will be used on the post if it is a valid policy type, and can be evaluated. UNMATCHED, DPSK and RADIUS map to the existing policy types, any other policy types are not available. |
-| `wasMatched` | `boolean` |  | The overall results of the matched request. This will be ignored on the post if it is provided. |
-
-
-**Responses:**
-
-- `200` Policy set was evaluated and results are returned. → `Policy_Evaluation_Evaluation Report`
-- `400` Invalid evaluation criteria provided. → `Policy_Evaluation_ErrorResource`
-- `404` Policy set to evaluate is not found. → `Policy_Evaluation_ErrorResource`
-- `409` The Date range criteria provided could not be properly parsed. → `Policy_Evaluation_ErrorResource`
-
-
----
 
 ### `POST` `/policySets/{policySetId}/evaluationReports`
 
 **Evaluate Criteria**
 
-Evaluates the criteria provided and returns the matched response from the first matching policy within the specified set, or it will indicate that no match was found. A policy has additional required criteria and no matching test criteria is provided, that will be considered a failure. Additional test attributes that are provided but are not required within a policy will be ignored and not considered a match failure.
+Evaluates the provided criteria and returns the response of the first matching policy in the specified policy set, or indicates that no match was found. If a policy requires criteria that are not provided in the request, that policy does not match. Criteria that are provided but are not required by a policy are ignored and do not cause a match failure.
 
 operationId: `evaluateReport`
 
@@ -61,31 +26,33 @@ operationId: `evaluateReport`
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `policySetId` | path | ✓ | `string` |  |
+| `policySetId` | path | ✓ | `string` | The unique identifier of the policy set to evaluate. |
 
 
 **Request Body:** `Policy_Evaluation_Evaluation Report V2`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `_links` | `Policy_Evaluation_Links` |  |  |
+| `Session-Timeout` | `integer` |  | The remaining session duration in seconds for an allowed policy. Set by the service; ignored if provided in a request. |
+| `_links` | `Policy_Evaluation_Links` |  | Hypermedia links to related resources. Set by the service. |
 | `evaluationCriteria` | `array` | ✓ | The complete list of criteria to evaluate against this policy set. |
-| `identityGroupId` | `string` |  | Identity group identifier. If provided policy set associated to the identity group is evaluated prior to user provided policy set. |
-| `onMatchResponse` | `string` |  | The response value that was defined in the policy that was matched. |
-| `policyId` | `string` |  | The unique identifier of the specific policy that was found during evaluation. It will be ignored on the post and will not be set if no matching policy was found. |
-| `policyName` | `string` |  | The name of the specific policy that was matched. Ignored on the post, and will not be set if no match was made. |
-| `policyOverrideEnabled` | `boolean` |  | Indicates if policy override is enabled. |
-| `policySetId` | `string` |  | The identifier for the policy set to evaluate. |
-| `policyType` | `string` |  | The type of policy that was found during evaluation. Optional, and will be used on the post if it is a valid policy type, and can be evaluated. UNMATCHED, DPSK and RADIUS map to the existing policy types, any other policy types are not available. |
-| `wasMatched` | `boolean` |  | The overall results of the matched request. This will be ignored on the post if it is provided. |
+| `expiresAt` | `string` |  | The expiration time of a blocked policy in ISO 8601 format. Set by the service; ignored if provided in a request. |
+| `onMatchResponse` | `string` |  | The response value defined in the matched policy. Set by the service; ignored if provided in a request. |
+| `permission` | `string` |  | The permission returned by the policy evaluation. Set by the service; ignored if provided in a request. |
+| `policyId` | `string` |  | The unique identifier of the matched policy. Set by the service; ignored if provided in a request, and not set when no policy matched. |
+| `policyName` | `string` |  | The name of the matched policy. Set by the service; ignored if provided in a request, and not set when no policy matched. |
+| `policyOverrideEnabled` | `boolean` |  | Indicates whether policy override is enabled on the matched policy set. Set by the service; ignored if provided in a request. |
+| `policySetId` | `string` |  | The unique identifier of the policy set to evaluate. Ignored when the policy set is specified in the request path. |
+| `policyType` | `string` |  | The policy type. In a request, this optional value limits evaluation to policies of this type. In a response, this is the type of the matched policy. RADIUS and DPSK identify RADIUS and DPSK policies. Policies of type UNMATCHED are evaluated regardle |
+| `wasMatched` | `boolean` |  | Indicates whether a matching policy was found. Set by the service; ignored if provided in a request. |
 
 
 **Responses:**
 
-- `200` Policy set was evaluated and results are returned. → `Policy_Evaluation_Evaluation Report V2`
-- `400` Invalid evaluation criteria provided. → `Policy_Evaluation_ErrorResource`
-- `404` Policy set to evaluate is not found. → `Policy_Evaluation_ErrorResource`
-- `409` The Date range criteria provided could not be properly parsed. → `Policy_Evaluation_ErrorResource`
+- `200` The policy set was evaluated and the results are returned. → `Policy_Evaluation_Evaluation Report V2`
+- `400` The evaluation criteria are invalid. → `Policy_Evaluation_ErrorResource`
+- `404` The policy set to evaluate was not found. → `Policy_Evaluation_ErrorResource`
+- `409` The date range criteria could not be parsed. → `Policy_Evaluation_ErrorResource`
 
 
 ---

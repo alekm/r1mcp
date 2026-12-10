@@ -14,16 +14,16 @@
 
 ## Port settings are usually empty
 
-`GET /switches/{id}/portSettings` returns configured overrides only, which does
-not mean the ports are unconfigured. For the actual port-to-device map use
+`GET /venues/{venueId}/switches/{switchId}/portSettings` returns configured
+overrides only, which does not mean the ports are unconfigured. (Verified on the
+venue-less `/switches/{id}/portSettings`, which was removed in the December 2026 spec.
+Re-check on this path.) For the actual port-to-device map use
 `POST /venues/switches/clients/query` (see view-model-resources.md).
 
 ## AAA servers
 
-`POST /venues/aaaServers/query` takes **`venueId` singular**, not the `venueIds`
-array the neighbouring wifiNetworks query uses. The request is rejected without it.
-
-The venue-scoped path works with any body, including `{}`:
+The venue-less `POST /venues/aaaServers/query` was removed in the December 2026
+spec. Use the venue-scoped path, which works with any body, including `{}`:
 
 ```
 POST /venues/{venueId}/aaaServers/query   {}

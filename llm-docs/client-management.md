@@ -5,12 +5,12 @@
 ---
 
 
-## Client Alias
+## Client management
 
-*APIs for managing client aliases.*
+*APIs for querying identity clients and managing client aliases.*
 
 
-*4 endpoints*
+*6 endpoints*
 
 
 ### `POST` `/clients/aliases/query`
@@ -127,16 +127,6 @@ operationId: `CreateUpdateClientAlias`
 
 
 ---
-
-
-
-## Identity Client
-
-*APIs for querying identity client information.*
-
-
-*2 endpoints*
-
 
 ### `POST` `/identities/clients/query`
 

@@ -5,253 +5,12 @@
 ---
 
 
-## Tenant Activation Management
+## MSP overview
 
-*Supports the activation and deactivation of a managed tenant. Control support team access for managed tenants.*
+*Query and view MSP customer, inventory, and delegation data. These endpoints retrieve operational information and do not change configuration.*
 
 
-*9 endpoints*
-
-
-### `GET` `/mspCustomers/{customerId}/activationStatus`
-
-**Get Tenant Activation Status**
-
-Check whether a tenant account is currently activated or deactivated. 
-This method will be removed no sooner than 08/31/2026.
-
-operationId: `getMspEcActivationStatus`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | Tenant ID of the tenant to get MSP data. |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_MspEc`
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `DELETE` `/mspCustomers/{customerId}/delegations`
-
-**Disable Support Access**
-
-Revoke support team access to the tenant account. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL DELETE /tenantActivations/supportStatus/{tenantId} can be used for this content.
-
-operationId: `disableRuckusSupport`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | MSP-EC Tenant Id  |
-
-
-**Responses:**
-
-- `204` No Content → `MSP_Services_ResponseBo`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `GET` `/mspCustomers/{customerId}/delegations`
-
-**Get Support Access Status**
-
-Check whether support team access is currently enabled or disabled for the tenant account. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL GET /tenantActivations/supportStatus/{tenantId} can be used for this content.
-
-operationId: `getRuckusSupportStatus_1`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | MSP-EC Tenant Id  |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_ResponseBo`
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `POST` `/mspCustomers/{customerId}/delegations`
-
-**Enable Support Access**
-
-Grant support team access to assist with tenant account issues. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL put /tenantActivations/supportStatus/{tenantId} can be used for this content.
-
-operationId: `enableRuckusSupport`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | MSP-EC Tenant Id  |
-
-
-**Responses:**
-
-- `201` Created → `MSP_Services_ResponseBo`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `DELETE` `/tenantActivations/supportStatus/{tenantId}`
-
-**Disable Support Access**
-
-Revoke support team access to the tenant account, removing their ability to view or modify tenant settings.
-
-operationId: `disableSupport`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `GET` `/tenantActivations/supportStatus/{tenantId}`
-
-**Get Support Access Status**
-
-Check whether support team access is currently enabled or disabled for the tenant account.
-
-operationId: `getRuckusSupportStatus`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `PUT` `/tenantActivations/supportStatus/{tenantId}`
-
-**Enable Support Access**
-
-Grant support team access to assist with tenant account issues, allowing them to troubleshoot and resolve technical problems.
-
-operationId: `enableSupport`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `DELETE` `/tenantActivations/{tenantId}`
-
-**Deactivate Tenant**
-
-Suspend login access and disable all operations for a tenant account.
-
-operationId: `deActivateTenant`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `PUT` `/tenantActivations/{tenantId}`
-
-**Reactivate Tenant**
-
-Restore login access and enable all operations for a previously deactivated tenant.
-
-operationId: `reActivateTenant`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-
-
-## View MSP
-
-*View MSP and VAR information. Note: this group of endpoints is used to view operational data. They don't provide the means to manage configuration.*
-
-
-*5 endpoints*
+*8 endpoints*
 
 
 ### `POST` `/delegations`
@@ -295,6 +54,59 @@ operationId: `getDelegationsForViewLegacy`
 - `200` Successful operation. → `MSP_Services_DelegationData`
 - `400` Bad request. → `MSP_Services_QueryResponseDelegationData`
 - `404` Requested resource or related entity not found. → `MSP_Services_QueryResponseDelegationData`
+
+
+---
+
+### `POST` `/delegations/query`
+
+**Query Delegation Data**
+
+Retrieves customer delegation data.
+
+operationId: `queryCustomerDelegationData`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `inclEntitlements` | query |  | `boolean` |  |
+| `inclPGFilter` | query |  | `boolean` |  |
+| `eetMail` | query |  | `string` |  |
+
+
+**Request Body:** `MSP_Services_DynamicQueryPayloadDto`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `exists` | `string` |  | Field name to check for existence in documents. |
+| `fields` | `array` |  | List of specific fields to include in the query results for projection. |
+| `filters` | `object` |  | Additional custom filters to apply to the query for advanced filtering scenarios. |
+| `groupBy` | `string` |  | Field name to group query results by for aggregation purposes. |
+| `matchFields` | `array` |  | List of field filters to match documents where fields equal specific values. |
+| `multiSortFields` | `array` |  | List of fields to sort by with their sort order for multiple field sorting. |
+| `mustHaveFields` | `array` |  | List of fields that must exist in documents for them to be included in results. |
+| `mustNotHaveFields` | `array` |  | List of fields that must not exist in documents for them to be included in results. |
+| `mustNotMatchField` | `array` |  | List of field filters to exclude documents where fields equal specific values. |
+| `page` | `integer` |  |  |
+| `pageByDate` | `object` |  | Indicates whether pagination should be based on date fields instead of standard pagination. |
+| `pageSize` | `integer` |  | Maximum number of results to return per page. |
+| `rangeDateFilter` | `MSP_Services_RangeFilterDto` |  | Date range filter to match documents within a specific date or time range. |
+| `rangeFilter` | `MSP_Services_RangeFilterDto` |  | Range filter to match documents where field values fall within specified numeric ranges. |
+| `searchString` | `string` |  | Text string to search for across the specified target fields. |
+| `searchTargetFields` | `array` |  | List of fields to search within when performing text based searches. |
+| `search_after` | `array` |  | Pagination cursor for retrieving results after a specific point in the result set. |
+| `sortField` | `string` |  | Primary field name to sort the query results by. |
+| `sortOrder` | `string` |  | Sort order for the primary sort field (ASC for ascending, DESC for descending). |
+| `termField` | `MSP_Services_TermFieldDto` |  | Field name for term based filtering to match specific term values. |
+| `terms` | `object` |  | List of term values to match against the specified term field. |
+
+
+**Responses:**
+
+- `200` Successful operation. → `MSP_Services_DelegationData`
+- `500` Internal server error. → `MSP_Services_QueryResponseDelegationData`
 
 
 ---
@@ -507,90 +319,6 @@ operationId: `getMSPECs`
 
 ---
 
-
-
-## Firmware Upgrade Scheduling
-
-*Manages firmware upgrade schedules for access points and switches. Supports recurring automated upgrades and one time manual scheduling options.*
-
-
-*2 endpoints*
-
-
-### `POST` `/firmwareUpgradeSchedules`
-
-**Schedule Firmware Upgrade**
-
-Create or update firmware upgrade schedules with automatic or manual timing options.
-
-operationId: `setScheduleForFirmwareUpgrades`
-
-
-**Request Body:** `MSP_Services_FirmwareUpgradeRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `data` | `MSP_Services_DataRequest` |  | The bulk operation data. |
-| `operation` | `string` | ✓ | The bulk operation type. |
-
-
-**Responses:**
-
-- `202` Accepted → `MSP_Services_ResponseBo`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `POST` `/mspCustomers/firmwareUpgradeSchedules`
-
-**Schedule Firmware Upgrade**
-
-Create or update firmware upgrade schedules with automatic or manual timing options. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL POST /firmwareUpgradeSchedules can be used for this content.
-
-operationId: `mspFirmwareUpgrade`
-
-
-**Request Body:** `MSP_Services_FirmwareUpgradeRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `data` | `MSP_Services_DataRequest` |  | The bulk operation data. |
-| `operation` | `string` | ✓ | The bulk operation type. |
-
-
-**Responses:**
-
-- `202` Accepted → `MSP_Services_ResponseBo`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-
-
-## Query MSP Customer Information V3
-
-*Retrieves customer information with support for service mode filtering. These endpoints are specifically designed for viewing operational data and do not facilitate configuration management.*
-
-
-*0 endpoints*
-
-
-
-
-## Query Inventory Information
-
-*Retrieves inventory information. These endpoints are specifically designed for viewing operational data and do not facilitate configuration management.*
-
-
-*1 endpoint*
-
-
 ### `POST` `/tenants/inventories/query`
 
 **Query Device Inventory Data**
@@ -637,79 +365,6 @@ operationId: `queryDeviceInventoryData`
 
 
 ---
-
-
-
-## Query Delegation Information
-
-*Retrieves delegation information. These endpoints are specifically designed for viewing operational data and do not facilitate configuration management.*
-
-
-*1 endpoint*
-
-
-### `POST` `/delegations/query`
-
-**Query Delegation Data**
-
-Retrieves customer delegation data.
-
-operationId: `queryCustomerDelegationData`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `inclEntitlements` | query |  | `boolean` |  |
-| `inclPGFilter` | query |  | `boolean` |  |
-| `eetMail` | query |  | `string` |  |
-
-
-**Request Body:** `MSP_Services_DynamicQueryPayloadDto`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `exists` | `string` |  | Field name to check for existence in documents. |
-| `fields` | `array` |  | List of specific fields to include in the query results for projection. |
-| `filters` | `object` |  | Additional custom filters to apply to the query for advanced filtering scenarios. |
-| `groupBy` | `string` |  | Field name to group query results by for aggregation purposes. |
-| `matchFields` | `array` |  | List of field filters to match documents where fields equal specific values. |
-| `multiSortFields` | `array` |  | List of fields to sort by with their sort order for multiple field sorting. |
-| `mustHaveFields` | `array` |  | List of fields that must exist in documents for them to be included in results. |
-| `mustNotHaveFields` | `array` |  | List of fields that must not exist in documents for them to be included in results. |
-| `mustNotMatchField` | `array` |  | List of field filters to exclude documents where fields equal specific values. |
-| `page` | `integer` |  |  |
-| `pageByDate` | `object` |  | Indicates whether pagination should be based on date fields instead of standard pagination. |
-| `pageSize` | `integer` |  | Maximum number of results to return per page. |
-| `rangeDateFilter` | `MSP_Services_RangeFilterDto` |  | Date range filter to match documents within a specific date or time range. |
-| `rangeFilter` | `MSP_Services_RangeFilterDto` |  | Range filter to match documents where field values fall within specified numeric ranges. |
-| `searchString` | `string` |  | Text string to search for across the specified target fields. |
-| `searchTargetFields` | `array` |  | List of fields to search within when performing text based searches. |
-| `search_after` | `array` |  | Pagination cursor for retrieving results after a specific point in the result set. |
-| `sortField` | `string` |  | Primary field name to sort the query results by. |
-| `sortOrder` | `string` |  | Sort order for the primary sort field (ASC for ascending, DESC for descending). |
-| `termField` | `MSP_Services_TermFieldDto` |  | Field name for term based filtering to match specific term values. |
-| `terms` | `object` |  | List of term values to match against the specified term field. |
-
-
-**Responses:**
-
-- `200` Successful operation. → `MSP_Services_DelegationData`
-- `500` Internal server error. → `MSP_Services_QueryResponseDelegationData`
-
-
----
-
-
-
-## Query MSP Customer Information
-
-*Retrieves customer information. These endpoints are specifically designed for viewing operational data and do not facilitate configuration management.*
-
-
-*1 endpoint*
-
 
 ### `POST` `/tenants/query`
 
@@ -764,7 +419,7 @@ operationId: `queryCustomerOrTechPartnerDataV3`
 - `200` successful operation → `MSP_Services_QueryResponseMspEcDto`
 - `400` Invalid tenant_id supplied → `MSP_Services_QueryResponseMspEcDto`
 - `404` tenant_id not found → `MSP_Services_QueryResponseMspEcDto`
-- `415` Unsupported Media Type - service mode filter requires V3 content type and feature flag → `MSP_Services_QueryResponseMspEcDto`
+- `415` Unsupported Media Type - service mode filter requires V3 or v1.3 content type and feature flag → `MSP_Services_QueryResponseMspEcDto`
 - `501` not implemented → `MSP_Services_QueryResponseMspEcDto`
 
 
@@ -772,13 +427,80 @@ operationId: `queryCustomerOrTechPartnerDataV3`
 
 
 
-## Tenant Delegation Management
+## Tenant lifecycle
 
-*Manages delegation relationships between service provider accounts, technology partners, installers, and tenant accounts. Supports assigning tenant accounts to technology partners and controlling organizational access permissions.*
+*Create, update, delete, activate, and deactivate managed tenant accounts. Includes tenant to partner delegation and administrator invitations.*
 
 
-*6 endpoints*
+*29 endpoints*
 
+
+### `GET` `/mspCustomers`
+
+**List Managed Tenants**
+
+Retrieve a list of all managed tenant accounts. 
+This method will be removed no sooner than 08/31/2026.
+The following URL POST /tenants/query can be used for this content.
+
+operationId: `getMspEcAccountList`
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/mspCustomers`
+
+**Create Managed Tenant**
+
+Create a new managed tenant account with specified configuration settings. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL POST /tenants  can be used for this content.
+
+operationId: `createMspEcAccountV3`
+
+
+**Request Body:** `MSP_Services_AddMspEcRequestV1_3`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `account_id` | `string` |  |  |
+| `admin_delegations` | `array` |  | Grant or revoke access to admins to manage the customer. |
+| `admin_email` | `string` |  | The email address of the first MSP-EC administrator added to the account by the MSP. |
+| `admin_firstname` | `string` |  | The first name of the first MSP-EC administrator added to the account by the MSP. |
+| `admin_lastname` | `string` |  | The last name of the first MSP-EC administrator added to the account by the MSP. |
+| `admin_role` | `string` |  | The admin role of the first MSP-EC administrator. |
+| `city` | `string` |  | The MSP-EC mailing address' city. |
+| `country` | `string` |  | The MSP-EC mailing address' country. |
+| `delegations` | `array` |  | Grant or revoke access to tenants to manage the customer. |
+| `fax_number` | `string` |  | The MSP-EC's fax number. |
+| `licenses` | `MSP_Services_License` |  | License information for the account. |
+| `mapping_url` | `string` |  | The map URL corresponding to the MSP-EC's mailing address. |
+| `name` | `string` |  | The name of MSP-EC account. |
+| `phone_number` | `string` |  | The MSP-EC's phone number. |
+| `postal_code` | `string` |  | The MSP-EC mailing address' postal code. |
+| `service_effective_date` | `string` |  | The date when the MSP-EC's service started. |
+| `service_expiration_date` | `string` |  | The date when the MSP-EC's service terminates/terminated. |
+| `state` | `string` |  | The MSP-EC mailing address' geographical state. |
+| `street_address` | `string` |  | The MSP-EC mailing address' street name and number. |
+| `tenant_type` | `string` |  | The tenant type of the MSP EC administrator. |
+| `tier` | `string` |  | Service tier information for MSP-EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
 
 ### `PATCH` `/mspCustomers/delegations`
 
@@ -802,6 +524,281 @@ operationId: `assignMspEcToMultipleTechPartner`
 
 - `202` Accepted → `MSP_Services_ResponseBo`
 - `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `DELETE` `/mspCustomers/{customerId}`
+
+**Remove Managed Tenant**
+
+Delete a managed tenant account and all associated data. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL DELETE /tenants/{tenantId}  can be used for this content.
+
+operationId: `deleteMspEcAccount`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | Tenant ID of the MSP-EC account to be deleted. |
+| `archiveBeforeDelete` | query |  | `boolean` |  |
+
+
+**Responses:**
+
+- `202` Ok → `MSP_Services_ResponseBo`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/mspCustomers/{customerId}`
+
+**Retrieve Managed Tenant**
+
+Retrieve detailed information for a specific managed tenant account. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL GET /tenants/{tenantId}  can be used for this content.
+
+operationId: `getMspEcAccount`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | Tenant Id of the MSP EC account to be retrieved. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_MspEcAccountView`
+- `401` Un Authorized → `MSP_Services_CustomErrorResponse`
+- `403` Forbidden → `MSP_Services_CustomErrorResponse`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PUT` `/mspCustomers/{customerId}`
+
+**Update Managed Tenant**
+
+Update configuration settings for an existing managed tenant account. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL put /tenants/{tenantId}  can be used for this content.
+
+operationId: `updateMspEcAccount`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | Tenant ID of the MSP-EC account to be updated. |
+
+
+**Request Body:** `MSP_Services_UpdateMspEcRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `city` | `string` |  | The city of the MSP-EC account. |
+| `country` | `string` |  | The country of the MSP-EC account. |
+| `fax_number` | `string` |  | The fax number of the MSP-EC account. |
+| `licenses` | `MSP_Services_License` |  | License information for the account. |
+| `mapping_url` | `string` |  | The map URL of the MSP-EC account. |
+| `name` | `string` | ✓ | The name of the MSP-EC account. |
+| `phone_number` | `string` |  | The phone number of the MSP-EC account. |
+| `postal_code` | `string` |  | The postal code of the MSP-EC account. |
+| `privacyFeatures` | `array` |  | Privacy features for the account. |
+| `profileId` | `string` |  | Branding profile id to assign to this MSP-EC. |
+| `service_effective_date` | `string` | ✓ | The effective date of the MSP-EC account. |
+| `service_expiration_date` | `string` | ✓ | The expiration date of the MSP-EC account. |
+| `state` | `string` |  | The state of the MSP-EC account. |
+| `street_address` | `string` |  | The street address of the MSP-EC account. |
+| `tags` | `array` |  | Tags for MSP EC. |
+| `tier` | `string` |  | Service tier information for MSP-EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `403` Forbidden → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/mspCustomers/{customerId}/activationStatus`
+
+**Get Tenant Activation Status**
+
+Check whether a tenant account is currently activated or deactivated. 
+This method will be removed no sooner than 08/31/2026.
+
+operationId: `getMspEcActivationStatus`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | Tenant ID of the tenant to get MSP data. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_MspEc`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `DELETE` `/mspCustomers/{customerId}/delegations`
+
+**Disable Support Access**
+
+Revoke support team access to the tenant account. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL DELETE /tenantActivations/supportStatus/{tenantId} can be used for this content.
+
+operationId: `disableRuckusSupport`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | MSP-EC Tenant Id  |
+
+
+**Responses:**
+
+- `204` No Content → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/mspCustomers/{customerId}/delegations`
+
+**Get Support Access Status**
+
+Check whether support team access is currently enabled or disabled for the tenant account. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL GET /tenantActivations/supportStatus/{tenantId} can be used for this content.
+
+operationId: `getRuckusSupportStatus_1`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | MSP-EC Tenant Id  |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_ResponseBo`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/mspCustomers/{customerId}/delegations`
+
+**Enable Support Access**
+
+Grant support team access to assist with tenant account issues. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL put /tenantActivations/supportStatus/{tenantId} can be used for this content.
+
+operationId: `enableRuckusSupport`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | MSP-EC Tenant Id  |
+
+
+**Responses:**
+
+- `201` Created → `MSP_Services_ResponseBo`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/mspCustomers/{customerId}/invitations`
+
+**Send Administrator Invitation**
+
+Send or resend an email invitation to an administrator to access the tenant account. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL put /tenants/{tenantId}/invitations can be used for this content.
+
+operationId: `sendInvitationEmail_1`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | Tenant Id of the MSP EC account |
+
+
+**Request Body:** `MSP_Services_EmailInvitation`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `admin_email` | `string` | ✓ | The email of the MSP-EC administrator. |
+| `resend` | `boolean` |  | Indicate if this is to resend in case of email got lost. |
+
+
+**Responses:**
+
+- `200` OK
+- `204` No Content
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/mspCustomers/{customerId}/logoUrls`
+
+**Retrieve Brand Logo URLs**
+
+Retrieve download URLs for brand logo image files associated with the tenant. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL GET /tenants/{tenantId}  can be used for this content.
+
+operationId: `getMspEcLogoURL`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `customerId` | path | ✓ | `string` | MSP EC Tenant Id |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_ResponseBo`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
 - `500` Server Error → `MSP_Services_CustomErrorResponse`
 
 
@@ -872,6 +869,131 @@ operationId: `assignMspEcListToDelegated`
 
 ---
 
+### `DELETE` `/tenantActivations/supportStatus/{tenantId}`
+
+**Disable Support Access**
+
+Revoke support team access to the tenant account, removing their ability to view or modify tenant settings.
+
+operationId: `disableSupport`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/tenantActivations/supportStatus/{tenantId}`
+
+**Get Support Access Status**
+
+Check whether support team access is currently enabled or disabled for the tenant account.
+
+operationId: `getRuckusSupportStatus`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PUT` `/tenantActivations/supportStatus/{tenantId}`
+
+**Enable Support Access**
+
+Grant support team access to assist with tenant account issues, allowing them to troubleshoot and resolve technical problems.
+
+operationId: `enableSupport`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `DELETE` `/tenantActivations/{tenantId}`
+
+**Deactivate Tenant**
+
+Suspend login access and disable all operations for a tenant account.
+
+operationId: `deActivateTenant`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PUT` `/tenantActivations/{tenantId}`
+
+**Reactivate Tenant**
+
+Restore login access and enable all operations for a previously deactivated tenant.
+
+operationId: `reActivateTenant`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
 ### `PATCH` `/tenantDelegations`
 
 **Add Designated Tenant Accounts**
@@ -891,6 +1013,212 @@ operationId: `patchTenantDelegations`
 **Responses:**
 
 - `202` Accepted → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/tenants`
+
+**Create Managed Tenant**
+
+Create a new managed tenant account with specified configuration settings.
+
+operationId: `createTenantV2`
+
+
+**Request Body:** `MSP_Services_AddTenantRequestHolder`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `data` | `array` |  |  |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBOV2`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/tenants/files/apiSpecs`
+
+**Get Consolidated API Download URL**
+
+Get signed URL for downloading the consolidated API zip file.
+
+operationId: `getConsolidatedApiUrl`
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_ConsolidatedApiUrlResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `DELETE` `/tenants/{tenantId}`
+
+**Remove Managed Tenant**
+
+Delete a managed tenant account and all associated data.
+
+operationId: `deleteTenant`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+| `archiveBeforeDelete` | query |  | `boolean` |  |
+
+
+**Responses:**
+
+- `202` Ok → `MSP_Services_ResponseBo`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/tenants/{tenantId}`
+
+**Retrieve Managed Tenant**
+
+Retrieve detailed information for a specific managed tenant account.
+
+operationId: `getTenantAccount`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_MspEcAccountView`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PATCH` `/tenants/{tenantId}`
+
+**Patch Tenant Account**
+
+Patch MSP-EC data.
+
+operationId: `patchManagedTenant`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_PatchMspEcRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `tags` | `array` |  | Tags for MSP EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `403` Forbidden → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PUT` `/tenants/{tenantId}`
+
+**Update Managed Tenant**
+
+Update configuration settings for an existing managed tenant account.
+
+operationId: `updateManagedTenant`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_UpdateMspEcRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `city` | `string` |  | The city of the MSP-EC account. |
+| `country` | `string` |  | The country of the MSP-EC account. |
+| `fax_number` | `string` |  | The fax number of the MSP-EC account. |
+| `licenses` | `MSP_Services_License` |  | License information for the account. |
+| `mapping_url` | `string` |  | The map URL of the MSP-EC account. |
+| `name` | `string` | ✓ | The name of the MSP-EC account. |
+| `phone_number` | `string` |  | The phone number of the MSP-EC account. |
+| `postal_code` | `string` |  | The postal code of the MSP-EC account. |
+| `privacyFeatures` | `array` |  | Privacy features for the account. |
+| `profileId` | `string` |  | Branding profile id to assign to this MSP-EC. |
+| `service_effective_date` | `string` | ✓ | The effective date of the MSP-EC account. |
+| `service_expiration_date` | `string` | ✓ | The expiration date of the MSP-EC account. |
+| `state` | `string` |  | The state of the MSP-EC account. |
+| `street_address` | `string` |  | The street address of the MSP-EC account. |
+| `tags` | `array` |  | Tags for MSP EC. |
+| `tier` | `string` |  | Service tier information for MSP-EC. |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `403` Forbidden → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PUT` `/tenants/{tenantId}/invitations`
+
+**Send Administrator Invitation**
+
+Send or resend an email invitation to an administrator, granting them access credentials and login instructions for the tenant account.
+
+operationId: `sendInvitationEmail`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `tenantId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_EmailInvitation`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `admin_email` | `string` | ✓ | The email of the MSP-EC administrator. |
+| `resend` | `boolean` |  | Indicate if this is to resend in case of email got lost. |
+
+
+**Responses:**
+
+- `204` No Content
 - `400` Bad Request → `MSP_Services_CustomErrorResponse`
 - `500` Server Error → `MSP_Services_CustomErrorResponse`
 
@@ -960,9 +1288,9 @@ operationId: `updateTenantDelegations`
 
 
 
-## Administrator Access Control
+## Tenant security
 
-*Manages administrator assignments and access control for MSP tenant accounts. Supports assigning or removing administrators, configuring role based permissions and privilege groups, and managing cross tenant administrator access.*
+*Manage administrator assignments, roles, privilege groups, and cross-tenant admin access for MSP tenant accounts.*
 
 
 *15 endpoints*
@@ -1408,461 +1736,164 @@ operationId: `updateTenantAdmin`
 
 
 
-## Tenant Account Management
+## MSP operations
 
-*Manages tenant accounts including creation, retrieval, updates, and deletion. Supports sending email invitations to tenant administrators and managing account configurations.*
-
-
-*14 endpoints*
+*Branding, firmware upgrade scheduling, and batch device operations for MSP managed accounts.*
 
 
-### `GET` `/mspCustomers`
+*27 endpoints*
 
-**List Managed Tenants**
 
-Retrieve a list of all managed tenant accounts. 
-This method will be removed no sooner than 08/31/2026.
-The following URL POST /tenants/query can be used for this content.
+### `POST` `/batchOps/query`
 
-operationId: `getMspEcAccountList`
+**Query Batch Operations**
+
+Retrieve batch operations for the MSP tenant, with pagination, filters, and sort options.
+
+operationId: `queryBatchOperations`
+
+
+**Request Body:** `MSP_Services_BatchOperationsQueryCtx`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `endDataTime` | `string` |  | When set, only batch operations created on or before this time are included. |
+| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
+| `requestIds` | `array` |  | When set, only batch operations with these identifiers are included. |
+| `sort` | `MSP_Services_SortSpec` |  | How results are ordered, using one or more field and direction pairs. |
+| `startDateTime` | `string` |  | When set, only batch operations created on or after this time are included. |
+| `useCases` | `array` |  | When set, only batch operations for these use cases are included. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_BatchOperationsQueryResponse`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+- `501` Not Implemented → `MSP_Services_BatchOperationsQueryResponse`
+
+
+---
+
+### `POST` `/batchOps/{batchOpId}/batchRequests/devicePairs/addAps/csv`
+
+**Export Add-AP batch requests (CSV)**
+
+Download add-AP (destination) request details as a CSV with AP import-style columns (name, serial, venue, etc.). Uses the same query body and filters as device pair CSV export.
+
+operationId: `exportBatchRequestAddApsCsv`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `batchOpId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_BatchRequestDevicePairQueryCtx`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `addStatuses` | `array` |  | Optional filter: add-step API status (batch_requests.api_status for operation_order = 2) is one of these values (trimmed). Omit or empty for no filter. |
+| `deleteStatuses` | `array` |  | Optional filter: delete-step API status (batch_requests.api_status for operation_order = 1) is one of these values (trimmed). Omit or empty for no filter. |
+| `deviceIds` | `array` |  | Optional filter: paired rows whose device_id is in this list (exact match per id on delete-step batch_request.device_id, trimmed). Omit or empty for no filter. |
+| `deviceType` | `string` |  | Optional filter: exact match on device_type (delete-step batch_request.device_type). |
+| `exportMaxRows` | `integer` |  | Maximum number of rows to include in a CSV export. Ignored for the JSON list response. |
+| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
+| `sort` | `MSP_Services_SortSpec` |  | How paired rows are ordered. Typical fields include device identifier, tenant, and status values for each side of the pair. |
+| `triggerType` | `string` |  | Optional filter: exact match on add-step batch trigger_type (trimmed). Omit or blank for no filter. |
 
 
 **Responses:**
 
 - `200` Ok
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
 - `500` Server Error → `MSP_Services_CustomErrorResponse`
+- `501` Not Implemented
 
 
 ---
 
-### `POST` `/mspCustomers`
+### `POST` `/batchOps/{batchOpId}/batchRequests/devicePairs/csv`
 
-**Create Managed Tenant**
+**Export Batch Request Device Pairs**
 
-Create a new managed tenant account with specified configuration settings. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL POST /tenants  can be used for this content.
+Download paired device results as a CSV file for offline review or sharing. The export respects a maximum row limit. When no data is available, the file contains headers only.
 
-operationId: `createMspEcAccountV3`
+operationId: `exportBatchRequestDevicePairsCsv`
 
 
-**Request Body:** `MSP_Services_AddMspEcRequestV1_3`
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `batchOpId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_BatchRequestDevicePairQueryCtx`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `account_id` | `string` |  |  |
-| `admin_delegations` | `array` |  | Grant or revoke access to admins to manage the customer. |
-| `admin_email` | `string` |  | The email address of the first MSP-EC administrator added to the account by the MSP. |
-| `admin_firstname` | `string` |  | The first name of the first MSP-EC administrator added to the account by the MSP. |
-| `admin_lastname` | `string` |  | The last name of the first MSP-EC administrator added to the account by the MSP. |
-| `admin_role` | `string` |  | The admin role of the first MSP-EC administrator. |
-| `city` | `string` |  | The MSP-EC mailing address' city. |
-| `country` | `string` |  | The MSP-EC mailing address' country. |
-| `delegations` | `array` |  | Grant or revoke access to tenants to manage the customer. |
-| `fax_number` | `string` |  | The MSP-EC's fax number. |
-| `licenses` | `MSP_Services_License` |  | License information for the account. |
-| `mapping_url` | `string` |  | The map URL corresponding to the MSP-EC's mailing address. |
-| `name` | `string` |  | The name of MSP-EC account. |
-| `phone_number` | `string` |  | The MSP-EC's phone number. |
-| `postal_code` | `string` |  | The MSP-EC mailing address' postal code. |
-| `service_effective_date` | `string` |  | The date when the MSP-EC's service started. |
-| `service_expiration_date` | `string` |  | The date when the MSP-EC's service terminates/terminated. |
-| `state` | `string` |  | The MSP-EC mailing address' geographical state. |
-| `street_address` | `string` |  | The MSP-EC mailing address' street name and number. |
-| `tenant_type` | `string` |  | The tenant type of the MSP EC administrator. |
-| `tier` | `string` |  | Service tier information for MSP-EC. |
+| `addStatuses` | `array` |  | Optional filter: add-step API status (batch_requests.api_status for operation_order = 2) is one of these values (trimmed). Omit or empty for no filter. |
+| `deleteStatuses` | `array` |  | Optional filter: delete-step API status (batch_requests.api_status for operation_order = 1) is one of these values (trimmed). Omit or empty for no filter. |
+| `deviceIds` | `array` |  | Optional filter: paired rows whose device_id is in this list (exact match per id on delete-step batch_request.device_id, trimmed). Omit or empty for no filter. |
+| `deviceType` | `string` |  | Optional filter: exact match on device_type (delete-step batch_request.device_type). |
+| `exportMaxRows` | `integer` |  | Maximum number of rows to include in a CSV export. Ignored for the JSON list response. |
+| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
+| `sort` | `MSP_Services_SortSpec` |  | How paired rows are ordered. Typical fields include device identifier, tenant, and status values for each side of the pair. |
+| `triggerType` | `string` |  | Optional filter: exact match on add-step batch trigger_type (trimmed). Omit or blank for no filter. |
 
 
 **Responses:**
 
-- `202` Accepted → `MSP_Services_ResponseBo`
+- `200` Ok
 - `400` Bad Request → `MSP_Services_CustomErrorResponse`
 - `500` Server Error → `MSP_Services_CustomErrorResponse`
+- `501` Not Implemented
 
 
 ---
 
-### `DELETE` `/mspCustomers/{customerId}`
+### `POST` `/batchOps/{batchOpId}/batchRequests/devicePairs/query`
 
-**Remove Managed Tenant**
+**Query Batch Request Device Pairs**
 
-Delete a managed tenant account and all associated data. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL DELETE /tenants/{tenantId}  can be used for this content.
+Retrieve paired device results for a completed or in-progress batch operation. Each entry combines the device with its source and destination details.
 
-operationId: `deleteMspEcAccount`
+operationId: `queryBatchRequestDevicePairs`
 
 
 **Parameters:**
 
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | Tenant ID of the MSP-EC account to be deleted. |
+| `batchOpId` | path | ✓ | `string` |  |
 
 
-**Responses:**
-
-- `202` Ok → `MSP_Services_ResponseBo`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `GET` `/mspCustomers/{customerId}`
-
-**Retrieve Managed Tenant**
-
-Retrieve detailed information for a specific managed tenant account. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL GET /tenants/{tenantId}  can be used for this content.
-
-operationId: `getMspEcAccount`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | Tenant Id of the MSP EC account to be retrieved. |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_MspEcAccountView`
-- `401` Un Authorized → `MSP_Services_CustomErrorResponse`
-- `403` Forbidden → `MSP_Services_CustomErrorResponse`
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `PUT` `/mspCustomers/{customerId}`
-
-**Update Managed Tenant**
-
-Update configuration settings for an existing managed tenant account. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL put /tenants/{tenantId}  can be used for this content.
-
-operationId: `updateMspEcAccount`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | Tenant ID of the MSP-EC account to be updated. |
-
-
-**Request Body:** `MSP_Services_UpdateMspEcRequest`
+**Request Body:** `MSP_Services_BatchRequestDevicePairQueryCtx`
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `city` | `string` |  | The city of the MSP-EC account. |
-| `country` | `string` |  | The country of the MSP-EC account. |
-| `fax_number` | `string` |  | The fax number of the MSP-EC account. |
-| `licenses` | `MSP_Services_License` |  | License information for the account. |
-| `mapping_url` | `string` |  | The map URL of the MSP-EC account. |
-| `name` | `string` | ✓ | The name of the MSP-EC account. |
-| `phone_number` | `string` |  | The phone number of the MSP-EC account. |
-| `postal_code` | `string` |  | The postal code of the MSP-EC account. |
-| `privacyFeatures` | `array` |  | Privacy features for the account. |
-| `service_effective_date` | `string` | ✓ | The effective date of the MSP-EC account. |
-| `service_expiration_date` | `string` | ✓ | The expiration date of the MSP-EC account. |
-| `state` | `string` |  | The state of the MSP-EC account. |
-| `street_address` | `string` |  | The street address of the MSP-EC account. |
-| `tags` | `array` |  | Tags for MSP EC. |
-| `tier` | `string` |  | Service tier information for MSP-EC. |
+| `addStatuses` | `array` |  | Optional filter: add-step API status (batch_requests.api_status for operation_order = 2) is one of these values (trimmed). Omit or empty for no filter. |
+| `deleteStatuses` | `array` |  | Optional filter: delete-step API status (batch_requests.api_status for operation_order = 1) is one of these values (trimmed). Omit or empty for no filter. |
+| `deviceIds` | `array` |  | Optional filter: paired rows whose device_id is in this list (exact match per id on delete-step batch_request.device_id, trimmed). Omit or empty for no filter. |
+| `deviceType` | `string` |  | Optional filter: exact match on device_type (delete-step batch_request.device_type). |
+| `exportMaxRows` | `integer` |  | Maximum number of rows to include in a CSV export. Ignored for the JSON list response. |
+| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
+| `sort` | `MSP_Services_SortSpec` |  | How paired rows are ordered. Typical fields include device identifier, tenant, and status values for each side of the pair. |
+| `triggerType` | `string` |  | Optional filter: exact match on add-step batch trigger_type (trimmed). Omit or blank for no filter. |
 
 
 **Responses:**
 
-- `202` Accepted → `MSP_Services_ResponseBo`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `403` Forbidden → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `POST` `/mspCustomers/{customerId}/invitations`
-
-**Send Administrator Invitation**
-
-Send or resend an email invitation to an administrator to access the tenant account. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL put /tenants/{tenantId}/invitations can be used for this content.
-
-operationId: `sendInvitationEmail_1`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | Tenant Id of the MSP EC account |
-
-
-**Request Body:** `MSP_Services_EmailInvitation`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `admin_email` | `string` | ✓ | The email of the MSP-EC administrator. |
-| `resend` | `boolean` |  | Indicate if this is to resend in case of email got lost. |
-
-
-**Responses:**
-
-- `200` OK
-- `204` No Content
+- `200` Ok → `MSP_Services_BatchRequestDevicePairPageResponse`
 - `400` Bad Request → `MSP_Services_CustomErrorResponse`
 - `500` Server Error → `MSP_Services_CustomErrorResponse`
+- `501` Not Implemented → `MSP_Services_BatchRequestDevicePairPageResponse`
 
 
 ---
-
-### `GET` `/mspCustomers/{customerId}/logoUrls`
-
-**Retrieve Brand Logo URLs**
-
-Retrieve download URLs for brand logo image files associated with the tenant. 
-This method will be removed no sooner than 08/31/2026. 
-The following URL GET /tenants/{tenantId}  can be used for this content.
-
-operationId: `getMspEcLogoURL`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `customerId` | path | ✓ | `string` | MSP EC Tenant Id |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_ResponseBo`
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `POST` `/tenants`
-
-**Create Managed Tenant**
-
-Create a new managed tenant account with specified configuration settings.
-
-operationId: `createTenantV2`
-
-
-**Request Body:** `MSP_Services_AddTenantRequestHolder`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `data` | `array` |  |  |
-
-
-**Responses:**
-
-- `202` Accepted → `MSP_Services_ResponseBOV2`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `GET` `/tenants/files/apiSpecs`
-
-**Get Consolidated API Download URL**
-
-Get signed URL for downloading the consolidated API zip file.
-
-operationId: `getConsolidatedApiUrl`
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_ConsolidatedApiUrlResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `DELETE` `/tenants/{tenantId}`
-
-**Remove Managed Tenant**
-
-Delete a managed tenant account and all associated data.
-
-operationId: `deleteTenant`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `202` Ok → `MSP_Services_ResponseBo`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `GET` `/tenants/{tenantId}`
-
-**Retrieve Managed Tenant**
-
-Retrieve detailed information for a specific managed tenant account.
-
-operationId: `getTenantAccount`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_MspEcAccountView`
-- `404` Not Found → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `PATCH` `/tenants/{tenantId}`
-
-**Patch Tenant Account**
-
-Patch MSP-EC data.
-
-operationId: `patchManagedTenant`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `MSP_Services_PatchMspEcRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `tags` | `array` |  | Tags for MSP EC. |
-
-
-**Responses:**
-
-- `202` Accepted → `MSP_Services_ResponseBo`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `403` Forbidden → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `PUT` `/tenants/{tenantId}`
-
-**Update Managed Tenant**
-
-Update configuration settings for an existing managed tenant account.
-
-operationId: `updateManagedTenant`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `MSP_Services_UpdateMspEcRequest`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `city` | `string` |  | The city of the MSP-EC account. |
-| `country` | `string` |  | The country of the MSP-EC account. |
-| `fax_number` | `string` |  | The fax number of the MSP-EC account. |
-| `licenses` | `MSP_Services_License` |  | License information for the account. |
-| `mapping_url` | `string` |  | The map URL of the MSP-EC account. |
-| `name` | `string` | ✓ | The name of the MSP-EC account. |
-| `phone_number` | `string` |  | The phone number of the MSP-EC account. |
-| `postal_code` | `string` |  | The postal code of the MSP-EC account. |
-| `privacyFeatures` | `array` |  | Privacy features for the account. |
-| `service_effective_date` | `string` | ✓ | The effective date of the MSP-EC account. |
-| `service_expiration_date` | `string` | ✓ | The expiration date of the MSP-EC account. |
-| `state` | `string` |  | The state of the MSP-EC account. |
-| `street_address` | `string` |  | The street address of the MSP-EC account. |
-| `tags` | `array` |  | Tags for MSP EC. |
-| `tier` | `string` |  | Service tier information for MSP-EC. |
-
-
-**Responses:**
-
-- `202` Accepted → `MSP_Services_ResponseBo`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `403` Forbidden → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-### `PUT` `/tenants/{tenantId}/invitations`
-
-**Send Administrator Invitation**
-
-Send or resend an email invitation to an administrator, granting them access credentials and login instructions for the tenant account.
-
-operationId: `sendInvitationEmail`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `tenantId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `MSP_Services_EmailInvitation`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `admin_email` | `string` | ✓ | The email of the MSP-EC administrator. |
-| `resend` | `boolean` |  | Indicate if this is to resend in case of email got lost. |
-
-
-**Responses:**
-
-- `204` No Content
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-
-
----
-
-
-
-## Brand Customization
-
-*Manages branding customization for managed service provider accounts. Supports uploading logo images, configuring contact information and portal settings such as custom domain names and support URLs.*
-
-
-*10 endpoints*
-
 
 ### `GET` `/brandings`
 
@@ -1970,6 +2001,342 @@ operationId: `updateBrandInfo`
 
 ---
 
+### `GET` `/brandings/ecs/{ecTenantId}/getEffectives`
+
+**Get Effective Ec Branding**
+
+This tells which profile branding is attached with a particular MSP-EC.
+
+operationId: `getEffectiveEcBranding`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `ecTenantId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_EffectiveEcBrandingDetail`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `DELETE` `/brandings/profiles`
+
+**Delete branding profiles**
+
+Deletes multiple branding profiles. Successfully deleted profiles are listed in deleted. Profiles that could not be deleted (for example the default profile, a inbuilt portal profile, a profile with assigned MSP-ECs, or a profile that was not found) are listed in failed with a reason. Returns 200 when at least one profile is deleted (partial success is allowed). Returns 404 or 409 when every requested profile fails, matching single delete semantics.
+
+operationId: `deleteBrandingProfiles`
+
+
+**Request Body:** `MSP_Services_DeleteBrandingProfilesRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `profileIds` | `array` | ✓ | Identifiers of the branding profiles to delete. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_BulkDeleteBrandingProfilesResponse`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `404` Not Found → `MSP_Services_BulkDeleteBrandingProfilesResponse`
+- `409` Conflict → `MSP_Services_BulkDeleteBrandingProfilesResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/brandings/profiles`
+
+**Create branding profile**
+
+Creates a new branding profile with name, type, default setting, and logos. With isSelf=true this creates or replaces the single MSP self branding profile used for the account settings portal header.
+
+operationId: `createBrandingProfile`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `isSelf` | query |  | `boolean` | Set to true to create or replace the MSP self branding profile. |
+
+
+**Request Body:** `MSP_Services_CreateBrandingProfileRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `isDefault` | `boolean` |  | Whether this profile should be the default branding for the MSP account. Required for MSP-EC profiles; not applicable to the MSP self branding profile. |
+| `logos` | `MSP_Services_BrandingProfileLogosRequest` |  | Logo files and preview placements. Required for Custom Logo, must be omitted for RUCKUS Wireless Logo. |
+| `name` | `string` | ✓ | Display name of the branding profile. |
+| `profileLogoType` | `string` | ✓ | Logo type for the profile. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_BrandingProfileDetail`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `409` Conflict → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/brandings/profiles/query`
+
+**Search branding profiles**
+
+Returns a paginated list of branding profiles. You can search, filter, and sort the results. Inbuilt portal self-branding profiles are not included by default. With isSelf=true, returns the MSP self branding profile as a single item page when saved, or an empty page when none exists yet.
+
+operationId: `queryBrandingProfiles`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `isSelf` | query |  | `boolean` | Set to true to return the MSP self branding profile as a single item page. |
+
+
+**Request Body:** `MSP_Services_BrandingProfileQueryRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `filters` | `MSP_Services_BrandingProfileQueryFilters` |  | Optional filters for profile logo type and default status. |
+| `page` | `integer` |  | Page number to return, starting from 0. |
+| `pageSize` | `integer` |  | Number of profiles per page. Defaults to 20. |
+| `searchString` | `string` |  | Text to search for in the selected search fields. |
+| `searchTargetFields` | `array` |  | Fields to search. Currently only profileName is supported. |
+| `sortField` | `string` |  | Field used to sort the results. |
+| `sortOrder` | `string` |  | Sort direction: ascending or descending. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_BrandingProfileSummary`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `DELETE` `/brandings/profiles/{profileId}`
+
+**Delete branding profile**
+
+Deletes a branding profile. Profiles with assigned MSP-ECs cannot be deleted — all ECs must be unassigned first. The default branding profile and inbuilt portal profiles also cannot be deleted.
+
+operationId: `deleteBrandingProfile`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `profileId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_DeleteBrandingProfileResponse`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `409` Conflict → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/brandings/profiles/{profileId}`
+
+**Get branding profile**
+
+Returns the full details of a branding profile, including logos and preview settings.
+
+operationId: `getBrandingProfile`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `profileId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_BrandingProfileDetail`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PATCH` `/brandings/profiles/{profileId}`
+
+**Make Branding Profile Default**
+
+Promotes a branding profile to the MSP default, demoting the previous default if any. Promoting the current default again is reported as unchanged. The request body must include isDefault set to true; false or omitted values are rejected.
+
+operationId: `makeBrandingProfileDefault`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `profileId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_PatchBrandingProfileRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `isDefault` | `boolean` |  | Set to true to promote this profile to the MSP default branding. The previous default is demoted automatically. Omitting this field leaves the default unchanged. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_MakeDefaultResult`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `409` Conflict → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PUT` `/brandings/profiles/{profileId}`
+
+**Replace branding profile**
+
+Replaces all settings for an existing branding profile, including logos.
+
+operationId: `updateBrandingProfile`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `profileId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_UpdateBrandingProfileRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `alarm_notification_logo_uuid` | `string` |  | Optional alarm notification logo file identifier used during migration. |
+| `isDefault` | `boolean` |  | Whether this profile should be the default branding for the MSP account. Required for MSP-EC profiles; not applicable to the MSP self branding profile. |
+| `logo_uuid` | `string` |  | Optional portal header logo file identifier used during migration. |
+| `logos` | `MSP_Services_BrandingProfileLogosRequest` |  | Logo files and preview placements. Required for Custom Logo, must be omitted for RUCKUS Wireless Logo. |
+| `name` | `string` | ✓ | Display name of the branding profile. |
+| `ping_notification_logo_uuid` | `string` |  | Optional customer support logo file identifier used during migration. |
+| `profileLogoType` | `string` | ✓ | Logo type for the profile. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_BrandingProfileDetail`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `409` Conflict → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `GET` `/brandings/profiles/{profileId}/assignments`
+
+**List Branding Profile Assignments**
+
+Lists MSP-EC tenant ids assigned to a branding profile.
+
+operationId: `listBrandingProfileAssignments`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `profileId` | path | ✓ | `string` |  |
+
+
+**Responses:**
+
+- `200` Ok
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `PATCH` `/brandings/profiles/{profileId}/assignments`
+
+**Set Branding Profile Assignments**
+
+Sets which MSP-ECs are assigned to a branding profile. The body carries the full set for this profile, so an EC left out of the list loses its assignment to this profile and falls back to the MSP default.
+
+operationId: `setBrandingProfileAssignments`
+
+
+**Parameters:**
+
+| Name | In | Required | Type | Description |
+|------|----|:--------:|------|-------------|
+| `profileId` | path | ✓ | `string` |  |
+
+
+**Request Body:** `MSP_Services_AssignmentReconcileRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `targetEcTenantIds` | `array` | ✓ | Tenant ids of all MSP-ECs that should be assigned to this profile after the call. |
+
+
+**Responses:**
+
+- `200` Ok → `MSP_Services_AssignmentReconcileResult`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `404` Not Found → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/firmwareUpgradeSchedules`
+
+**Schedule Firmware Upgrade**
+
+Create or update firmware upgrade schedules with automatic or manual timing options.
+
+operationId: `setScheduleForFirmwareUpgrades`
+
+
+**Request Body:** `MSP_Services_FirmwareUpgradeRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `data` | `MSP_Services_DataRequest` |  | The bulk operation data. |
+| `operation` | `string` | ✓ | The bulk operation type. |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
 ### `POST` `/logoFiles`
 
 **Upload Brand Logos**
@@ -2059,6 +2426,34 @@ operationId: `getBrandLogoFileDownloadUrl`
 **Responses:**
 
 - `200` Ok → `MSP_Services_ResponseBo`
+- `400` Bad Request → `MSP_Services_CustomErrorResponse`
+- `500` Server Error → `MSP_Services_CustomErrorResponse`
+
+
+---
+
+### `POST` `/mspCustomers/firmwareUpgradeSchedules`
+
+**Schedule Firmware Upgrade**
+
+Create or update firmware upgrade schedules with automatic or manual timing options. 
+This method will be removed no sooner than 08/31/2026. 
+The following URL POST /firmwareUpgradeSchedules can be used for this content.
+
+operationId: `mspFirmwareUpgrade`
+
+
+**Request Body:** `MSP_Services_FirmwareUpgradeRequest`
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `data` | `MSP_Services_DataRequest` |  | The bulk operation data. |
+| `operation` | `string` | ✓ | The bulk operation type. |
+
+
+**Responses:**
+
+- `202` Accepted → `MSP_Services_ResponseBo`
 - `400` Bad Request → `MSP_Services_CustomErrorResponse`
 - `500` Server Error → `MSP_Services_CustomErrorResponse`
 
@@ -2221,164 +2616,6 @@ operationId: `checkMspLabel`
 
 ---
 
-
-
-## Batch Device Operations
-
-*5 endpoints*
-
-
-### `POST` `/batchOps/query`
-
-**Query Batch Operations**
-
-Retrieve batch operations for the MSP tenant, with pagination, filters, and sort options.
-
-operationId: `queryBatchOperations`
-
-
-**Request Body:** `MSP_Services_BatchOperationsQueryCtx`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `endDataTime` | `string` |  | When set, only batch operations created on or before this time are included. |
-| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
-| `requestIds` | `array` |  | When set, only batch operations with these identifiers are included. |
-| `sort` | `MSP_Services_SortSpec` |  | How results are ordered, using one or more field and direction pairs. |
-| `startDateTime` | `string` |  | When set, only batch operations created on or after this time are included. |
-| `useCases` | `array` |  | When set, only batch operations for these use cases are included. |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_BatchOperationsQueryResponse`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-- `501` Not Implemented → `MSP_Services_BatchOperationsQueryResponse`
-
-
----
-
-### `POST` `/batchOps/{batchOpId}/batchRequests/devicePairs/addAps/csv`
-
-**Export Add-AP batch requests (CSV)**
-
-Download add-AP (destination) request details as a CSV with AP import-style columns (name, serial, venue, etc.). Uses the same query body and filters as device pair CSV export.
-
-operationId: `exportBatchRequestAddApsCsv`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `batchOpId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `MSP_Services_BatchRequestDevicePairQueryCtx`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `addStatuses` | `array` |  | Optional filter: add-step API status (batch_requests.api_status for operation_order = 2) is one of these values (trimmed). Omit or empty for no filter. |
-| `deleteStatuses` | `array` |  | Optional filter: delete-step API status (batch_requests.api_status for operation_order = 1) is one of these values (trimmed). Omit or empty for no filter. |
-| `deviceIds` | `array` |  | Optional filter: paired rows whose device_id is in this list (exact match per id on delete-step batch_request.device_id, trimmed). Omit or empty for no filter. |
-| `deviceType` | `string` |  | Optional filter: exact match on device_type (delete-step batch_request.device_type). |
-| `exportMaxRows` | `integer` |  | Maximum number of rows to include in a CSV export. Ignored for the JSON list response. |
-| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
-| `sort` | `MSP_Services_SortSpec` |  | How paired rows are ordered. Typical fields include device identifier, tenant, and status values for each side of the pair. |
-| `triggerType` | `string` |  | Optional filter: exact match on add-step batch trigger_type (trimmed). Omit or blank for no filter. |
-
-
-**Responses:**
-
-- `200` Ok
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-- `501` Not Implemented
-
-
----
-
-### `POST` `/batchOps/{batchOpId}/batchRequests/devicePairs/csv`
-
-**Export Batch Request Device Pairs**
-
-Download paired device results as a CSV file for offline review or sharing. The export respects a maximum row limit. When no data is available, the file contains headers only.
-
-operationId: `exportBatchRequestDevicePairsCsv`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `batchOpId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `MSP_Services_BatchRequestDevicePairQueryCtx`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `addStatuses` | `array` |  | Optional filter: add-step API status (batch_requests.api_status for operation_order = 2) is one of these values (trimmed). Omit or empty for no filter. |
-| `deleteStatuses` | `array` |  | Optional filter: delete-step API status (batch_requests.api_status for operation_order = 1) is one of these values (trimmed). Omit or empty for no filter. |
-| `deviceIds` | `array` |  | Optional filter: paired rows whose device_id is in this list (exact match per id on delete-step batch_request.device_id, trimmed). Omit or empty for no filter. |
-| `deviceType` | `string` |  | Optional filter: exact match on device_type (delete-step batch_request.device_type). |
-| `exportMaxRows` | `integer` |  | Maximum number of rows to include in a CSV export. Ignored for the JSON list response. |
-| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
-| `sort` | `MSP_Services_SortSpec` |  | How paired rows are ordered. Typical fields include device identifier, tenant, and status values for each side of the pair. |
-| `triggerType` | `string` |  | Optional filter: exact match on add-step batch trigger_type (trimmed). Omit or blank for no filter. |
-
-
-**Responses:**
-
-- `200` Ok
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-- `501` Not Implemented
-
-
----
-
-### `POST` `/batchOps/{batchOpId}/batchRequests/devicePairs/query`
-
-**Query Batch Request Device Pairs**
-
-Retrieve paired device results for a completed or in-progress batch operation. Each entry combines the device with its source and destination details.
-
-operationId: `queryBatchRequestDevicePairs`
-
-
-**Parameters:**
-
-| Name | In | Required | Type | Description |
-|------|----|:--------:|------|-------------|
-| `batchOpId` | path | ✓ | `string` |  |
-
-
-**Request Body:** `MSP_Services_BatchRequestDevicePairQueryCtx`
-
-| Field | Type | Required | Description |
-|-------|------|:--------:|-------------|
-| `addStatuses` | `array` |  | Optional filter: add-step API status (batch_requests.api_status for operation_order = 2) is one of these values (trimmed). Omit or empty for no filter. |
-| `deleteStatuses` | `array` |  | Optional filter: delete-step API status (batch_requests.api_status for operation_order = 1) is one of these values (trimmed). Omit or empty for no filter. |
-| `deviceIds` | `array` |  | Optional filter: paired rows whose device_id is in this list (exact match per id on delete-step batch_request.device_id, trimmed). Omit or empty for no filter. |
-| `deviceType` | `string` |  | Optional filter: exact match on device_type (delete-step batch_request.device_type). |
-| `exportMaxRows` | `integer` |  | Maximum number of rows to include in a CSV export. Ignored for the JSON list response. |
-| `pageable` | `MSP_Services_PageableRequest` |  | Which page of results to return and how many entries per page. |
-| `sort` | `MSP_Services_SortSpec` |  | How paired rows are ordered. Typical fields include device identifier, tenant, and status values for each side of the pair. |
-| `triggerType` | `string` |  | Optional filter: exact match on add-step batch trigger_type (trimmed). Omit or blank for no filter. |
-
-
-**Responses:**
-
-- `200` Ok → `MSP_Services_BatchRequestDevicePairPageResponse`
-- `400` Bad Request → `MSP_Services_CustomErrorResponse`
-- `500` Server Error → `MSP_Services_CustomErrorResponse`
-- `501` Not Implemented → `MSP_Services_BatchRequestDevicePairPageResponse`
-
-
----
-
 ### `POST` `/tenants/venues/devices/batches`
 
 **Submit Device Batch**
@@ -2409,6 +2646,9 @@ operationId: `batchOperation`
 
 
 ## Deprecated
+
+*Operations scheduled for removal. Use the replacement endpoint described in the operation.*
+
 
 *30 endpoints*
 
@@ -2595,6 +2835,7 @@ operationId: `deleteMspEcAccount`
 | Name | In | Required | Type | Description |
 |------|----|:--------:|------|-------------|
 | `customerId` | path | ✓ | `string` | Tenant ID of the MSP-EC account to be deleted. |
+| `archiveBeforeDelete` | query |  | `boolean` |  |
 
 
 **Responses:**
@@ -2665,6 +2906,7 @@ operationId: `updateMspEcAccount`
 | `phone_number` | `string` |  | The phone number of the MSP-EC account. |
 | `postal_code` | `string` |  | The postal code of the MSP-EC account. |
 | `privacyFeatures` | `array` |  | Privacy features for the account. |
+| `profileId` | `string` |  | Branding profile id to assign to this MSP-EC. |
 | `service_effective_date` | `string` | ✓ | The effective date of the MSP-EC account. |
 | `service_expiration_date` | `string` | ✓ | The expiration date of the MSP-EC account. |
 | `state` | `string` |  | The state of the MSP-EC account. |
